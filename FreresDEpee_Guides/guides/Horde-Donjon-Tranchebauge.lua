@@ -7,6 +7,15 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Chaman : suite Forever de L'appel de l'air, 79360 -> 79364 -> 79361 -> 79366 -> 79442.
 -- Seule 79360 se fait dans l'instance ; 79361 demande des totems tordus sur quatre zones
 -- (Désolace, Marécage d'Âprefange, Marais des Chagrins, Terres ingrates), niveau 43.
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée.
+-- Prérequis inclus (chaman) : 1531/1532 L'appel de l'air (niveau requis 30), qui ouvre 79360.
+-- Étapes copiées de Horde-Classe-Shaman-Air.lua, sans gate. Elles sont en deuxième passage, en
+-- fin de guide, après une attente explicite du niveau 30 : un chaman qui a déjà fait L'appel de
+-- l'air prend 79360 chez Rau au premier passage.
+-- Niveaux requis : 1109 (30), 1102 (29), 6522 (28). Au premier passage, leur prise reste sous
+-- .xp <N,1 ; le deuxième passage (après l'attente du niveau 30) les reprend sans gate, avec un
+-- retour au Kraal et les rendus, pour qui était trop bas.
+-- Hors guide de donjon : 1142 et 1101 (Alliance).
 -- Données : QuestieDB Forever (tools/questiedb.py). Dans l'instance, QuestieDB n'a pas de
 -- coordonnées : ordre des boss décrit dans le texte.
 
@@ -165,6 +174,141 @@ step
     .isQuestTurnedIn 1109
 step
     #label Varimathras
+    .goto Undercity,56.25,92.20
+    >>Parle à |cRXP_FRIENDLY_Varimathras|r dans le Quartier royal
+    .turnin 6522 >>Rends Une alliance impie
+    .target 2425
+    .isOnQuest 6522
+step
+    .goto Undercity,56.25,92.20
+    >>Parle à |cRXP_FRIENDLY_Varimathras|r. La suite se fait aux Souilles de Tranchebauge
+    .accept 6521 >>Accepte Une alliance impie
+    .target 2425
+    .isQuestTurnedIn 6522
+
+-- ===== Deuxième passage : quêtes prises trop bas, L'appel de l'air (chaman) =====
+step
+    .xp 30 >>|cRXP_WARN_Monte niveau 30 : Corvée de guano, Un destin funeste, Une alliance impie (et pour le chaman L'appel de l'air) n'ont pas pu être prises plus tôt|r
+step
+    #completewith Faranell2
+    .goto Undercity,48.82,69.28,40 >>Va à Undercity, à l'Apothicarium
+    .isQuestAvailable 1109
+step
+    #label Faranell2
+    .goto Undercity,48.82,69.28
+    >>Parle au |cRXP_FRIENDLY_Maître apothicaire Faranell|r
+    .accept 1109 >>Accepte Corvée de guano
+    .target 2055
+step
+    #completewith Stonespire2
+    .goto Thunder Bluff,35.97,59.92,40 >>Va à Thunder Bluff (zeppelin vers Orgrimmar puis vol)
+    .isQuestAvailable 1102
+step
+    #label Stonespire2
+    .goto Thunder Bluff,35.97,59.92
+    >>Parle à |cRXP_FRIENDLY_Stonespire le Vieil|r
+    .accept 1102 >>Accepte Un destin funeste
+    .target 4451
+step << Orc Shaman/Troll Shaman
+    .goto Orgrimmar,37.96,37.73
+    >>Va à Orgrimmar et parle à |cRXP_FRIENDLY_Searn Firewarder|r
+    .accept 1531 >>Accepte L'appel de l'air
+    .target 5892
+    .isNotOnQuest 1532
+    .isQuestAvailable 79360
+step << Tauren Shaman
+    .goto Thunder Bluff,25.16,20.51
+    >>Parle à |cRXP_FRIENDLY_Xanis Flameweaver|r
+    .accept 1532 >>Accepte L'appel de l'air
+    .target 5906
+    .isNotOnQuest 1531
+    .isQuestAvailable 79360
+step << Shaman
+    #completewith PrateAir
+    .goto Thousand Needles,54.57,44.36,12,0
+    .goto Thousand Needles,53.71,42.59,10 >>Monte sur le plateau à l'est du poste de Librevent (Thousand Needles)
+    .isOnQuest 1531,1532
+step << Shaman
+    #label PrateAir
+    .goto Thousand Needles,53.54,42.65
+    >>Parle à |cRXP_FRIENDLY_Prate Cloudseer|r pour recevoir le |cRXP_LOOT_Totem d'air|r
+    .turnin 1531 >>Rends L'appel de l'air
+    .accept 79360 >>Accepte Soutien élémentaire
+    .target 5905
+    .isOnQuest 1531
+step << Shaman
+    .goto Thousand Needles,53.54,42.65
+    >>Parle à |cRXP_FRIENDLY_Prate Cloudseer|r pour recevoir le |cRXP_LOOT_Totem d'air|r
+    .turnin 1532 >>Rends L'appel de l'air
+    .accept 79360 >>Accepte Soutien élémentaire
+    .target 5905
+    .isOnQuest 1532
+step
+    #completewith SortieRFK2
+    .goto The Barrens,42.90,90.20,15 >>Retourne au Kraal de Tranchebauge, tout au sud des Tarides
+    .isOnQuest 1109,1102,79360
+step
+    #completewith SortieRFK2
+    >>Tue les |cRXP_ENEMY_Chauves-souris du kraal|r et les |cRXP_ENEMY_Chasseurs aveugles|r pour le |cRXP_LOOT_Guano du kraal|r
+    .complete 1109,1 --Guano du kraal
+    .mob 4538
+    .mob 4539
+    .mob 4425
+    .isOnQuest 1109
+step
+    >>Tue |cRXP_ENEMY_Charlga Trancheflanc|r, dernier boss au fond de l'instance, et ramasse son |cRXP_LOOT_Cœur|r
+    .complete 1102,1 --Coeur de Trancheflanc
+    .mob 4421
+    .isOnQuest 1102
+step
+    >>Ramasse le |cRXP_LOOT_Petit parchemin|r sur |cRXP_ENEMY_Charlga Trancheflanc|r et utilise-le pour lancer la quête
+    .collect 17008,1,6522,1 --Petit parchemin
+    .accept 6522 >>Accepte Une alliance impie
+    .use 17008
+    .mob 4421
+    .isQuestAvailable 6522
+step << Shaman
+    >>Tue de nouveau |cRXP_ENEMY_Charlga Trancheflanc|r et ramasse la |cRXP_LOOT_Note en lambeaux|r
+    .complete 79360,1 --Note en lambeaux
+    .mob 4421
+    .isOnQuest 79360
+step
+    #label SortieRFK2
+    >>Finis le |cRXP_LOOT_Guano du kraal|r avant de sortir
+    .complete 1109,1 --Guano du kraal
+    .isOnQuest 1109
+step << Shaman
+    .goto Thousand Needles,46.14,51.71
+    >>Va au poste de Librevent et parle à |cRXP_FRIENDLY_Rau Cliffrunner|r
+    .turnin 79360 >>Rends Soutien élémentaire
+    .accept 79364 >>Accepte Surveiller les cieux
+    .target 4722
+    .isQuestComplete 79360
+
+step
+    .goto Thunder Bluff,35.97,59.92
+    >>Parle à |cRXP_FRIENDLY_Stonespire le Vieil|r à Thunder Bluff
+    .turnin 1102 >>Rends Un destin funeste
+    .target 4451
+    .isOnQuest 1102
+step
+    #completewith Varimathras2
+    .goto Undercity,56.25,92.20,40 >>Va à Undercity (vol vers Orgrimmar puis zeppelin)
+    .isOnQuest 1109,6522
+step
+    .goto Undercity,48.82,69.28
+    >>Parle au |cRXP_FRIENDLY_Maître apothicaire Faranell|r
+    .turnin 1109 >>Rends Corvée de guano
+    .target 2055
+    .isOnQuest 1109
+step
+    .goto Undercity,48.82,69.28
+    >>Parle au |cRXP_FRIENDLY_Maître apothicaire Faranell|r. La suite se fait au Monastère écarlate
+    .accept 1113 >>Accepte Des cœurs zélés
+    .target 2055
+    .isQuestTurnedIn 1109
+step
+    #label Varimathras2
     .goto Undercity,56.25,92.20
     >>Parle à |cRXP_FRIENDLY_Varimathras|r dans le Quartier royal
     .turnin 6522 >>Rends Une alliance impie
