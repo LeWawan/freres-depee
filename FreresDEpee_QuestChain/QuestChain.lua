@@ -189,11 +189,46 @@ local function liveRewards(id, q)
     if r.items or r.choices or (r.money or 0) > 0 then q.rewards = r end
 end
 
+-- Objets de récompense d'après QuestieDB (champ questRewards des objets), tant que le jeu
+-- ne les a pas donnés. Sans distinction choix/fixe : plusieurs objets = au choix.
+-- Index inversé construit une fois, au premier besoin, par paquets de 300 objets par image
+-- (24 000 objets à décoder d'un coup figeaient le jeu), puis le panneau se rafraîchit.
+local rewardIndex, indexReady
+local function buildRewardIndex()
+    rewardIndex = {}
+    local db = _G.LibQuestieDB and _G.LibQuestieDB.Item
+    local ok, ids = pcall(function() return db.GetAllIds() end)
+    if not ok or type(ids) ~= "table" then indexReady = true; return end
+    local i = 1
+    local function chunk()
+        for n = i, math.min(i + 299, #ids) do
+            local iid = ids[n]
+            local qs = dbGet("Item", iid, "questRewards")
+            for _, qid in ipairs(type(qs) == "table" and qs or {}) do
+                local t = rewardIndex[qid] or {}
+                rewardIndex[qid] = t; t[#t + 1] = iid
+            end
+        end
+        i = i + 300
+        if i <= #ids then C_Timer.After(0, chunk)
+        else indexReady = true; if ns.Refresh then ns.Refresh() end end
+    end
+    chunk()
+end
+local function dbRewards(id)
+    if not rewardIndex then buildRewardIndex() end
+    if not indexReady then return nil end
+    local list = rewardIndex[id]
+    if not list then return nil end
+    if #list == 1 then return { items = list, counts = {} } end
+    return { choices = list, counts = {} }
+end
+
 -- Données d'une quête pour l'affichage.
 local function questInfo(id, current)
     local q = ns.Quests[id]
     if not q.rewards then pcall(liveRewards, id, q) end
-    local r = q.rewards or {}
+    local r = q.rewards or dbRewards(id) or {}
     if not r.rep and q.rep then r = setmetatable({ rep = q.rep }, { __index = r }) end
     local status = isDone(id) and "done" or (id == current and "cur") or (inLog(id) and "log") or "todo"
     local info = { id = id, q = q, status = status, name = dbGet("Quest", id, "name") or q.name, badges = {} }
