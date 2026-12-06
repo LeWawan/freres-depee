@@ -80,6 +80,21 @@ end })
 -- Le noyau, puis chaque module (FreresDEpee_*) comme le jeu : ils partagent le global FreresDEpee.
 -- Les fichiers dans un sous-dossier (guides/) sont sautés : RestedXP n'est pas simulé.
 -- Comme le jeu : ADDON_LOADED de chaque addon juste après ses fichiers, avant le module suivant.
+-- Fausse API Forever Leveling BiS (v2) pour le module Revente : la Fureur aime force et endurance,
+-- toutes les autres spés l'endurance et l'intelligence.
+local SPECS = { WARRIOR = { "fury" } }
+ForeverLevelingBiS_API = {
+    version = 4,
+    GetSpecs = function(cf) return SPECS[cf] or { "main" } end,
+    GetWeights = function(cf, spec) return spec == "fury" and { str = 2, sta = 2, dps = 3 } or { sta = 1, int = 1 } end,
+    OnChanged = function() end,
+}
+local tooltipHook
+TooltipDataProcessor = { AddTooltipPostCall = function(_, fn) tooltipHook = fn end }
+Enum.TooltipDataType = { Item = 0 }
+tContains = function(t, v) for _, x in ipairs(t) do if x == v then return true end end return false end
+LOCALIZED_CLASS_NAMES_MALE, RAID_CLASS_COLORS = { WARRIOR = "Guerrier" }, {}
+
 local ns = {}
 local function fire(event, ...)
     for _, f in ipairs(frames) do
@@ -95,7 +110,7 @@ local function loadToc(dir, name)
     fire("ADDON_LOADED", name)
 end
 loadToc("/", "FreresDEpee")
-for _, m in ipairs({ "FreresDEpee_Auto", "FreresDEpee_QuestChain", "FreresDEpee_Macros", "FreresDEpee_Guides" }) do
+for _, m in ipairs({ "FreresDEpee_Auto", "FreresDEpee_QuestChain", "FreresDEpee_Macros", "FreresDEpee_Guides", "FreresDEpee_Resale" }) do
     loadToc("/" .. m .. "/", m)
 end
 fire("PLAYER_LOGIN")
@@ -154,6 +169,38 @@ end
 GetMacroIndexByName = function() return 1 end
 ns.AskImportMacros(ns.MacroPacks.WARRIOR[1][2]) -- remplace des macros : ouvre le formulaire
 io.stdout:write("ok   formulaire des variables\n")
+
+-- Revente : qui recherche un objet lié quand équipé.
+local ITEMS = { -- lien -> { infos de GetItemInfo à partir de la qualité }, stats
+    mail = { { 2, 0, 30, 0, 0, 0, "INVTYPE_CHEST", 0, 0, 4, 3, 2 }, { ITEM_MOD_STRENGTH_SHORT = 10, ITEM_MOD_STAMINA_SHORT = 10 } },
+    ring = { { 2, 0, 30, 0, 0, 0, "INVTYPE_FINGER", 0, 0, 4, 0, 2 }, { ITEM_MOD_STAMINA_SHORT = 10 } },
+    gloves = { { 2, 0, 23, 0, 0, 0, "INVTYPE_HAND", 0, 0, 4, 2, 2 }, { ITEM_MOD_STRENGTH_SHORT = 8, ITEM_MOD_STAMINA_SHORT = 7 } },
+    sword = { { 3, 0, 42, 0, 0, 0, "INVTYPE_WEAPON", 0, 0, 2, 7, 2 }, {} },
+    bop = { { 2, 0, 30, 0, 0, 0, "INVTYPE_FINGER", 0, 0, 4, 0, 1 }, { ITEM_MOD_STAMINA_SHORT = 10 } },
+}
+C_Item.GetItemInfo = function(link) return link, link, unpack(ITEMS[link][1]) end
+C_Item.GetItemStats = function(link) return ITEMS[link][2] end
+local function tip(link)
+    local lines = {}
+    tooltipHook({ GetItem = function() return link, link end,
+        AddLine = function(_, t) lines[#lines + 1] = t end,
+        AddDoubleLine = function(_, l, r) lines[#lines + 1] = l .. " " .. r end })
+    return table.concat(lines, "\n")
+end
+local function expectTip(step, link, pattern)
+    local text = tip(link)
+    if not text:find(pattern, 1, true) then
+        io.stderr:write(("ÉCHEC %s : attendu « %s », obtenu « %s »\n"):format(step, pattern, text)); os.exit(1)
+    end
+    io.stdout:write("ok   ", step, "\n")
+end
+expectTip("revente : mailles force", "mail", "intéresse 1 classe sur 9")
+expectTip("revente : la spé nommée", "mail", "Guerrier|cff8a8a96 Fureur|r 100 %")
+expectTip("revente : cuir porté par un guerrier", "gloves", "Guerrier|cff8a8a96 Fureur|r")
+expectTip("revente : arme sans stats", "sword", "Guerrier|cff8a8a96 Fureur|r DPS")
+expectTip("revente : endurance pour tous", "ring", "intéresse toutes les classes")
+if tip("bop") ~= "" then io.stderr:write("ÉCHEC objet lié quand ramassé affiché\n"); os.exit(1) end
+io.stdout:write("ok   revente : rien sur un objet lié quand ramassé\n")
 
 -- Fenêtres : /fdp (modules à gauche) et /fdp macros se construisent sans erreur.
 SlashCmdList.FRERESDEPEE("")
