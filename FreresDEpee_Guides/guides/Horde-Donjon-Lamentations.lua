@@ -1,10 +1,16 @@
 if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde des Cavernes des lamentations (Tarides), toutes classes.
 -- Givers : Tonga (La Croisée), Hamuul, Nara et Zamah (Thunder Bluff), Bigglefuzz et Mebok
--- (Cabestan), Ebru (au-dessus de l'entrée). Rendus à Cabestan, à La Croisée puis à Thunder Bluff.
--- Protégées : la chaîne des druides du Croc (1489 demande 880 Source de vie, quête des Tarides)
--- et 1491 Les potions d'intelligence (après 865 Les cornes de raptors).
--- Coupée : 1486 Les peaux communes (20 peaux à ~23 %, ~175 kills en duo).
+-- (Cabestan), Ebru et Nalpak (au-dessus de l'entrée). Rendus à Cabestan, à La Croisée puis à
+-- Thunder Bluff.
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée.
+-- Prérequis inclus : la chaîne de Tonga (870 Les Bassins oubliés, 877 L'oasis stagnante, 880
+-- Source de vie) qui ouvre 1489 et la chaîne des druides du Croc, et 865 Les cornes de raptors
+-- (Mebok) qui ouvre 1491 Les potions d'intelligence. Aucun guide de région ne les contient :
+-- écrites depuis QuestieDB. Seule la position du test des graines (877, sans position dans
+-- QuestieDB) vient du guide RestedXP Horde 13-23 Barrens.
+-- 1486 Les peaux communes (Nalpak) est incluse malgré ses 20 peaux à ~23 % : farm long en duo,
+-- averti dans l'étape.
 -- Données : QuestieDB Forever (tools/questiedb.py). Dans l'instance, QuestieDB n'a pas de
 -- coordonnées : ordre des boss décrit dans le texte.
 
@@ -18,13 +24,48 @@ RXPGuides.RegisterGuide([[
 #group Guide FDP Donjons (Horde)
 #subgroup Donjons
 
--- ===== La Croisée et Thunder Bluff : les druides du Croc =====
+-- ===== Prérequis : la chaîne de Tonga (La Croisée) =====
 step
     .goto The Barrens,52.26,31.93
     >>Parle à |cRXP_FRIENDLY_Tonga Runetotem|r à La Croisée
+    .accept 870 >>Accepte Les Bassins oubliés
+    .target 3448
+step
+    .goto The Barrens,45.06,22.53
+    >>Va aux Bassins oubliés, au nord-ouest de La Croisée, et plonge jusqu'à la fissure bouillonnante au fond de l'eau
+    .complete 870,1 --Explorer les eaux des Bassins oubliés
+    .isOnQuest 870
+step
+    .goto The Barrens,52.26,31.93
+    >>Retourne voir |cRXP_FRIENDLY_Tonga Runetotem|r
+    .turnin 870 >>Rends Les Bassins oubliés
+    .accept 877 >>Accepte L'oasis stagnante
+    .target 3448
+step
+    .goto The Barrens,55.60,42.70
+    >>Va à l'oasis stagnante, au sud-est de La Croisée, et clique la fissure bouillonnante sous l'eau pour tester les |cRXP_LOOT_Graines séchées|r
+    .complete 877,1 --Tester les graines séchées
+    .isOnQuest 877
+step
+    .goto The Barrens,52.26,31.93
+    >>Retourne voir |cRXP_FRIENDLY_Tonga Runetotem|r
+    .turnin 877 >>Rends L'oasis stagnante
+    .accept 880 >>Accepte Source de vie
+    .target 3448
+step
+    .goto The Barrens,46.78,39.94
+    >>Va à l'oasis des lamentations, au sud-ouest de La Croisée. Tue les |cRXP_ENEMY_Gueules d'acier des oasis|r pour leurs |cRXP_LOOT_Carapaces altérées|r
+    .complete 880,1 --Carapace de Gueule d'acier altérée (8)
+    .mob 3461
+    .isOnQuest 880
+
+-- ===== La Croisée et Thunder Bluff : les druides du Croc =====
+step
+    .goto The Barrens,52.26,31.93
+    >>Retourne voir |cRXP_FRIENDLY_Tonga Runetotem|r
+    .turnin 880 >>Rends Source de vie
     .accept 1489 >>Accepte Hamuul Runetotem
     .target 3448
-    .isQuestTurnedIn 880
 step
     #completewith Zamah
     .goto Thunder Bluff,78.62,28.56,40 >>Va à Thunder Bluff (vol depuis La Croisée)
@@ -62,9 +103,20 @@ step
 step
     .goto The Barrens,62.37,37.62
     >>Parle à |cRXP_FRIENDLY_Mebok Mizzyrix|r
+    .accept 865 >>Accepte Les cornes de raptors
+    .target 3446
+step
+    .goto The Barrens,60.25,32.21
+    >>Au nord-ouest de Cabestan, tue les |cRXP_ENEMY_Faucheurs solécailles|r pour leurs |cRXP_LOOT_Cornes de raptor intactes|r
+    .complete 865,1 --Corne de raptor intacte (5)
+    .mob 3256
+    .isOnQuest 865
+step
+    .goto The Barrens,62.37,37.62
+    >>Retourne voir |cRXP_FRIENDLY_Mebok Mizzyrix|r
+    .turnin 865 >>Rends Les cornes de raptors
     .accept 1491 >>Accepte Les potions d'intelligence
     .target 3446
-    .isQuestTurnedIn 865
 step
     #label Bigglefuzz
     .goto The Barrens,63.09,37.61
@@ -82,6 +134,17 @@ step
     >>Parle à |cRXP_FRIENDLY_Ebru|r
     .accept 1487 >>Accepte L'éradication des Déviants
     .target 5768
+step
+    .goto The Barrens,45.99,35.66
+    >>Parle à |cRXP_FRIENDLY_Nalpak|r, tout près d'Ebru
+    .accept 1486 >>Accepte Les peaux communes
+    .target 5767
+step
+    #completewith FinLamentations
+    >>Ramasse les |cRXP_LOOT_Peaux de déviant|r sur les déviants de la grotte d'accès et de l'instance
+    >>|cRXP_WARN_Farm long en duo (20 peaux à ~23 %, ~175 kills) : chacun doit looter ses objets|r
+    .complete 1486,1 --Peau de déviant (20)
+    .isOnQuest 1486
 step
     #completewith FinLamentations
     >>Ramasse les |cRXP_PICK_Fleurs de serpent|r dans la grotte d'accès et dans l'instance
@@ -138,8 +201,18 @@ step
     .complete 1487,3 --Glacial déviant (7)
     .complete 1487,4 --Croc-d'effroi déviant (7)
     .complete 962,1 --Fleur de serpent (10)
+step
+    >>Finis les |cRXP_LOOT_Peaux de déviant|r avant de sortir
+    .complete 1486,1 --Peau de déviant (20)
+    .isOnQuest 1486
 
 -- ===== Rendus =====
+step
+    .goto The Barrens,45.99,35.66
+    >>Sors et parle à |cRXP_FRIENDLY_Nalpak|r
+    .turnin 1486 >>Rends Les peaux communes
+    .target 5767
+    .isOnQuest 1486
 step
     .goto The Barrens,46.01,35.74
     >>Sors et parle à |cRXP_FRIENDLY_Ebru|r
