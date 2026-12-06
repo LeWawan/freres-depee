@@ -604,6 +604,44 @@ local function BestChoice(list)
     return best, gain
 end
 
+-- Liens Wowhead : un addon ne peut pas ouvrir le navigateur, on affiche l'adresse à copier.
+local WOWHEAD = "https://www.wowhead.com/forever/" .. (GetLocale() == "frFR" and "fr/" or "")
+local COPY = {
+    text = "%s\n|cff8a8a96Ctrl+C pour copier|r", button1 = CLOSE, hasEditBox = true, editBoxWidth = 320,
+    OnShow = function(self, url)
+        local eb = (self.GetEditBox and self:GetEditBox()) or self.editBox or self.EditBox
+        eb:SetText(url); eb:HighlightText(); eb:SetFocus()
+    end,
+    EditBoxOnEscapePressed = function() StaticPopup_Hide("FRERESDEPEE_COPY") end,
+    EditBoxOnEnterPressed = function() StaticPopup_Hide("FRERESDEPEE_COPY") end,
+    timeout = 0, whileDead = true, hideOnEscape = true,
+}
+local function Copy(title, url)
+    StaticPopupDialogs.FRERESDEPEE_COPY = COPY
+    StaticPopup_Show("FRERESDEPEE_COPY", title, nil, url)
+end
+
+local function Links(info, x, y)
+    local links = { { "quête", WOWHEAD .. "quest=" .. info.id } }
+    local s = info.q.start
+    if s then links[2] = { "donneur", WOWHEAD .. (s.kind or "npc") .. "=" .. s.id } end
+    Line(HEX.label .. "Wowhead|r", x, y, 60)
+    local bx = x + 58
+    for _, l in ipairs(links) do
+        local f = FS("GameFontHighlightSmall"); f:SetText("|cff66bbff" .. l[1] .. "|r"); f:SetPoint("TOPLEFT", bx, y)
+        local wd = f:GetStringWidth()
+        local h = HIT(bx - 3, y + 2, wd + 6, 15, function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:AddLine(l[2], 1, 1, 1)
+            GameTooltip:AddLine("Clic : copier le lien", 0.6, 0.8, 1)
+            GameTooltip:Show()
+        end, function() Copy(info.name, l[2]) end)
+        h:SetFrameLevel(child:GetFrameLevel() + 2) -- au-dessus de la zone de la carte
+        bx = bx + wd + 14
+    end
+    return 14
+end
+
 local function Card(info, y)
     local x, w, top = CARD_X + 10, CARD_W - 16, y
     local done, cur = info.status == "done", info.status == "cur"
@@ -664,6 +702,7 @@ local function Card(info, y)
         if info.choices then
             y = y - Items("Au choix", info.choices, info.counts, x, y, nil, BestChoice(info.choices)) - 2
         end
+        y = y - Links(info, x, y) - 2
     end
     y = y - 4
     local h = top - y
