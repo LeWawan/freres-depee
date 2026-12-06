@@ -4,10 +4,12 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Vark Battlescar et Selendra (village de Shadowprey), Paria centaure (sud de la Désolace),
 -- Saule (centre-est de la Désolace), Cavindra (entrée de Maraudon), Celebras le Racheté et
 -- l'Esprit de Zaetar (instance).
--- Itinéraire : Orgrimmar -> Thunder Bluff -> Shadowprey -> Paria -> Saule -> grottes
+-- Itinéraire : Orgrimmar -> Thunder Bluff -> Shadowprey -> Shen'dralas (chaîne des pylônes,
+-- villages magram et gelkis) -> Paria -> Saule -> grottes
 -- extérieures (Prophète sans nom, Kolk, Gelk, Magra, Ombréclats, bassin orange) -> aile
 -- violette -> aile orange -> Maraudon intérieur (Celebras, Theradras) -> Saule -> Paria ->
--- Shadowprey -> Thunder Bluff -> Orgrimmar -> Reflet-de-Lune (Graine de vie).
+-- Shadowprey -> Thunder Bluff -> Orgrimmar -> Reflet-de-Lune (Graine de vie). Astrebois
+-- (Shen'dralas) entre Saule et le Paria au retour.
 -- Gravures théradriques (7028) : 15 chacun, 20-44 % sur 8 des 32 mobs (vignes, dryades,
 -- pétriers), moins de 20 % sur les autres et les boss : ~70 à 150 kills en duo, couverts par un
 -- passage complet de l'instance.
@@ -15,10 +17,14 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- (XP pleine jusqu'au niveau 47), gardée parce que la route passe par Orgrimmar.
 -- La radiance d'An'she (96776) : quête Forever sans XP connue, objet sans emplacement dans
 -- QuestieDB, gardée parce que la route passe par Thunder Bluff.
--- Coupées :
---   93404 Pourriture et regret (après 93594 du guide Shen'dralas : XP inconnue, la chaîne
---   voisine donne 360-390 xp, objet sans emplacement, deux allers-retours dans Shen'dralas),
---   93601, 93604 et 93606 (suites de 93404, Souilles de Tranchebauge),
+-- Prérequis inclus : 93404 Pourriture et regret demande 93594, au bout de la chaîne des
+-- pylônes de Shen'dralas (92914, 96010, 96018, 93016, 93394, 93341, 93594). Étapes copiées de
+-- Horde-Shendralas.lua, réduites aux quêtes de la chaîne. Un joueur qui a déjà fait la chaîne
+-- passe ces étapes (accept validé si rendue, objectifs et trajets gardés par .isOnQuest).
+-- 93404 se rend chez Astrebois, dans les jardins Lugubres, avec la Fiole d'eau de Chanteterre
+-- prise au petit geyser du bassin de Grippe-charogne (ForeverDungeonJournal QuestUpdates.lua).
+-- Hors guide de donjon :
+--   93601, 93604 et 93606 (suites de 93404, quêtes des Souilles de Tranchebauge),
 --   7041 La corruption de Vylelangue, 7065 Corruption de la terre et de la graine, 7070
 --   Fragments d'Ombréclat (versions Alliance),
 --   8635 L'Ancien Splitrock (Fête lunaire, saisonnière, rendu dans Maraudon).
@@ -71,7 +77,110 @@ step
     >>Parle à |cRXP_FRIENDLY_Selendra|r, au sud du village
     .accept 7064 >>Accepte Corruption de la terre et de la graine
     .target 13699
+
+-- ===== Prérequis : chaîne des pylônes de Shen'dralas =====
 step
+    #completewith ArriveeShenMara
+    .goto Desolace,65.41,84.21,30 >>Longe le sud de la Désolace vers l'est jusqu'à |cRXP_FRIENDLY_Orgrul|r, au sud du village magram. |cRXP_WARN_Route non vérifiée en jeu : l'entrée de la vallée des Ossements est là d'après QuestieDB|r
+    .zoneskip 2652
+    .isQuestAvailable 93594
+step
+    #label ArriveeShenMara
+    .goto 2652,35.71,12.66,30 >>Entre dans Shen'dralas par la vallée des Ossements
+    .isQuestAvailable 93594
+step
+    .goto 2652,43.66,34.36
+    >>Clique sur le |cRXP_PICK_Pylône shen'dralar|r au sud de la vallée
+    .accept 92914 >>Accepte D'étranges pylônes
+step
+    .goto 2652,72.76,23.11,15
+    >>Va à l'est trouver l'autre pylône. |cRXP_WARN_Les Nécrobis sont élites 45 : contourne-les|r
+    .complete 92914,1 --Pylône de l'est trouvé
+    .isOnQuest 92914
+step
+    .goto 2652,35.17,46.61
+    >>Va au sud-ouest voir |cRXP_FRIENDLY_Mordent Ombrégale|r. |cRXP_WARN_Des Protecteurs de pylône naissants (élites 43) rôdent autour de lui|r
+    .turnin 92914 >>Rends D'étranges pylônes
+    .accept 96010 >>Accepte Des fragments de pylône
+    .target 253471
+step
+    #completewith FragmentMagramMara
+    .goto 2652,35.71,12.66,30 >>Remonte au nord par la vallée des Ossements et ressors en Désolace
+    .isOnQuest 96010
+step
+    #label FragmentMagramMara
+    .goto Desolace,68.00,78.90
+    >>Au village magram, ramasse le |cRXP_LOOT_Fragment de pylône|r gardé par les centaures
+    .complete 96010,1 --Fragment de pylône
+    .isOnQuest 96010
+step
+    .goto Desolace,36.20,85.60
+    >>Va à l'ouest jusqu'au village gelkis et ramasse l'|cRXP_LOOT_Éclat de pylône|r gardé par les centaures
+    .complete 96010,2 --Éclat de pylône
+    .isOnQuest 96010
+step
+    .goto Desolace,65.41,84.21,30 >>Retourne à l'est jusqu'à l'entrée de la vallée des Ossements, près d'|cRXP_FRIENDLY_Orgrul|r
+    .isOnQuest 96010
+step
+    .goto 2652,35.17,46.61
+    >>Retourne voir |cRXP_FRIENDLY_Mordent Ombrégale|r
+    .turnin 96010 >>Rends Des fragments de pylône
+    .accept 96018 >>Accepte Alimenter les pylônes
+    .target 253471
+step
+    .goto 2652,47.40,76.50,20 >>Va au sud jusqu'au temple de Shen'dralas
+    .isOnQuest 96018
+step
+    .goto 2652,47.40,76.50,0
+    .goto 2652,43.66,34.36,15,0
+    .goto 2652,72.76,23.11,15,0
+    >>Prends le |cRXP_PICK_Tamis à mana|r dans le temple, utilise-le pour recueillir les |cRXP_PICK_Cristaux de mana anciens|r, puis charge les pylônes (43,34 et 73,23)
+    >>|cRXP_WARN_Emplacements absents de QuestieDB : suis le texte de la quête et la carte du jeu|r
+    .complete 96018,1
+    .isOnQuest 96018
+step
+    .goto 2652,35.17,46.61
+    >>Retourne voir |cRXP_FRIENDLY_Mordent Ombrégale|r
+    .turnin 96018 >>Rends Alimenter les pylônes
+    .accept 93016 >>Accepte Une courte leçon d'histoire
+    .turnin 93016 >>Rends Une courte leçon d'histoire
+    .accept 93394 >>Accepte Rencontre avec le magistère
+    .target 253471
+step
+    .goto 2652,47.40,76.50
+    >>Dans le temple, parle au |cRXP_FRIENDLY_Magistère Kirandis|r
+    .turnin 93394 >>Rends Rencontre avec le magistère
+    .target 254656
+    .isOnQuest 93394
+step
+    .goto 2652,53.32,76.02
+    >>Parle à |cRXP_FRIENDLY_Mithéra|r
+    .accept 93341 >>Accepte Les jardins Lugubres
+    .target 254578
+step
+    .goto 2652,70.21,79.71
+    >>À l'est, examine le |cRXP_PICK_Piédestal|r des jardins Lugubres
+    .complete 93341,1 --Piédestal examiné
+    .isOnQuest 93341
+step
+    .goto 2652,53.32,76.02
+    >>Retourne voir |cRXP_FRIENDLY_Mithéra|r au temple
+    .turnin 93341 >>Rends Les jardins Lugubres
+    .accept 93594 >>Accepte Des nouvelles du jardin
+    .target 254578
+step
+    .goto 2652,69.66,71.78
+    >>Parle à |cRXP_FRIENDLY_Astrebois|r dans les jardins
+    .turnin 93594 >>Rends Des nouvelles du jardin
+    .accept 93404 >>Accepte Pourriture et regret
+    .target 254674
+step
+    #completewith PariaMara
+    .goto 2652,35.71,12.66,30 >>Remonte au nord par la vallée des Ossements et ressors en Désolace
+    .zoneskip Desolace
+    .isOnQuest 93404
+step
+    #label PariaMara
     .goto Desolace,50.42,86.65
     >>Va à l'est voir le |cRXP_FRIENDLY_Paria centaure|r, au sud de la Désolace. Lis les |cRXP_LOOT_Instructions du Paria|r qu'il te donne
     .accept 7067 >>Accepte Les instructions du paria
@@ -186,6 +295,10 @@ step
     .target 13716
     .isOnQuest 7046
 step
+    >>Aux chutes de Chanteterre, dans les bassins où nage |cRXP_ENEMY_Grippe-charogne|r, remplis la |cRXP_LOOT_Fiole d'eau de Chanteterre|r au petit |cRXP_PICK_geyser|r (Éclaboussure de Chanteterre)
+    .collect 258296,1,93404 --Fiole d'eau de Chanteterre
+    .isOnQuest 93404
+step
     #label Theradras
     >>Descends aux chutes de Chanteterre et tue la |cRXP_ENEMY_Princesse Theradras|r, dernier boss (après Glissement de terrain, l'artisan Gizlock et Grippe-charogne)
     .complete 7064,1 --Princesse Theradras
@@ -203,7 +316,22 @@ step
     .target 13656
     .isOnQuest 7028
 step
-    .goto Desolace,50.42,86.65
+    #completewith AstreboisRendu
+    .goto Desolace,65.41,84.21,30 >>Va au sud-est jusqu'à la vallée des Ossements, près d'|cRXP_FRIENDLY_Orgrul|r, et entre dans Shen'dralas
+    .zoneskip 2652
+    .isOnQuest 93404
+step
+    #label AstreboisRendu
+    .goto 2652,69.66,71.78
+    >>Dans les jardins Lugubres, utilise la |cRXP_LOOT_Fiole d'eau de Chanteterre|r sur l'arbre en feu à côté d'|cRXP_FRIENDLY_Astrebois|r (pas sur Astrebois), puis parle-lui
+    .complete 93404,1
+    .complete 93404,2
+    .turnin 93404 >>Rends Pourriture et regret
+    .use 258296
+    .target 254674
+    .isOnQuest 93404
+step
+        .goto Desolace,50.42,86.65
     >>Va voir le |cRXP_FRIENDLY_Paria centaure|r au sud
     .turnin 7067 >>Rends Les instructions du paria
     .target 13717
