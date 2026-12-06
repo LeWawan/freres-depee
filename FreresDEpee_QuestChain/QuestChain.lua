@@ -515,7 +515,7 @@ local function TEX(layer, r, g, b, a)
     return t
 end
 
-local function ItemButton(id, n, x, y, dim)
+local function ItemButton(id, n, x, y, dim, gain)
     used.btn = used.btn + 1
     local b = pool.btn[used.btn]
     if not b then
@@ -526,10 +526,14 @@ local function ItemButton(id, n, x, y, dim)
         b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetPoint("TOPLEFT", 1, -1); b.icon:SetPoint("BOTTOMRIGHT", -1, 1)
         b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
         b.count = b:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall"); b.count:SetPoint("BOTTOMRIGHT", 1, 0)
+        -- halo du meilleur choix
+        b.glow = b:CreateTexture(nil, "OVERLAY"); b.glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
+        b.glow:SetBlendMode("ADD"); b.glow:SetVertexColor(0.3, 1, 0.4); b.glow:SetPoint("CENTER"); b.glow:SetSize(ICON * 1.9, ICON * 1.9)
         b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
         b:SetScript("OnEnter", function(self)
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.id) else GameTooltip:SetHyperlink("item:" .. self.id) end
+            if self.gain then GameTooltip:AddLine(("Meilleur choix (%+.1f)"):format(self.gain), 0.3, 1, 0.4) end
             GameTooltip:Show()
         end)
         b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -551,6 +555,8 @@ local function ItemButton(id, n, x, y, dim)
     b.border:SetVertexColor(qr, qg, qb, 1)
     b.count:SetText(n and n > 1 and n or "")
     b:SetAlpha(dim and 0.5 or 1)
+    b.gain = gain
+    b.glow:SetShown(gain ~= nil)
     b:ClearAllPoints(); b:SetPoint("TOPLEFT", x, y); b:Show()
 end
 
@@ -571,17 +577,31 @@ local function Line(text, x, y, w, font)
     return f:GetStringHeight(), f
 end
 
-local function Items(label, list, counts, x, y, dim)
+local function Items(label, list, counts, x, y, dim, best, gain)
     Line(HEX.label .. label .. "|r", x, y - (ICON - 10) / 2, 60)
     local bx = x + 58
     local maxX = CARD_X + CARD_W - ICON - 4
     local rows = 1
     for _, it in ipairs(list) do
         if bx > maxX then bx = x + 58; y = y - ICON - 3; rows = rows + 1 end
-        ItemButton(it, counts[it], bx, y, dim)
+        ItemButton(it, counts[it], bx, y, dim, it == best and gain or nil)
         bx = bx + ICON + 4
     end
     return rows * (ICON + 3)
+end
+
+-- Meilleur objet au choix pour ta spé, d'après Forever Leveling BiS s'il est installé
+-- (ForeverLevelingBiS_API.GetGain : le gain affiché dans ses infobulles).
+local function BestChoice(list)
+    local FLB = _G.ForeverLevelingBiS_API
+    if type(FLB) ~= "table" or not FLB.GetGain or (FLB.version or 1) < 2 then return end
+    local best, gain
+    for _, iid in ipairs(list) do
+        local _, link = GetItemInfo(iid)
+        local g = link and FLB.GetGain(link)
+        if g and (not gain or g > gain) then best, gain = iid, g end
+    end
+    return best, gain
 end
 
 local function Card(info, y)
@@ -641,7 +661,9 @@ local function Card(info, y)
     end
     if not done then
         if info.items then y = y - Items("Reçu", info.items, info.counts, x, y) - 2 end
-        if info.choices then y = y - Items("Au choix", info.choices, info.counts, x, y) - 2 end
+        if info.choices then
+            y = y - Items("Au choix", info.choices, info.counts, x, y, nil, BestChoice(info.choices)) - 2
+        end
     end
     y = y - 4
     local h = top - y
@@ -843,6 +865,9 @@ local function Create()
         C_Timer.After(0.5, function() queued = nil; if panel:IsShown() then ns.Refresh() end end)
     end
     ns.OnRun = refresh -- passage enregistré, une seconde après le rendu
+    -- meilleur choix recalculé quand l'équipement, la spé ou les poids changent
+    local FLB = _G.ForeverLevelingBiS_API
+    if type(FLB) == "table" and FLB.OnChanged then FLB.OnChanged(refresh) end
     panel:SetScript("OnEvent", function(_, event, itemId)
         if event == "GET_ITEM_INFO_RECEIVED" then
             if not waitingItems[itemId] then return end

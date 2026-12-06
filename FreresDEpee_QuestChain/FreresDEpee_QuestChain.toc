@@ -6,7 +6,7 @@
 ## Version: 1.8.0
 ## X-License: MIT
 ## Dependencies: FreresDEpee
-## OptionalDeps: QuestieDB, Questie
+## OptionalDeps: QuestieDB, Questie, ForeverLevelingBiS
 
 QuestChain.lua
 Profit.lua
