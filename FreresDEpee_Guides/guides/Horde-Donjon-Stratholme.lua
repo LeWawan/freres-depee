@@ -1,39 +1,53 @@
 if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde de Stratholme (nord des Maleterres de l'est), toutes classes.
--- Givers : Tirion Fordring (maison de Tirion), Artiste Renfray et Magistrat Marduke (Caer
--- Darrow), Leonid Barthalomew, Smokey LaRue, Duc Nicholas Zverenhoff, Conservateur Alen et
--- Seigneur Maxwell Tyrosus (chapelle de l'Espoir de Lumière), Nathanos le Flétrisseur (ferme
--- des Marris), Egan (Terreval), Aurius (dans l'instance, côté vivant).
+-- Givers : Dame Sylvanas Windrunner (Undercity), Tirion Fordring (maison de Tirion), Nathanos
+-- le Flétrisseur (ferme des Marris), Orthas (Maleterres de l'est, paladin), Artiste Renfray,
+-- Eva Sarkhoff et Magistrat Marduke (Caer Darrow), Leonid Barthalomew, Betina Bigglezink,
+-- Smokey LaRue, Duc Nicholas Zverenhoff, Conservateur Alen et Seigneur Maxwell Tyrosus
+-- (chapelle de l'Espoir de Lumière), Egan (Terreval), Aurius (dans l'instance, côté vivant).
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée. Les prérequis sont donc
+-- inclus, même hors de la zone. Un joueur qui les a déjà faits passe ces étapes (accept validé
+-- si rendue, objectifs et rendus gardés par .isOnQuest).
+-- Prérequis inclus :
+--   5961 Le champion de la reine banshee (Sylvanas, Undercity) ;
+--   chaîne de Tirion pour 5846 et 5848 : 5542, 5543, 5544, 5742, 5781, 5845 ;
+--   chaîne de Nathanos pour 6163 Ramstein : 6022, 6042, 6133, puis 6135 et 6136 ;
+--   ces deux chaînes copiées de Horde-EasternPlaguelands.lua (étapes hors chaîne et gate
+--   .xp <58,1 retirés) ;
+--   chaîne d'Eva Sarkhoff pour 5461 et 5463 : 5382, 5515, 5384 (copiées de
+--   Horde-Donjon-Scholomance.lua). Elle se fait dans Scholomance : il faut la clé squelette sur
+--   un membre du groupe (chaîne de la clé dans le guide de Scholomance, pas un prérequis de
+--   quête) ;
+--   paladin : 84318 Ohé ! et 84319 Oh non, que nenni ! avant 84330 Un zeste de nécromancie
+--   (ordre donné par ForeverDungeonJournal QuestChains.lua, absent de QuestieDB), écrites
+--   depuis QuestieDB et ForeverDungeonJournal. Orthas apparaît quand on tue la Goule à gueule
+--   béante au nord de Darrowshire ; on le rappelle avec sa Dent en or pour les rendus.
+-- Ajoutées : 5212 La chair ne ment pas et 5213 L'agent actif (Betina Bigglezink).
 -- Données : QuestieDB Forever (tools/questiedb.py), zone 2017 (quêtes et PNJ de l'instance).
 -- XP de xpDB-classic.lua. Entrées : porte principale 26.5,10.4 et entrée de service 41.5,17.7
 -- (QuestieDB dungeons.lua, entrées Classic).
 -- Dans l'instance, QuestieDB n'a pas de coordonnées : ordre des salles décrit dans le texte.
--- Itinéraire : Tirion -> Caer Darrow -> Stromgarde (Arathi) -> Caer Darrow -> Espoir de
--- Lumière -> Nathanos -> Egan -> côté vivant jusqu'à Balnazzar -> Espoir de Lumière -> côté
--- mort-vivant jusqu'au baron Rivendare -> Espoir de Lumière -> Nathanos -> Egan -> Tirion (fin).
--- Protégées (quêtes venues d'autres guides) :
---   5846 L'amour et la famille (après 5845, Maleterres de l'est), accept protégé par
---   .isQuestTurnedIn 5845 ;
---   5461 L'humain, Ras Murmegivre (après 5384, Scholomance), accept protégé par
---   .isQuestTurnedIn 5384, puis 5462 et 5463/5464 (le cadeau de Menethil) protégées par
---   .isOnQuest. Chaîne 5461-5464 : ~26 450 xp, et 5464 ouvre 5465/5466 dans Scholomance ;
---   5282 Âmes tourmentées (après 5281, prise à l'Espoir de Lumière, rendue à Egan par le guide
---   des Maleterres de l'est) ;
---   6163 Ramstein (après 6135 et 6136, Maleterres de l'est), accept protégé par les deux.
--- Taux : Eau sacrée de Stratholme dans les Caisses de fournitures, taux inconnu ;
--- Tabac de Grimm 63 % sur Ezra Grimm (wowheadData).
--- Coupées :
---   5212 La chair ne ment pas (10 échantillons à 0,6-11 %, ~420 kills en duo en moyenne, ~180 sur
---   les meilleurs mobs, chaîne 13 200 xp,
---   66 xp/kill) et 5213 L'agent actif (suite de 5212),
---   8945 La supplique du mort et 8946 (course chronométrée du baron, chaîne d'Anthion),
---   8968 et 8991 Morceaux de l'amulette du seigneur Valthalak (ensemble de donjon 2),
---   8929, 8930, 8947-8959, 9016-9022 et An Earnest Proposition / Just Compensation (Anthion,
---   ensemble de donjon 2),
---   5465 Souvenir lié et 5466 (suite de 5464, rendue à Caer Darrow, chaîne de Scholomance),
---   5861 Trouver Myranda (suite de 5848, Maleterres de l'Ouest puis Âtre-du-Roi, chaîne d'élites),
---   5305, 5307, 8869 (forge), 9121 et suivantes (accès à Naxxramas), 5508, 5509 et pierres du
---   Fléau (réputation Aube d'argent), quêtes de classe (aucune Horde dans la zone 2017).
+-- Don de Menethil : rune au sol de la salle du baron Rivendare (ForeverDungeonJournal).
+-- Itinéraire : Undercity -> maison de Tirion -> sud-ouest et Nathanos -> Croisée de Corin ->
+-- nord (Quel'Lithien) -> Tirion -> Basse-crypte -> Nathanos (Crépuscaile) -> Tirion ->
+-- Creusechair et Bourg-du-Nord -> Nathanos -> Tirion -> Caer Darrow et Scholomance (Eva) ->
+-- Stromgarde -> Caer Darrow -> Espoir de Lumière -> Egan -> côté vivant jusqu'à Balnazzar ->
+-- Espoir de Lumière -> côté mort-vivant jusqu'au baron Rivendare -> Espoir de Lumière ->
+-- Nathanos -> Egan -> Tirion (fin).
+-- Taux : Eau sacrée de Stratholme dans les Caisses de fournitures, taux inconnu ; Tabac de
+-- Grimm 63 % sur Ezra Grimm (wowheadData) ; Echantillon de chair pestiférée 0,6 à 11 % selon
+-- le mob (wowheadData), farm long : continue sur les deux côtés. Chair de ver putride 34 % (~88
+-- kills en duo, repris du guide des Maleterres de l'est).
+-- Hors guide de donjon :
+--   8945 La supplique du mort, 8946, 8968 et 8991 Morceaux de l'amulette du seigneur
+--   Valthalak, 8913, 8921-8930, 8947-8950, 8957, 8961, 8962, 8966, 8970, 8978, 8985, 9015,
+--   9016-9022, 9032 (chaîne du set de donjon 2, Anthion et Valthalak, niveau requis 58),
+--   5465 Souvenir lié et 5466 La Liche, Ras Murmegivre (suite de 5464, quêtes de Scholomance,
+--   dans le guide de Scholomance),
+--   5861 Trouver Myranda (suite de 5848 faite dehors, Maleterres de l'Ouest : pas une quête du
+--   donjon), 84332 La gratitude de Thane (coffre après 84330, pas une quête du donjon),
+--   5305, 5307, 8869 (forge), 9121 et suivantes (accès à Naxxramas, raid), 5508, 5509 et
+--   pierres du Fléau (réputation Aube d'argent).
 
 RXPGuides.RegisterGuide([[
 #classic
@@ -45,13 +59,201 @@ RXPGuides.RegisterGuide([[
 #group Guide FDP Donjons (Horde)
 #subgroup Donjons
 
--- ===== Tirion et Caer Darrow =====
+-- ===== Prérequis : Undercity =====
+step
+    .goto Undercity,58.05,91.79
+    >>Va à Undercity, dans la Chambre royale, et parle à |cRXP_FRIENDLY_Dame Sylvanas Windrunner|r
+    .accept 5961 >>Accepte Le champion de la reine banshee
+    .target 10181
+
+-- ===== Prérequis : Tirion et Nathanos =====
+step
+    #completewith TirionStrat1
+    .goto Eastern Plaguelands,5.16,35.57,30 >>Va aux Maleterres de l'est par les Maleterres de l'Ouest : la maison de Tirion est juste à l'est du pont sur la rivière Thondroril
+step
+    #label TirionStrat1
+    .goto Eastern Plaguelands,5.16,35.57
+    >>Parle à |cRXP_FRIENDLY_Tirion Fordring|r
+    .accept 5542 >>Accepte Chiens-démons
+    .accept 5543 >>Accepte Ciel couleur de sang
+    .accept 5544 >>Accepte Larve putride
+    .target 1855
+step
+    #completewith TirionStrat2
+    >>Tue les |cRXP_ENEMY_Larves putrides|r et les |cRXP_ENEMY_Dévoreurs putrides|r croisés en route pour leur |cRXP_LOOT_Chair|r. |cRXP_WARN_Farm long en duo (~88 kills) : chacun doit looter ses objets|r
+    .complete 5544,1 --Chair de Ver putride (15)
+    .mob 8603
+    .mob 8605
+    .isOnQuest 5544
+step
+    .goto Eastern Plaguelands,15.00,58.00
+    >>Au sud de la maison de Tirion, tue les |cRXP_ENEMY_Chiens pestiférés chétifs|r et les |cRXP_ENEMY_Chauves-souris pestiférées|r
+    .complete 5542,1 --Chien pestiféré chétif (20)
+    .complete 5543,1 --Chauve-souris pestiférée (30)
+    .mob 8596
+    .mob 8600
+    .mob 8603
+    .isOnQuest 5542
+step
+    .goto Eastern Plaguelands,22.23,63.51
+    >>Parle à |cRXP_FRIENDLY_Nathanos le Flétrisseur|r à la ferme des Marris
+    .turnin 5961 >>Rends Le champion de la reine banshee
+    .accept 6022 >>Accepte Tuer utile
+    .accept 6042 >>Accepte Les petits soucis de la non-vie
+    .accept 6133 >>Accepte L'ordre du seigneur forestier
+    .target 11878
+step << Paladin
+    .goto Eastern Plaguelands,24.10,69.30,20 >>Va au nord de Darrowshire, entre la ferme des Marris et la Basse-crypte
+    .isQuestAvailable 84318
+step << Paladin
+    >>Tue une |cRXP_ENEMY_Goule à gueule béante|r : |cRXP_FRIENDLY_Orthas|r apparaît. Parle-lui, il te donne sa |cRXP_LOOT_Dent en or préférée|r
+    .accept 84318 >>Accepte Ohé !
+    .mob 228620
+    .target 228619
+step
+    .goto Eastern Plaguelands,52.50,57.50
+    >>À la Croisée de Corin, tue les |cRXP_ENEMY_Magiciens noirs|r, |cRXP_ENEMY_Goules bredouillantes|r et |cRXP_ENEMY_Serviteurs invisibles|r pour 7 |cRXP_LOOT_Pourritures vivantes|r, puis utilise le |cRXP_LOOT_Mortier et pilon|r. |cRXP_WARN_La pourriture disparaît après 10 minutes : farmez l'un après l'autre (~28 kills chacun)|r
+    .complete 6022,1 --Pourriture coagulée
+    .use 15454
+    .mob 8526
+    .mob 8531
+    .mob 8538
+    .isOnQuest 6022
+step << Paladin
+    .goto Eastern Plaguelands,53.50,58.60
+    >>Ramasse le |cRXP_PICK_Marteau d'Orthas|r, à l'étage de la maison à deux niveaux la plus à l'est de la Croisée de Corin
+    .complete 84318,1 --Marteau de guerre orné
+    .isOnQuest 84318
+step << Paladin
+    .goto Eastern Plaguelands,53.44,58.53
+    >>Frotte la |cRXP_LOOT_Dent en or préférée d'Orthas|r pour l'appeler et parle à |cRXP_FRIENDLY_Orthas|r
+    .turnin 84318 >>Rends Ohé !
+    .accept 84319 >>Accepte Oh non, que nenni !
+    .use 227687
+    .target 228619
+step
+    .goto Eastern Plaguelands,50.00,48.00
+    >>Tue les |cRXP_ENEMY_Chiens pestiférés|r et les |cRXP_ENEMY_Chauves-souris pestiférées nuisibles|r au centre de la zone
+    .complete 5542,2 --Chien pestiféré (5)
+    .complete 6042,1 --Chauve-souris pestiférée nuisible (20)
+    .mob 8597
+    .mob 8601
+    .mob 8603
+    .isOnQuest 5542
+step
+    .goto Eastern Plaguelands,45.30,12.70
+    >>Au pavillon de Quel'Lithien, tue les |cRXP_ENEMY_Forestiers|r, |cRXP_ENEMY_Eclaireurs|r et |cRXP_ENEMY_Bûcherons|r et ramasse le |cRXP_PICK_Registre de Quel'Thalas|r dans le pavillon
+    .complete 6133,1
+    .complete 6133,2
+    .complete 6133,3
+    .complete 6133,4
+    .mob 8564
+    .mob 8565
+    .mob 8563
+    .isOnQuest 6133
+step
+    .goto Eastern Plaguelands,45.00,27.00
+    >>Tue les |cRXP_ENEMY_Chiens pestiférés frénétiques|r et les |cRXP_ENEMY_Chauves-souris pestiférées monstrueuses|r
+    .complete 5542,3 --Chien pestiféré frénétique (5)
+    .complete 6042,2 --Chauve-souris pestiférée monstrueuse (10)
+    .mob 8598
+    .mob 8602
+    .mob 8605
+    .isOnQuest 5542
+step << Paladin
+    .goto Eastern Plaguelands,27.50,23.10
+    >>Dans le bois de la Peste, tue les |cRXP_ENEMY_Horreurs raccommodées|r et les |cRXP_ENEMY_Abominations|r jusqu'à trouver l'|cRXP_LOOT_Armure de plaque partiellement digérée|r
+    .complete 84319,1 --Armure de plaque partiellement digérée
+    .mob 8543
+    .mob 8545
+    .isOnQuest 84319
+step << Paladin
+    >>Frotte la |cRXP_LOOT_Dent en or préférée d'Orthas|r pour l'appeler et parle à |cRXP_FRIENDLY_Orthas|r
+    .turnin 84319 >>Rends Oh non, que nenni !
+    .accept 84330 >>Accepte Un zeste de nécromancie
+    .use 227687
+    .target 228619
+step
+    #label TirionStrat2
+    .goto Eastern Plaguelands,5.16,35.57
+    >>Retourne voir |cRXP_FRIENDLY_Tirion Fordring|r
+    .turnin 5542 >>Rends Chiens-démons
+    .turnin 5543 >>Rends Ciel couleur de sang
+    .turnin 5544 >>Rends Larve putride
+    .accept 5742 >>Accepte Rédemption
+    .target 1855
 step
     .goto Eastern Plaguelands,5.16,35.57
-    >>Parle à |cRXP_FRIENDLY_Tirion Fordring|r, dans sa maison à l'ouest des Maleterres de l'est
+    >>Écoute l'histoire de |cRXP_FRIENDLY_Tirion Fordring|r
+    .complete 5742,1
+    .target 1855
+    .isOnQuest 5742
+step
+    .goto Eastern Plaguelands,5.16,35.57
+    >>Parle à |cRXP_FRIENDLY_Tirion Fordring|r
+    .turnin 5742 >>Rends Rédemption
+    .accept 5781 >>Accepte Aux mémoires perdues
+    .target 1855
+step
+    .goto Eastern Plaguelands,23.90,74.20
+    >>À la Basse-crypte, au sud, tue |cRXP_ENEMY_Mercutio Filthgorger|r pour le |cRXP_LOOT_Marteau de Taelan|r
+    .complete 5781,1 --Marteau de Taelan
+    .mob 11886
+    .isOnQuest 5781
+step
+    .goto Eastern Plaguelands,22.23,63.51
+    >>Retourne voir |cRXP_FRIENDLY_Nathanos le Flétrisseur|r
+    .turnin 6022 >>Rends Tuer utile
+    .turnin 6042 >>Rends Les petits soucis de la non-vie
+    .turnin 6133 >>Rends L'ordre du seigneur forestier
+    .accept 6135 >>Accepte Crépuscaile, oh comme je te hais !
+    .accept 6136 >>Accepte Le corpulent
+    .target 11878
+step
+    .goto Eastern Plaguelands,26.10,59.00
+    >>Tue |cRXP_ENEMY_Crépuscaile|r au nord de la ferme et prends sa |cRXP_LOOT_Fourrure|r. |cRXP_WARN_Élite 60 : en groupe|r
+    .complete 6135,1 --Touffe de fourrure de Crépuscaile
+    .mob 11897
+    .unitscan 11897
+    .isOnQuest 6135
+step
+    .goto Eastern Plaguelands,22.23,63.51
+    >>Retourne voir |cRXP_FRIENDLY_Nathanos le Flétrisseur|r
+    .turnin 6135 >>Rends Crépuscaile, oh comme je te hais !
+    .target 11878
+    .isOnQuest 6135
+step
+    .goto Eastern Plaguelands,5.16,35.57
+    >>Retourne voir |cRXP_FRIENDLY_Tirion Fordring|r
+    .turnin 5781 >>Rends Aux mémoires perdues
+    .accept 5845 >>Accepte De l'honneur perdu
+    .target 1855
+step
+    .goto Eastern Plaguelands,47.70,24.90
+    >>Tue |cRXP_ENEMY_Creusechair|r. |cRXP_WARN_Élite 61 : en groupe|r
+    .complete 6136,1 --Creusechair
+    .mob 11896
+    .unitscan 11896
+    .isOnQuest 6136
+step
+    .goto Eastern Plaguelands,62.50,26.80
+    >>À Bourg-du-Nord, ramasse le |cRXP_PICK_Symbole de l'honneur perdu|r
+    .complete 5845,1 --Symbole de l'honneur perdu
+    .isOnQuest 5845
+step
+    .goto Eastern Plaguelands,22.23,63.51
+    >>Retourne voir |cRXP_FRIENDLY_Nathanos le Flétrisseur|r
+    .turnin 6136 >>Rends Le corpulent
+    .accept 6163 >>Accepte Ramstein
+    .target 11878
+step
+    .goto Eastern Plaguelands,5.16,35.57
+    >>Retourne voir |cRXP_FRIENDLY_Tirion Fordring|r
+    .turnin 5845 >>Rends De l'honneur perdu
     .accept 5846 >>Accepte L'amour et la famille
     .target 1855
-    .isQuestTurnedIn 5845
+
+-- ===== Caer Darrow et Scholomance : chaîne d'Eva Sarkhoff =====
 step
     #completewith Renfray
     .goto Western Plaguelands,65.77,75.37,40 >>Va à Caer Darrow, l'île du lac au sud-est des Maleterres de l'Ouest
@@ -62,13 +264,56 @@ step
     .turnin 5846 >>Rends L'amour et la famille
     .accept 5848 >>Accepte De l'amour et de la famille
     .target 11936
-    .isOnQuest 5846
+step
+    .goto Western Plaguelands,70.22,73.71
+    >>Parle à |cRXP_FRIENDLY_Eva Sarkhoff|r
+    .accept 5382 >>Accepte Docteur Theolen Krastinov, le boucher
+    .target 11216
+step
+    .goto Western Plaguelands,69.40,72.80,15 >>Entre dans Scholomance, sous le château de Caer Darrow, avec ton groupe. |cRXP_WARN_Il faut la clé squelette sur un membre du groupe (chaîne de la clé : guide FDP de Scholomance)|r
+    .isOnQuest 5382
+step
+    >>Descends dans les salles du bas, tue le |cRXP_ENEMY_Docteur Theolen Krastinov|r, puis brûle le |cRXP_PICK_Cadavre d'Eva Sarkhoff|r et le |cRXP_PICK_Cadavre de Lucien Sarkhoff|r
+    .complete 5382,1 --Docteur Theolen Krastinov
+    .complete 5382,2 --Cadavre d'Eva Sarkhoff brûlé
+    .complete 5382,3 --Cadavre de Lucien Sarkhoff brûlé
+    .mob 11261
+    .isOnQuest 5382
+step
+    .goto Western Plaguelands,70.22,73.71
+    >>Sors et parle à |cRXP_FRIENDLY_Eva Sarkhoff|r
+    .turnin 5382 >>Rends Docteur Theolen Krastinov, le boucher
+    .accept 5515 >>Accepte Sac des horreurs de Krastinov
+    .target 11216
+    .isQuestComplete 5382
+step
+    >>Retourne dans l'instance et tue |cRXP_ENEMY_Jandice Barov|r, à l'étage, pour le |cRXP_LOOT_Sac des horreurs de Krastinov|r. Attaque la vraie Jandice parmi ses images
+    .complete 5515,1 --Sac des horreurs de Krastinov
+    .mob 10503
+    .isOnQuest 5515
+step
+    .goto Western Plaguelands,70.22,73.71
+    >>Parle à |cRXP_FRIENDLY_Eva Sarkhoff|r : elle te donne le |cRXP_LOOT_Sang des innocents|r
+    .turnin 5515 >>Rends Sac des horreurs de Krastinov
+    .accept 5384 >>Accepte Kirtonos le héraut
+    .target 11216
+    .isQuestComplete 5515
+step
+    >>Retourne dans l'instance, monte au porche et pose le |cRXP_LOOT_Sang des innocents|r dans le |cRXP_PICK_Brasero du héraut|r. Tue |cRXP_ENEMY_Kirtonos le Héraut|r
+    .complete 5384,1 --Kirtonos le Héraut
+    .mob 10506
+    .isOnQuest 5384
+step
+    .goto Western Plaguelands,70.22,73.71
+    >>Parle à |cRXP_FRIENDLY_Eva Sarkhoff|r
+    .turnin 5384 >>Rends Kirtonos le héraut
+    .target 11216
+    .isQuestComplete 5384
 step
     .goto Western Plaguelands,70.57,74.11
     >>Parle au |cRXP_FRIENDLY_Magistrat Marduke|r
     .accept 5461 >>Accepte L'humain, Ras Murmegivre
     .target 11286
-    .isQuestTurnedIn 5384
 
 -- ===== Stromgarde (Hautes-terres d'Arathi) =====
 step
@@ -99,23 +344,13 @@ step
     #completewith Leonid
     .goto Eastern Plaguelands,71.89,48.29,40 >>Va à la chapelle de l'Espoir de Lumière, à l'est des Maleterres de l'est
 step
+    #label Leonid
     .goto Eastern Plaguelands,71.89,48.29
     >>Parle à |cRXP_FRIENDLY_Leonid Barthalomew le Révéré|r, dans la chapelle
     .turnin 5462 >>Rends Le moribond, Ras Murmegivre
-    .target 11036
-    .isOnQuest 5462
-step
-    #label Leonid
-    .goto Eastern Plaguelands,71.89,48.29
-    >>Parle à |cRXP_FRIENDLY_Leonid Barthalomew le Révéré|r
+    .accept 5463 >>Accepte Le cadeau de Menethil
     .accept 5243 >>Accepte Les demeures du Sacré
     .target 11036
-step
-    .goto Eastern Plaguelands,71.89,48.29
-    >>Parle à |cRXP_FRIENDLY_Leonid Barthalomew le Révéré|r
-    .accept 5463 >>Accepte Le cadeau de Menethil
-    .target 11036
-    .isQuestTurnedIn 5462
 step
     .goto Eastern Plaguelands,70.88,48.43
     >>Parle à |cRXP_FRIENDLY_Smokey LaRue|r
@@ -127,19 +362,17 @@ step
     .accept 5251 >>Accepte L'archiviste
     .target 11039
 step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
+    .accept 5212 >>Accepte La chair ne ment pas
+    .target 11035
+step
     .goto Eastern Plaguelands,69.93,53.72
     >>Parle au |cRXP_FRIENDLY_Conservateur Alen|r, au sud de la chapelle
     .accept 5281 >>Accepte Âmes tourmentées
     .target 11038
 
--- ===== Nathanos et Egan =====
-step
-    .goto Eastern Plaguelands,22.23,63.51
-    >>Va voir |cRXP_FRIENDLY_Nathanos le Flétrisseur|r à la ferme des Marris, au sud-ouest
-    .accept 6163 >>Accepte Ramstein
-    .target 11878
-    .isQuestTurnedIn 6135
-    .isQuestTurnedIn 6136
+-- ===== Egan =====
 step
     .goto Eastern Plaguelands,11.36,26.60
     >>Parle à |cRXP_FRIENDLY_Egan|r, à Terreval au nord-ouest
@@ -160,6 +393,12 @@ step
     >>|cRXP_WARN_Pas toutes les caisses en ont : chacun doit ouvrir ses caisses. Finis côté mort-vivant si besoin|r
     .complete 5243,1 --Eau sacrée de Stratholme (5)
     .isOnQuest 5243
+step
+    #sticky
+    >>Ramasse les |cRXP_LOOT_Echantillons de chair pestiférée|r sur les mobs de Stratholme, des deux côtés
+    >>|cRXP_WARN_Farm long en duo (0,6 à 11 % selon le mob) : chacun doit looter ses objets|r
+    .complete 5212,1 --Echantillon de chair pestiférée
+    .isOnQuest 5212
 step
     #sticky
     >>Utilise le |cRXP_LOOT_Libérateur d'Egan|r sur les |cRXP_ENEMY_Citoyens spectraux|r et |cRXP_ENEMY_Citoyens fantomatiques|r, puis encore sur l'|cRXP_ENEMY_Ame sans repos|r qui en sort
@@ -245,16 +484,27 @@ step
     .turnin 5243 >>Rends Les demeures du Sacré
     .target 11036
     .isQuestComplete 5243
+step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Si tes échantillons sont complets, parle à |cRXP_FRIENDLY_Betina Bigglezink|r
+    .turnin 5212 >>Rends La chair ne ment pas
+    .accept 5213 >>Accepte L'agent actif
+    .target 11035
+    .isQuestComplete 5212
 
 -- ===== Stratholme, côté mort-vivant =====
 step
     #label EntreeMort
     .goto Eastern Plaguelands,41.45,17.74,20 >>Va à l'entrée de service de Stratholme, au nord-est de la ville, et entre dans l'instance
 step
-    >>Passe le |cRXP_ENEMY_Magistrat Barthilas|r, puis, dans les rues des ziggourats, trouve le |cRXP_PICK_Don de Menethil|r, une tache de terre impie au sol. Pose-y le |cRXP_LOOT_Livre du souvenir|r, puis reprends la quête qui apparaît
-    .turnin 5463 >>Rends Le cadeau de Menethil
-    .accept 5464 >>Accepte Le cadeau de Menethil
-    .isOnQuest 5463
+    >>Passe le |cRXP_ENEMY_Magistrat Barthilas|r. Dans les ziggourats, cherche la |cRXP_PICK_Donnée du Fléau|r
+    .complete 5213,1 --Donnée du Fléau
+    .isOnQuest 5213
+step << Paladin
+    >>Dans sa ziggourat, tue |cRXP_ENEMY_Maleki le Blafard|r et ramasse la |cRXP_LOOT_Pierre runique nécrotique|r
+    .complete 84330,1 --Pierre runique nécrotique
+    .mob 10438
+    .isOnQuest 84330
 step
     >>Tue les trois gardiens des ziggourats pour ouvrir l'abattoir. Tue |cRXP_ENEMY_Ramstein Grandgosier|r et ramasse sa |cRXP_LOOT_Tête|r
     .complete 6163,1 --Tête de Ramstein Grandgosier
@@ -265,6 +515,11 @@ step
     .complete 5263,1 --Tête du baron Rivendare
     .mob 10440
     .isOnQuest 5263
+step
+    >>Dans la salle du baron, trouve le |cRXP_PICK_Don de Menethil|r, une rune de terre impie au sol. Pose-y le |cRXP_LOOT_Livre du souvenir|r, puis reprends la quête qui apparaît
+    .turnin 5463 >>Rends Le cadeau de Menethil
+    .accept 5464 >>Accepte Le cadeau de Menethil
+    .isOnQuest 5463
 step
     >>Après le combat, parle au corps d'|cRXP_FRIENDLY_Aurius|r, venu t'aider contre le baron
     .turnin 5125 >>Rends L'estimation d'Aurius
@@ -307,8 +562,19 @@ step
     .turnin 5243 >>Rends Les demeures du Sacré
     .target 11036
     .isOnQuest 5243
-
--- ===== Rendus : Nathanos, Egan et Tirion =====
+step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
+    .turnin 5213 >>Rends L'agent actif
+    .target 11035
+    .isQuestComplete 5213
+-- ===== Rendus : Orthas, Nathanos, Egan et Tirion =====
+step << Paladin
+    .goto Eastern Plaguelands,23.05,73.52
+    >>Près de la Basse-crypte, trouve la |cRXP_FRIENDLY_Carcasse naine en putréfaction|r
+    .turnin 84330 >>Rends Un zeste de nécromancie
+    .target 229018
+    .isOnQuest 84330
 step
     .goto Eastern Plaguelands,22.23,63.51
     >>Retourne voir |cRXP_FRIENDLY_Nathanos le Flétrisseur|r à la ferme des Marris
@@ -322,10 +588,29 @@ step
     .target 11140
     .isOnQuest 5282
 step
-    #label FinStratholme
     .goto Eastern Plaguelands,5.16,35.57
     >>Rapporte le tableau à |cRXP_FRIENDLY_Tirion Fordring|r
     .turnin 5848 >>Rends De l'amour et de la famille
     .target 1855
     .isOnQuest 5848
+
+-- ===== Si besoin : échantillons et Donnée du Fléau =====
+step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r. |cRXP_WARN_Échantillons pas finis : continue lors d'une prochaine run, puis reviens|r
+    .turnin 5212 >>Rends La chair ne ment pas
+    .accept 5213 >>Accepte L'agent actif
+    .target 11035
+    .isOnQuest 5212
+step
+    >>Refais le côté mort-vivant de Stratholme et cherche la |cRXP_PICK_Donnée du Fléau|r dans les ziggourats
+    .complete 5213,1 --Donnée du Fléau
+    .isOnQuest 5213
+step
+    #label FinStratholme
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Retourne voir |cRXP_FRIENDLY_Betina Bigglezink|r
+    .turnin 5213 >>Rends L'agent actif
+    .target 11035
+    .isOnQuest 5213
 ]])
