@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Frères d'Épée
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
-## Notes: Noyau : fenêtre d'options /fdp et activation des modules (Auto, Quest Chain, Macros, Guides).
+## Notes: Noyau : fenêtre d'options /fdp et activation des modules (Auto, Quest Chain, Macros, Guides, Revente).
 ## Author: LeWawan
 ## Version: 1.8.0
 ## X-License: MIT
