@@ -1,12 +1,17 @@
 if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde d'Uldaman (nord des Terres ingrates), toutes classes.
 -- Givers : Patrick Garrett (Undercity), Dran Droffers (Orgrimmar), Jarkal Mossmeld
--- (Kargath), Theldurin l'Egaré (sud des Terres ingrates), Disques de Norgannon (instance).
+-- (Kargath), Rigglefuzz et Theldurin l'Egaré (Terres ingrates), Disques de Norgannon (instance).
 -- Chaîne du collier (2283 -> 2341, ~17 000 xp) : trois passages, car le paladin, la
 -- traduction à Kargath et les gemmes se suivent. Chaque partie est protégée par .isOnQuest.
--- Protégée : 2202 Rechercher les composants à Uldaman (après 2258, quête des Terres ingrates).
--- Coupée : 2418 Les pierres de puissance (8 + 8 pierres à ~15 %, ~210 kills en duo).
--- Les Disques de platine (2278, niveau 47) se prennent dès le niveau 40.
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée.
+-- Prérequis inclus : 2258 Les réactifs des Terres ingrates (Jarkal), qui ouvre 2202. Coupée dans
+-- Horde-Badlands.lua, donc écrite depuis QuestieDB : 5 gésiers (~24 %), 10 crocs (16-25 %),
+-- 5 fragments (~5,5 % sur les Élémentaires de roche inférieurs), taux wowheadData. Farm long.
+-- 2418 Les pierres de puissance (Rigglefuzz) est incluse malgré ses 8 + 8 pierres à ~15 %
+-- (wowheadData) sur les nains Ombreforge du site de fouilles et de l'instance : farm long.
+-- Les Disques de platine (2278, niveau 47) se prennent dès le niveau 40 : au premier passage si
+-- tu l'as, sinon en fin de guide après une attente explicite du niveau 40.
 -- Mage : chaîne céleste de Tabetha (1953-1958) ; seule la Source d'énergie en obsidienne
 -- (1956) est dans Uldaman, l'Orbe infernal (1954) tombe en Désolace.
 -- Données : QuestieDB Forever (tools/questiedb.py). Dans l'instance, QuestieDB n'a pas de
@@ -33,13 +38,11 @@ step << Mage
     >>Parle à |cRXP_FRIENDLY_Anastasia Hartwell|r, maître des mages (ou Deino à Orgrimmar, Ursyn Ghull à Thunder Bluff)
     .accept 1953 >>Accepte Retourner dans le Marais
     .target 4568
-    .xp <35,1
 step
     .goto Orgrimmar,59.49,36.57
     >>Parle à |cRXP_FRIENDLY_Dran Droffers|r dans la Vallée de l'Honneur à Orgrimmar
     .accept 2283 >>Accepte Réparer le Collier
     .target 6986
-    .xp <37,1
 
 -- ===== Mage : Tabetha et l'Orbe infernal =====
 step << Mage
@@ -48,7 +51,6 @@ step << Mage
     .turnin 1953 >>Rends Retourner dans le Marais
     .accept 1954 >>Accepte L'orbe infernal
     .target 6546
-    .xp <35,1
 step << Mage
     .goto Desolace,80.30,76.98
     >>Va en Désolace et tue les |cRXP_ENEMY_Invocateurs de la Lame ardente|r pour l'|cRXP_LOOT_Orbe infernal|r
@@ -84,14 +86,45 @@ step
     #label Jarkal
     .goto Badlands,2.42,46.06
     >>Parle à |cRXP_FRIENDLY_Jarkal Mossmeld|r
-    .accept 2202 >>Accepte Rechercher les composants à Uldaman
+    .accept 2258 >>Accepte Les réactifs des Terres ingrates
     .target 6868
-    .isQuestTurnedIn 2258
+step
+    .goto Badlands,15.07,37.57
+    >>À l'est de Kargath, tue les |cRXP_ENEMY_Élémentaires de roche inférieurs|r pour les |cRXP_LOOT_Fragments d'élémentaire de roche|r
+    >>|cRXP_WARN_Farm long en duo (5 fragments à ~5,5 %, ~180 kills) : chacun doit looter ses objets|r
+    .complete 2258,3 --Fragment d'élémentaire de roche (5)
+    .mob 2735
+    .isOnQuest 2258
+step
+    .goto Badlands,42.39,52.93
+    >>Va au camp de |cRXP_FRIENDLY_Rigglefuzz|r, au centre des Terres ingrates
+    .accept 2418 >>Accepte Les pierres de puissance
+    .target 2817
+step
+    .goto Badlands,49.77,46.24
+    >>Au nord-est du camp, tue les |cRXP_ENEMY_Coyotes des rochers|r pour leurs |cRXP_LOOT_Crocs|r
+    >>|cRXP_WARN_10 crocs à ~25 % : ~80 kills en duo, chacun doit looter les siens|r
+    .complete 2258,2 --Croc de coyote des rochers (10)
+    .mob 2727
+    .mob 2728
+    .isOnQuest 2258
+step
+    .goto Badlands,48.63,55.45
+    >>Au sud du camp, tue les |cRXP_ENEMY_Busards|r pour leurs |cRXP_LOOT_Gésiers|r
+    .complete 2258,1 --Gésier de busard (5)
+    .mob 2830
+    .isOnQuest 2258
 step
     .goto Badlands,51.39,76.87
     >>Va voir |cRXP_FRIENDLY_Theldurin l'Egaré|r, au sud des Terres ingrates
     .accept 709 >>Accepte La solution à la malédiction
     .target 2785
+step
+    .goto Badlands,2.42,46.06
+    >>Retourne à Kargath et parle à |cRXP_FRIENDLY_Jarkal Mossmeld|r
+    .turnin 2258 >>Rends Les réactifs des Terres ingrates
+    .accept 2202 >>Accepte Rechercher les composants à Uldaman
+    .target 6868
 
 -- ===== Uldaman : premier passage =====
 step
@@ -110,6 +143,16 @@ step
     >>Ramasse les |cRXP_PICK_Champignons magenta|r dans l'instance
     .complete 2202,1 --Champignon magenta (12)
     .isOnQuest 2202
+step
+    #completewith FinPierres
+    >>Tue les nains |cRXP_ENEMY_Ombreforge|r du site de fouilles et de l'instance pour les |cRXP_LOOT_Pierres de puissance|r
+    >>|cRXP_WARN_Farm long en duo (8 + 8 pierres à ~15 %, ~210 kills) : chacun doit looter ses objets|r
+    .complete 2418,1 --Pierre de puissance Dentrium (8)
+    .complete 2418,2 --Pierre de puissance An'Alleum (8)
+    .mob 4844
+    .mob 4845
+    .mob 4846
+    .isOnQuest 2418
 step
     #label EntreeUlda
     .goto Badlands,44.60,12.10,20 >>Va au site de fouilles d'Uldaman, au nord des Terres ingrates, et entre dans l'instance
@@ -140,10 +183,16 @@ step << Mage
 step
     >>Avant Archaedas, parle au |cRXP_FRIENDLY_Gardien du savoir de Norgannon|r, puis active |cRXP_PICK_Les Disques de Norgannon|r
     .accept 2278 >>Accepte Les Disques de platine
+    .xp <40,1
+step
+    >>Parle au |cRXP_FRIENDLY_Gardien du savoir de Norgannon|r, puis active |cRXP_PICK_Les Disques de Norgannon|r
     .complete 2278,1 --Gardien du savoir de Norgannon
     .turnin 2278 >>Rends Les Disques de platine
+    .isOnQuest 2278
+step
+    >>Active de nouveau |cRXP_PICK_Les Disques de Norgannon|r
     .accept 2280 >>Accepte Les Disques de platine
-    .xp <40,1
+    .isQuestTurnedIn 2278
 step
     >>Tue |cRXP_ENEMY_Archaedas|r, dernier boss, si tu as la quête des gemmes : il porte la |cRXP_LOOT_Source d'énergie du collier brisé|r
     .complete 2339,4 --Source d'énergie du collier brisé
@@ -153,6 +202,12 @@ step
     >>Finis les |cRXP_PICK_Champignons magenta|r avant de sortir
     .complete 2202,1 --Champignon magenta (12)
     .isOnQuest 2202
+step
+    #label FinPierres
+    >>Finis les |cRXP_LOOT_Pierres de puissance|r sur les |cRXP_ENEMY_Ombreforge|r avant de sortir
+    .complete 2418,1 --Pierre de puissance Dentrium (8)
+    .complete 2418,2 --Pierre de puissance An'Alleum (8)
+    .isOnQuest 2418
 
 -- ===== Rendus : Terres ingrates =====
 step
@@ -160,6 +215,12 @@ step
     >>Retourne voir |cRXP_FRIENDLY_Theldurin l'Egaré|r
     .turnin 709 >>Rends La solution à la malédiction
     .target 2785
+step
+    .goto Badlands,42.39,52.93
+    >>Parle à |cRXP_FRIENDLY_Rigglefuzz|r
+    .turnin 2418 >>Rends Les pierres de puissance
+    .target 2817
+    .isOnQuest 2418
 step
     .goto Badlands,2.42,46.06
     >>Parle à |cRXP_FRIENDLY_Jarkal Mossmeld|r à Kargath
@@ -286,4 +347,33 @@ step
     .turnin 2341 >>Rends Réparer le collier, troisième prise
     .target 6868
     .isOnQuest 2341
+
+-- ===== Disques de platine : deuxième passage (niveau 40) =====
+step
+    .xp 40 >>|cRXP_WARN_Monte niveau 40 pour Les Disques de platine, puis retourne dans Uldaman|r
+    .isQuestAvailable 2278
+step
+    #completewith Norgannon2
+    .goto Badlands,44.60,12.10,20 >>Retourne au site de fouilles d'Uldaman et traverse l'instance jusqu'à la salle d'Archaedas
+    .isQuestAvailable 2278
+step
+    #label Norgannon2
+    >>Avant Archaedas, parle au |cRXP_FRIENDLY_Gardien du savoir de Norgannon|r, puis active |cRXP_PICK_Les Disques de Norgannon|r
+    .accept 2278 >>Accepte Les Disques de platine
+    .complete 2278,1 --Gardien du savoir de Norgannon
+    .turnin 2278 >>Rends Les Disques de platine
+    .accept 2280 >>Accepte Les Disques de platine
+step
+    .goto Thunder Bluff,34.40,46.87
+    >>Va à Thunder Bluff et parle au |cRXP_FRIENDLY_Sage Truthseeker|r
+    .turnin 2280 >>Rends Les Disques de platine
+    .accept 2440 >>Accepte Les Disques de platine
+    .target 3978
+    .isOnQuest 2280
+step
+    .goto Thunder Bluff,46.62,33.17
+    >>Parle à |cRXP_FRIENDLY_Bena Winterhoof|r
+    .turnin 2440 >>Rends Les Disques de platine
+    .target 3009
+    .isOnQuest 2440
 ]])
