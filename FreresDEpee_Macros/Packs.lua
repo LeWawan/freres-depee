@@ -56,9 +56,13 @@ ns.MacroPacks = {
 /use 14
 
 -- Charge hors combat, Interception en combat, avec la posture qu'il faut.
+-- Après la Charge, ou si la cible est trop proche, retour direct en Berserker.
+-- Sans cible hostile, l'appui remet aussi la posture Berserker.
 ### Charge
 #showtooltip
-/cast [nocombat,stance:1] {spell:100}; [nocombat] {spell:2457}; [stance:3] {spell:20252}; {spell:2458}
+/cast [nocombat,stance:1,harm,nodead] {spell:100}; [nocombat,harm,nodead] {spell:2457}; [stance:3,harm,nodead] {spell:20252}; {spell:2458}
+/cast [stance:1,harm,nodead] {spell:2458}
+/run UIErrorsFrame:Clear()
 
 -- Coupe l'auto-attaque pour que les coups ne cassent pas la peur.
 ### Intimidation
