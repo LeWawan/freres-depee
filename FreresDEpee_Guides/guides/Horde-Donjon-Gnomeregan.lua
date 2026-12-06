@@ -6,8 +6,13 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Anneau sali (2945) : lancé par un objet que lâchent les Agents Sombrefer, nettoyé dans
 -- le Décapeur 5200, puis rendu à Nogg (2949) qui l'améliore (2950, Barre d'argent + Agate
 -- mousse + 30 pa, à acheter avant).
--- Coupées : 2951-2953 et 4601-4606 Décapeur 5200 (objets salis, pas d'XP dans QuestieDB),
---   80325 Le roi fou (Forever, niveau 40, aucun donneur dans QuestieDB).
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée. Ajoutées : 2951 et 2952
+-- Le Décapeur 5200 ! (Objet sali lâché par les mobs de l'instance, 3 pa par passage dans la
+-- machine), écrites depuis QuestieDB et ForeverDungeonJournal.
+-- Hors guide de donjon : 2953 Le Décapeur décape encore (répétable) ; 4601-4606 (mêmes quêtes
+-- sur les deux autres Décapeurs, exclusives de 2951-2953, 4601 et 4602 blacklistées comme
+-- doublons) ; 80325 Le roi fou (Saison de la Découverte : aucun donneur dans QuestieDB,
+-- blacklistée hors SoD par Questie).
 -- Données : QuestieDB Forever (tools/questiedb.py). Dans l'instance, QuestieDB n'a pas de
 -- coordonnées : ordre des salles décrit dans le texte.
 
@@ -85,6 +90,11 @@ step
     .mob 6212
     .isQuestAvailable 2945
 step
+    #completewith Thermaplugg
+    >>Garde deux |cRXP_LOOT_Objets salis|r lâchés par les mobs de l'instance pour le |cRXP_PICK_Décapeur 5200|r, et 6 pa
+    .collect 9308,2 --Objet sali
+    .isQuestAvailable 2952
+step
     #label EntreeGnomer
     .goto Eastern Kingdoms,42.34,60.18,20 >>Descends l'ascenseur et entre dans l'instance
 step
@@ -108,6 +118,14 @@ step
     .turnin 2945 >>Rends Anneau sali
     .accept 2949 >>Accepte Le retour de l'anneau
     .isOnQuest 2945
+step
+    >>Au |cRXP_PICK_Décapeur 5200|r de la Zone propre, près de l'entrée, mets un |cRXP_LOOT_Objet sali|r et 3 pa
+    .accept 2951 >>Accepte Le Décapeur 5200 !
+    .turnin 2951 >>Rends Le Décapeur 5200 !
+step
+    >>Recommence avec le deuxième |cRXP_LOOT_Objet sali|r et 3 pa
+    .accept 2952 >>Accepte Le Décapeur 5200 !
+    .turnin 2952 >>Rends Le Décapeur 5200 !
 step
     .hs >>Utilise ta pierre de foyer pour Baie-du-Butin
 
