@@ -1,5 +1,41 @@
 # Changelog
 
+# [1.9.0](https://github.com/LeWawan/freres-depee/compare/v1.8.0...v1.9.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **macros:** return to berserker stance after charge or without a hostile target ([bdb0855](https://github.com/LeWawan/freres-depee/commit/bdb0855cc1bf83d48c66fb88b589504724c150a2))
+
+
+### Features
+
+* **guides:** add the krol'dok bastion dungeon guide ([5d20fb3](https://github.com/LeWawan/freres-depee/commit/5d20fb398e86a5cbf624fa0e738dffe6de0a16fd))
+* **guides:** include every blackfathom deeps quest and its prerequisites ([a7a411c](https://github.com/LeWawan/freres-depee/commit/a7a411c5ed360d9d2876d81651bc92b2d39d3c6d))
+* **guides:** include every blackrock depths quest and its prerequisites ([d6ce542](https://github.com/LeWawan/freres-depee/commit/d6ce542adca37242c186bd8fd5c0c7dba0ce696b))
+* **guides:** include every blackrock spire quest and its prerequisites ([67c67a3](https://github.com/LeWawan/freres-depee/commit/67c67a32de4bbfbd20b04574b024cfb8a16c9848))
+* **guides:** include every dalaran quest and its prerequisites ([36023b4](https://github.com/LeWawan/freres-depee/commit/36023b48eeef427659a2a948415f646138298dd5))
+* **guides:** include every dire maul quest and its prerequisites ([fae70a0](https://github.com/LeWawan/freres-depee/commit/fae70a06589833586c95ec2915495007729d863b))
+* **guides:** include every gnomeregan quest and its prerequisites ([4f5058b](https://github.com/LeWawan/freres-depee/commit/4f5058b71751b0e91d5fdfb981195e24b72a956e))
+* **guides:** include every maraudon quest and its prerequisites ([1539bce](https://github.com/LeWawan/freres-depee/commit/1539bcee689721f8a5015f2def292b3e09a947cb))
+* **guides:** include every ragefire chasm quest and its prerequisites ([9d6c8a6](https://github.com/LeWawan/freres-depee/commit/9d6c8a6fdd7c5eff7912c10c6d7eed86c77d0337))
+* **guides:** include every razorfen downs quest and its prerequisites ([19fa002](https://github.com/LeWawan/freres-depee/commit/19fa00272ca3ef79622777f14c63eaa972f67dee))
+* **guides:** include every razorfen kraul quest and its prerequisites ([03f5db6](https://github.com/LeWawan/freres-depee/commit/03f5db6a41898577be215f5403e7265b1b5d70ea))
+* **guides:** include every ruins of lordaeron quest and its prerequisites ([729b549](https://github.com/LeWawan/freres-depee/commit/729b5494763a7193d35ff001c4ebe2e305ed6f77))
+* **guides:** include every scarlet monastery quest and its prerequisites ([3264f9c](https://github.com/LeWawan/freres-depee/commit/3264f9c34c397cc3f89028d927b4ec2b2e2dfa45))
+* **guides:** include every scholomance quest and its prerequisites ([cd0c19a](https://github.com/LeWawan/freres-depee/commit/cd0c19ae5db2e25b545f18e15cca93cdddb42396))
+* **guides:** include every shadowfang keep quest and its prerequisites ([eb3412c](https://github.com/LeWawan/freres-depee/commit/eb3412c6809650afd718e5211b0524013fce2266))
+* **guides:** include every stratholme quest and its prerequisites ([ee6ae8f](https://github.com/LeWawan/freres-depee/commit/ee6ae8f86507acbac36f351a32cba636ca35196f))
+* **guides:** include every sunken city quest and its prerequisites ([88c5c22](https://github.com/LeWawan/freres-depee/commit/88c5c221553507544cd53d19156c7feb74466eb8))
+* **guides:** include every sunken temple quest and its prerequisites ([149a350](https://github.com/LeWawan/freres-depee/commit/149a35063f4bc14922ddb67efe4c7df748600589))
+* **guides:** include every uldaman quest and its prerequisites ([8b19a04](https://github.com/LeWawan/freres-depee/commit/8b19a046bc3679f138b55bc9625b1e110efbd29b))
+* **guides:** include every wailing caverns quest and its prerequisites ([45460ad](https://github.com/LeWawan/freres-depee/commit/45460ad75ab6e069c2d74c73494c234fdbc0bc64))
+* **guides:** include every zul'farrak quest and its prerequisites ([0230e72](https://github.com/LeWawan/freres-depee/commit/0230e72be1a7b0f71045052cc3378f03881796d3))
+* **questchain:** copy Wowhead links for the quest and its giver ([1cc3544](https://github.com/LeWawan/freres-depee/commit/1cc3544770fc7d9115b222aea0652b83aba6d8f7))
+* **questchain:** highlight the best reward choice with Forever Leveling BiS ([9048d48](https://github.com/LeWawan/freres-depee/commit/9048d485ac0a51fbf1678601abb504443586993d))
+* **questchain:** show quest rewards from QuestieDB until the game knows them ([9a445e0](https://github.com/LeWawan/freres-depee/commit/9a445e0780645d02c5aacd737f3c2223b3dd87b0))
+* **resale:** show which classes want a bind-on-equip item in its tooltip ([e29db71](https://github.com/LeWawan/freres-depee/commit/e29db71dce87f1e963fd7a020e17b96311993c04))
+
 # [1.8.0](https://github.com/LeWawan/freres-depee/compare/v1.7.0...v1.8.0) (2026-11-24)
 
 
