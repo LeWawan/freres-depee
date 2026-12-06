@@ -48,9 +48,22 @@ Import and export macros as text in the window opened by `/fdp macros` or from `
 - **Export** writes your current macros in the same format, ready to share.
 - **Class packs** ship with the addon (warrior for now): a pack opens in the window, you check it, then import.
 
+## Resale
+
+Hover a bind-on-equip piece of gear to see which classes want it, so you know whether it sells well:
+
+- **Revente : intéresse toutes les classes** when every class values its stats;
+- otherwise the number of classes out of nine, then one line per class with the specs that value it and how well the stats fit, as a percentage;
+- a weapon with no stats lists the classes whose specs value weapon damage, marked **DPS**;
+- the number of classes that can't wear it (heavier armor than the class has at the item's level, weapon skills, shields, relics).
+
+A copy that is already soulbound gets nothing, since it can't be sold.
+
+The weights come from **Forever Leveling BiS** at the item's required level, through its public API. This is how well the stats fit each spec, not a best-in-slot rank: the addon only ranks items for your own specs. Without Forever Leveling BiS, nothing is added.
+
 ## Modules
 
-**Auto**, **Quest Chain**, **Macros** and **Guides** are separate addons. Switch any of them off in the game's AddOns list or in the left column of `/fdp`, then reload the interface. `Frères d'Épée` itself is the core they all need, with the `/fdp` window and the saved settings.
+**Auto**, **Quest Chain**, **Macros**, **Guides** and **Resale** are separate addons. Switch any of them off in the game's AddOns list or in the left column of `/fdp`, then reload the interface. `Frères d'Épée` itself is the core they all need, with the `/fdp` window and the saved settings.
 
 ## Commands
 
@@ -66,6 +79,7 @@ Import and export macros as text in the window opened by `/fdp macros` or from `
 
 - **Questie** (with QuestieDB) is installed alongside by the CurseForge app: it provides quest chains, prerequisites and quest givers. Without it, the Quest Chain panel only shows what the game knows about the quest.
 - **RestedXP Guides** is optional. When installed, the Guide FDP shows up in its menu: a Horde speed route from level 22 to 60, after RestedXP's own 1-22 guide (Stonetalon, Hillsbrad, Ashenvale, Thousand Needles, Alterac, Desolace, Stranglethorn, Arathi, Riverglades, Badlands, Swamp of Sorrows, Stranglethorn again, Dustwallow Marsh, Shen'dralas, Feralas, Tanaris, the Hinterlands, Searing Gorge, Azshara, Un'Goro, Felwood, Burning Steppes, Blasted Lands, Western Plaguelands, Winterspring, Mount Hyjal, Eastern Plaguelands, Silithus), class quest guides for every Horde class, and dungeon guides from Ragefire Chasm to Stratholme (Gnomeregan included, reached through Booty Bay), Forever dungeons included. Without it, the guides are skipped.
+- **Forever Leveling BiS** is optional. The Resale module needs it.
 - The Auto part works on its own.
 
 ## Feedback
