@@ -1,38 +1,56 @@
 if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde de Scholomance (Caer Darrow, Maleterres de l'Ouest), toutes classes.
 -- Givers : Grand exécuteur Derrington, Apothicaire Dithers et Alexi Barov (la Barricade,
--- Tirisfal 83,69), Krinkle Goodsteel (Gadgetzan), Eva Sarkhoff et Magistrat Marduke
--- (Caer Darrow), Leonid Barthalomew et Betina Bigglezink (Chapelle de l'Espoir de Lumière).
+-- Tirisfal 83,69), Krinkle Goodsteel (Gadgetzan), Tinkee Steamboil (Crête de la flamme,
+-- Steppes ardentes), Felnok Steelspring (Long-guet, Berceau-de-l'Hiver), Eva Sarkhoff et
+-- Magistrat Marduke (Caer Darrow), Leonid Barthalomew et Betina Bigglezink (Chapelle de
+-- l'Espoir de Lumière).
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée. Les prérequis sont donc
+-- inclus, même hors de la zone. Un joueur qui les a déjà faits passe ces étapes (accept validé
+-- si rendue, objectifs et rendus gardés par .isOnQuest).
+-- Prérequis inclus :
+--   5096 Diversions écarlates et 5098 Tout au long des tours de guet, avant 838 et la clé de
+--   Scholomance (copiées de Horde-WesternPlaguelands.lua, étapes hors chaîne retirées) ;
+--   chaîne des oeufs de Tinkee pour 4771 Le gambit de l'aube : 4726 L'essence de rejeton
+--   (copiée de Horde-BurningSteppes.lua), 4808 Felnok Steelspring (Horde-Winterspring.lua),
+--   4809 Cornes de Noroît, 4810 Retourner voir Tinkee, 4734 Un oeuf congelé, 4735 La collecte
+--   d'oeufs (écrites depuis QuestieDB et ForeverDungeonJournal), puis 5522 et 5531 ;
+--   chaîne de Ras Murmegivre pour 5466 La Liche : 5461, 5462, 5463, 5464 et 5465 (copiées de
+--   Horde-Donjon-Stratholme.lua ; 5463 se rend dans Stratholme, côté mort-vivant).
+-- 4734 et 4735 se font dans la Colonie du Sommet du pic Rochenoire : il faut le Sceau de
+-- l'ascension (voir « Hors guide de donjon ») sur au moins un membre du groupe.
+-- 4907 Tinkee Steamboil (Felnok vers Tinkee) n'est qu'un message pour 4734 : 4810 suffit.
+-- 5582 L'écaille de dragon luisante : l'écaille ne tombe des Jeunes pestiférés qu'une fois 5529
+-- rendue, donc pendant la deuxième run (celle de Ras Murmegivre).
 -- Données : QuestieDB Forever (tools/questiedb.py), zone 2057 (quêtes et PNJ de l'instance).
 -- XP de xpDB-classic.lua. Taux de drop wowheadData : fragments de squelette 14619 ~36 %
--- (Bourreaux et Acolytes squelettes d'Andorhal), ~85 kills en duo pour 15 + 15, gardés car la
--- chaîne de la clé (838 -> 5511, ~25 000 xp) dépasse 100 xp par kill et ouvre l'instance.
--- Clé de Scholomance : protégée par .isQuestTurnedIn 5098 (Tout au long des tours de guet, guide
--- des Maleterres de l'Ouest). Détour par Gadgetzan et la Crête de la Fournaise (Un'Goro), deux
--- barres de thorium et Araj l'Invocateur (élite 61 d'Andorhal, à faire avec le groupe).
--- Itinéraire : Barricade -> Andorhal -> Barricade -> Gadgetzan -> Un'Goro -> Barricade ->
--- Andorhal (Araj) -> Barricade -> Espoir de Lumière -> Caer Darrow -> Scholomance (run
--- complète) -> Eva -> Jandice -> Eva -> Kirtonos -> Eva -> Barricade -> Espoir de Lumière (fin).
+-- (Bourreaux et Acolytes squelettes d'Andorhal), ~85 kills en duo pour 15 + 15 ; Corne intacte
+-- de Noroît 12444 27,8 % sur la Petite Noroît, ~58 kills en duo pour 8 + 8.
+-- Itinéraire : Barricade -> camp écarlate -> Barricade -> Andorhal (tours) -> Barricade ->
+-- Andorhal (fragments) -> Barricade -> Crête de la flamme (rejetons) -> Gadgetzan -> Un'Goro
+-- -> Long-guet (cornes) -> Crête de la flamme -> Sommet du pic (oeuf) -> Crête de la flamme ->
+-- Sommet du pic (oeufs) -> Crête de la flamme -> Barricade -> Andorhal (Araj) -> Barricade ->
+-- Espoir de Lumière -> Caer Darrow -> Scholomance (run complète) -> Eva -> Jandice -> Eva ->
+-- Kirtonos -> Eva -> Barricade -> Stromgarde -> Caer Darrow -> Espoir de Lumière ->
+-- Stratholme (côté mort-vivant) -> Espoir de Lumière -> Caer Darrow -> Scholomance (Ras) ->
+-- Caer Darrow -> Espoir de Lumière (fin).
 -- Chaîne d'Eva Sarkhoff (5382 -> 5515 -> 5384) : chaque quête se rend dehors, à côté de l'entrée.
--- La run complète garde Jandice et Kirtonos (proches de l'entrée) pour deux allers-retours courts.
--- Protégées : 5522 (Leonid Barthalomew, chaîne des oeufs des Steppes ardentes), 5531 et 4771
--- Le gambit de l'aube (après 5522) ; 5465 Souvenir lié et 5466 La Liche, Ras Murmegivre (après
--- 5464, chaîne de Stratholme). Rendus protégés par .isOnQuest.
 -- Dans l'instance, QuestieDB n'a pas de coordonnées : ordre des salles décrit dans le texte.
--- Coupées :
---   5582 L'écaille de dragon luisante (ne se lance qu'après le rendu de 5529, donc à une run
---   suivante ; pas d'XP dans xpDB-classic.lua),
---   5342 Le dernier Barov (Weldon Barov, élite 60 au camp Alliance du Noroît, gardes et JcJ),
---   5461 L'humain, Ras Murmegivre et 5462 Le moribond, Ras Murmegivre (détour par Stromgarde
---   puis l'Espoir de Lumière, ~11 500 xp seulement, mènent à Stratholme), 5463 et 5464 Le cadeau
---   de Menethil (Stratholme, guide de donjon), 4735 La collecte d'oeufs (Steppes ardentes,
---   Rochenoire), 8969 et 8992 Amulette du seigneur Valthalak (ensemble de donjon 2, Kormok),
---   7629 Livraison de diablotin (démoniste), 7647, 97184, 97185 (paladin, Ravassombre), 7667,
---   7668, 8258 (chaman, Ravassombre), 97169 La menace de Ravassombre (Alliance), 5343, 5344
---   (Barov, Alliance), 5533, 5537, 5538 (clé, Alliance), 8913-8918, 8927, 8939, 8943, 9007-9014,
---   9020-9022 et 84155-84210 (ensemble de donjon, Anthion et Ysida), 9319 et 9386 Une lumière au
---   sein des ombres (fête du Feu du solstice), 5402-5408, 5508-5510 (pierres du Fléau,
---   réputation Aube d'argent), 9124-9127, 9200, 9202 (Naxxramas, Aube d'argent).
+-- Hors guide de donjon :
+--   5342 Le dernier Barov (suite de 5341 faite dehors, Weldon Barov au camp du Noroît : pas une
+--   quête du donjon),
+--   4742 et 4743 Le sceau de l'ascension (clé de la porte du Sommet du pic Rochenoire, pas un
+--   prérequis de quête de 4734 ; chaîne dans le guide du Pic Rochenoire),
+--   8969 et 8992 Amulette du seigneur Valthalak, 8961, 8962, 8966, 8970, 8985, 8913-8918,
+--   8921-8930, 8939, 8943, 8945-8950, 8957, 8978, 9007-9015, 9020-9022, 9032 et 84155-84210
+--   (chaîne du set de donjon 2, Anthion, Valthalak et Ysida, niveau requis 58),
+--   7629 Livraison de diablotin et 7623, 7624, 7625 (monture épique du démoniste, niveau 60),
+--   7667 Assistance matérielle et 8258 La menace de Ravassombre (chaman, niveau requis 58 et 60),
+--   7647, 97184, 97185 (paladin, Ravassombre, Alliance), 97169 La menace de Ravassombre
+--   (Alliance), 5343, 5344 (Barov, Alliance), 5533, 5537, 5538 (clé, Alliance),
+--   9319 et 9386 Une lumière au sein des ombres (fête du Feu du solstice),
+--   5402-5408, 5508-5510 (pierres du Fléau, réputation Aube d'argent), 9124-9127, 9200, 9202
+--   (Naxxramas, Aube d'argent).
 
 RXPGuides.RegisterGuide([[
 #classic
@@ -52,22 +70,66 @@ step
     #label Derrington
     .goto Tirisfal Glades,83.13,68.94
     >>Parle au |cRXP_FRIENDLY_Grand exécuteur Derrington|r
-    >>|cRXP_WARN_Sans la clé squelette, quelqu'un du groupe doit l'avoir pour ouvrir la porte de Scholomance|r
+    .accept 5096 >>Accepte Diversions écarlates
+    .target 10837
+step
+    .goto Tirisfal Glades,83.17,69.09
+    >>Prends des |cRXP_LOOT_Flammes en bouteille|r dans la |cRXP_PICK_Boîte d'inflammables|r à côté de Derrington
+    .collect 12814,1
+    .isOnQuest 5096
+step
+    .goto Tirisfal Glades,83.06,71.60
+    >>Parle à |cRXP_FRIENDLY_Alexi Barov|r
+    .accept 5341 >>Accepte Fortune de la famille Barov
+    .target 11022
+
+-- ===== Prérequis : camp écarlate et tours d'Andorhal =====
+step
+    .goto Western Plaguelands,40.72,52.04
+    >>Entre dans les Maleterres. Au camp avancé écarlate, au nord-est de la ferme de Felstone, mets le feu à la |cRXP_PICK_Tente de commandement|r puis plante la |cRXP_LOOT_Bannière du Fléau|r
+    .complete 5096,1
+    .use 12807
+    .mob 10605
+    .mob 1831
+    .isOnQuest 5096
+step
+    .goto Tirisfal Glades,83.13,68.94
+    >>Retourne à la Barricade et parle au |cRXP_FRIENDLY_Grand exécuteur Derrington|r
+    .turnin 5096 >>Rends Diversions écarlates
+    .accept 5098 >>Accepte Tout au long des tours de guet
+    .target 10837
+step
+    .goto Western Plaguelands,42.33,66.24
+    >>À Andorhal, marque la |cRXP_PICK_Tour deux|r en te tenant dans l'entrée
+    .complete 5098,2
+    .isOnQuest 5098
+step
+    .goto Western Plaguelands,44.30,63.25
+    >>Marque la |cRXP_PICK_Tour trois|r
+    .complete 5098,3
+    .isOnQuest 5098
+step
+    .goto Western Plaguelands,46.62,71.05
+    >>Marque la |cRXP_PICK_Tour quatre|r
+    .complete 5098,4
+    .isOnQuest 5098
+step
+    .goto Western Plaguelands,40.05,71.60
+    >>Marque la |cRXP_PICK_Tour un|r
+    .complete 5098,1
+    .isOnQuest 5098
+step
+    .goto Tirisfal Glades,83.13,68.94
+    >>Retourne à la Barricade et parle au |cRXP_FRIENDLY_Grand exécuteur Derrington|r
+    .turnin 5098 >>Rends Tout au long des tours de guet
     .accept 838 >>Accepte Scholomance
     .target 10837
-    .isQuestTurnedIn 5098
 step
     .goto Tirisfal Glades,83.28,69.23
     >>Parle à l'|cRXP_FRIENDLY_Apothicaire Dithers|r
     .turnin 838 >>Rends Scholomance
     .accept 964 >>Accepte Fragments de squelette
     .target 11057
-    .isOnQuest 838
-step
-    .goto Tirisfal Glades,83.06,71.60
-    >>Parle à |cRXP_FRIENDLY_Alexi Barov|r
-    .accept 5341 >>Accepte Fortune de la famille Barov
-    .target 11022
 
 -- ===== Clé de Scholomance =====
 step
@@ -85,6 +147,33 @@ step
     .accept 5514 >>Accepte Moisissure rime avec…
     .target 11057
     .isQuestComplete 964
+
+-- ===== Prérequis : Tinkee et les rejetons (Steppes ardentes) =====
+step
+    #completewith TinkeeScholo1
+    .goto Burning Steppes,65.24,24.00,40 >>Vole à la Crête de la flamme, au nord-est des Steppes ardentes
+    .isQuestAvailable 4726
+step
+    #label TinkeeScholo1
+    .goto Burning Steppes,65.24,24.00
+    >>Parle à |cRXP_FRIENDLY_Tinkee Steamboil|r
+    .accept 4726 >>Accepte L'essence de rejeton
+    .target 10267
+step
+    .goto Burning Steppes,86.00,31.50
+    >>Utilise le |cRXP_LOOT_Draco-Incarcinatrix 900|r sur un |cRXP_ENEMY_Rejeton noir|r, tue-le puis ramasse l'|cRXP_PICK_Essence de rejeton|r qui apparaît. |cRXP_WARN_Chacun utilise son propre appareil|r
+    .complete 4726,1 --Essence de rejeton (8)
+    .use 12284
+    .mob 7047
+    .isOnQuest 4726
+step
+    .goto Burning Steppes,65.24,24.00
+    >>Retourne voir |cRXP_FRIENDLY_Tinkee Steamboil|r
+    .turnin 4726 >>Rends L'essence de rejeton
+    .accept 4808 >>Accepte Felnok Steelspring
+    .target 10267
+
+-- ===== Kalimdor : Gadgetzan, Un'Goro et Long-guet =====
 step
     .goto Tanaris,51.46,28.81
     >>Va à Gadgetzan (zeppelin pour Orgrimmar, puis vol) et parle à |cRXP_FRIENDLY_Krinkle Goodsteel|r
@@ -108,6 +197,74 @@ step
     .complete 5802,1 --Clé squelette inachevée
     .use 14644
     .isOnQuest 5802
+step
+    #completewith FelnokScholo
+    .goto Winterspring,61.63,38.61,40 >>Vole à Long-guet, au Berceau-de-l'Hiver
+    .isOnQuest 4808
+step
+    #label FelnokScholo
+    .goto Winterspring,61.63,38.61
+    >>Parle à |cRXP_FRIENDLY_Felnok Steelspring|r
+    .turnin 4808 >>Rends Felnok Steelspring
+    .accept 4809 >>Accepte Cornes de Noroît
+    .target 10468
+step
+    .goto Winterspring,48.54,45.16
+    >>À l'ouest de Long-guet, tue les |cRXP_ENEMY_Petites Noroît|r pour les |cRXP_LOOT_Cornes intactes de Noroît|r. Les |cRXP_ENEMY_Chimères Noroît|r, à l'est de Long-guet, en donnent aussi
+    >>|cRXP_WARN_Farm long en duo (~58 kills) : chacun doit looter ses objets|r
+    .complete 4809,1 --Corne intacte de Noroît (8)
+    .mob 7447
+    .mob 7448
+    .isOnQuest 4809
+step
+    .goto Winterspring,61.63,38.61
+    >>Retourne voir |cRXP_FRIENDLY_Felnok Steelspring|r
+    .turnin 4809 >>Rends Cornes de Noroît
+    .accept 4810 >>Accepte Retourner voir Tinkee
+    .target 10468
+
+-- ===== Prérequis : les oeufs de la Colonie (Sommet du pic Rochenoire) =====
+step
+    #completewith TinkeeScholo2
+    .goto Burning Steppes,65.24,24.00,40 >>Rentre dans les Royaumes de l'Est (zeppelin d'Orgrimmar) et vole à la Crête de la flamme
+    .isOnQuest 4810
+step
+    #label TinkeeScholo2
+    .goto Burning Steppes,65.24,24.00
+    >>Parle à |cRXP_FRIENDLY_Tinkee Steamboil|r. Il te donne le |cRXP_LOOT_Prototype d'Oeufilloscope|r
+    .turnin 4810 >>Rends Retourner voir Tinkee
+    .accept 4734 >>Accepte Un oeuf congelé
+    .target 10267
+step
+    .goto Eastern Kingdoms,48.95,63.89,20 >>Va au Mont Rochenoire et entre dans le Sommet du pic Rochenoire avec ton groupe. |cRXP_WARN_Il faut le Sceau d'ascension sur un membre du groupe (hors de ce guide)|r
+    .isOnQuest 4734
+step
+    >>Ouvre la porte du Sommet du pic. Passe le |cRXP_ENEMY_Pyrogarde Prophète ardent|r, puis dans la Colonie de |cRXP_ENEMY_Solakar Voluteflamme|r utilise le |cRXP_LOOT_Prototype d'Oeufilloscope|r sur un |cRXP_PICK_Œuf de la colonie|r
+    .complete 4734,1 --Œuf de la colonie scanné
+    .use 12286
+    .isOnQuest 4734
+step
+    .goto Burning Steppes,65.24,24.00
+    >>Sors de l'instance et retourne voir |cRXP_FRIENDLY_Tinkee Steamboil|r. Il te donne le |cRXP_LOOT_Module collectronique|r
+    .turnin 4734 >>Rends Un oeuf congelé
+    .accept 4735 >>Accepte La collecte d'oeufs
+    .target 10267
+step
+    .goto Eastern Kingdoms,48.95,63.89,20 >>Retourne au Sommet du pic Rochenoire avec ton groupe
+    .isOnQuest 4735
+step
+    >>Dans la Colonie, utilise le |cRXP_LOOT_Module collectronique|r sur les |cRXP_PICK_Œufs de la colonie|r pour récolter les |cRXP_LOOT_Oeufs de dragon|r. |cRXP_WARN_Des dragonnets peuvent éclore : tue-les|r
+    .complete 4735,1 --Oeufs de dragon récoltés (8)
+    .use 12287
+    .isOnQuest 4735
+step
+    .goto Burning Steppes,65.24,24.00
+    >>Sors et retourne voir |cRXP_FRIENDLY_Tinkee Steamboil|r. Il te confie les |cRXP_LOOT_Oeufs congelés|r
+    .turnin 4735 >>Rends La collecte d'oeufs
+    .accept 5522 >>Accepte Leonid Barthalomew
+    .target 10267
+
+-- ===== Clé de Scholomance : Araj =====
 step
     .goto Tirisfal Glades,83.28,69.23
     >>Rentre à la Barricade et parle à l'|cRXP_FRIENDLY_Apothicaire Dithers|r
@@ -145,23 +302,17 @@ step
     .target 11036
     .isOnQuest 5522
 step
-    .goto Eastern Plaguelands,71.89,48.29
-    >>Parle à |cRXP_FRIENDLY_Leonid Barthalomew le Révéré|r
-    .accept 5465 >>Accepte Souvenir lié
-    .target 11036
-    .isQuestTurnedIn 5464
-step
-    .goto Eastern Plaguelands,71.66,49.94
-    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
-    .accept 5529 >>Accepte Portée contaminée
-    .target 11035
-step
     .goto Eastern Plaguelands,71.66,49.94
     >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
     .turnin 5531 >>Rends Betina Bigglezink
     .accept 4771 >>Accepte Le gambit de l'aube
     .target 11035
     .isOnQuest 5531
+step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
+    .accept 5529 >>Accepte Portée contaminée
+    .target 11035
 
 -- ===== Caer Darrow =====
 step
@@ -173,13 +324,6 @@ step
     >>Parle à |cRXP_FRIENDLY_Eva Sarkhoff|r
     .accept 5382 >>Accepte Docteur Theolen Krastinov, le boucher
     .target 11216
-step
-    .goto Western Plaguelands,70.57,74.11
-    >>Parle au |cRXP_FRIENDLY_Magistrat Marduke|r
-    .turnin 5465 >>Rends Souvenir lié
-    .accept 5466 >>Accepte La Liche, Ras Murmegivre
-    .target 11286
-    .isOnQuest 5465
 
 -- ===== Scholomance : run complète =====
 step
@@ -207,12 +351,6 @@ step
     .use 12368
     .mob 10432
     .isOnQuest 4771
-step
-    >>Utilise le |cRXP_LOOT_Souvenir lié|r sur |cRXP_ENEMY_Ras Murmegivre|r pour le rendre mortel, puis tue-le pour sa |cRXP_LOOT_Tête humaine|r
-    .complete 5466,1 --Tête humaine de Ras Murmegivre
-    .use 13752
-    .mob 10508
-    .isOnQuest 5466
 step
     >>Dans les salles du bas, tue le |cRXP_ENEMY_Docteur Theolen Krastinov|r, puis brûle le |cRXP_PICK_Cadavre d'Eva Sarkhoff|r et le |cRXP_PICK_Cadavre de Lucien Sarkhoff|r
     .complete 5382,1 --Docteur Theolen Krastinov
@@ -260,20 +398,131 @@ step
     .turnin 5384 >>Rends Kirtonos le héraut
     .target 11216
     .isQuestComplete 5384
+
+-- ===== Prérequis : Ras Murmegivre, Stromgarde =====
 step
     .goto Western Plaguelands,70.57,74.11
     >>Parle au |cRXP_FRIENDLY_Magistrat Marduke|r
-    .turnin 5466 >>Rends La Liche, Ras Murmegivre
+    .accept 5461 >>Accepte L'humain, Ras Murmegivre
     .target 11286
-    .isOnQuest 5466
-
--- ===== Rendus : Barricade et Espoir de Lumière =====
 step
     .goto Tirisfal Glades,83.06,71.60
-    >>Retourne à la Barricade et parle à |cRXP_FRIENDLY_Alexi Barov|r
+    >>Passe par la Barricade et parle à |cRXP_FRIENDLY_Alexi Barov|r
     .turnin 5341 >>Rends Fortune de la famille Barov
     .target 11022
     .isQuestComplete 5341
+step
+    #completewith SouvenirScholo
+    .goto Arathi Highlands,27.60,66.00,40 >>Va aux ruines de Stromgarde, au sud-ouest des Hautes-terres d'Arathi (à cheval par Moulin-de-Tarren et le Mur de Thoradin)
+    .isOnQuest 5461
+step
+    #label SouvenirScholo
+    .goto Arathi Highlands,27.60,66.00
+    >>Fouille les ruines de Stromgarde et ramasse le |cRXP_PICK_Livre du souvenir|r (plusieurs emplacements possibles dans la ville)
+    .complete 5461,1 --Livre du souvenir
+    .isOnQuest 5461
+step
+    #completewith MardukeScholo1
+    .goto Western Plaguelands,70.57,74.11,40 >>Retourne à Caer Darrow
+    .isQuestComplete 5461
+step
+    #label MardukeScholo1
+    .goto Western Plaguelands,70.57,74.11
+    >>Parle au |cRXP_FRIENDLY_Magistrat Marduke|r
+    .turnin 5461 >>Rends L'humain, Ras Murmegivre
+    .accept 5462 >>Accepte Le moribond, Ras Murmegivre
+    .target 11286
+    .isQuestComplete 5461
+
+-- ===== Espoir de Lumière, puis Stratholme =====
+step
+    #completewith LeonidScholo1
+    .goto Eastern Plaguelands,71.89,48.29,40 >>Va à la chapelle de l'Espoir de Lumière
+    .isOnQuest 5462
+step
+    #label LeonidScholo1
+    .goto Eastern Plaguelands,71.89,48.29
+    >>Parle à |cRXP_FRIENDLY_Leonid Barthalomew le Révéré|r, dans la chapelle
+    .turnin 5462 >>Rends Le moribond, Ras Murmegivre
+    .accept 5463 >>Accepte Le cadeau de Menethil
+    .target 11036
+step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
+    .turnin 4771 >>Rends Le gambit de l'aube
+    .target 11035
+    .isQuestComplete 4771
+step
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
+    .turnin 5529 >>Rends Portée contaminée
+    .target 11035
+    .isQuestComplete 5529
+step
+    .goto Eastern Plaguelands,41.45,17.74,20 >>Va à l'entrée de service de Stratholme, au nord-est de la ville, et entre dans l'instance avec ton groupe (côté mort-vivant)
+    .isOnQuest 5463
+step
+    >>Traverse le côté mort-vivant jusqu'à la salle du |cRXP_ENEMY_Baron Rivendare|r. Sur le sol, trouve le |cRXP_PICK_Don de Menethil|r, une rune de terre impie : pose-y le |cRXP_LOOT_Livre du souvenir|r, puis reprends la quête qui apparaît
+    .turnin 5463 >>Rends Le cadeau de Menethil
+    .accept 5464 >>Accepte Le cadeau de Menethil
+    .mob 10440
+    .isOnQuest 5463
+step
+    #completewith LeonidScholo2
+    .goto Eastern Plaguelands,71.89,48.29,40 >>Retourne à la chapelle de l'Espoir de Lumière
+    .isOnQuest 5464
+step
+    #label LeonidScholo2
+    .goto Eastern Plaguelands,71.89,48.29
+    >>Parle à |cRXP_FRIENDLY_Leonid Barthalomew le Révéré|r
+    .turnin 5464 >>Rends Le cadeau de Menethil
+    .accept 5465 >>Accepte Souvenir lié
+    .target 11036
+
+-- ===== Caer Darrow et Scholomance : Ras Murmegivre =====
+step
+    #completewith MardukeScholo2
+    .goto Western Plaguelands,70.57,74.11,40 >>Retourne à Caer Darrow
+    .isOnQuest 5465
+step
+    #label MardukeScholo2
+    .goto Western Plaguelands,70.57,74.11
+    >>Parle au |cRXP_FRIENDLY_Magistrat Marduke|r
+    .turnin 5465 >>Rends Souvenir lié
+    .accept 5466 >>Accepte La Liche, Ras Murmegivre
+    .target 11286
+step
+    #completewith SortieScholo2
+    >>Dans la couveuse de la Salle d'observation, tue des |cRXP_ENEMY_Jeunes pestiférés|r jusqu'à ce que l'un d'eux lâche une |cRXP_LOOT_Ecaille de dragon luisante|r, puis utilise-la pour lancer la quête
+    .collect 13920,1,5582,1 --Ecaille de dragon luisante
+    .accept 5582 >>Accepte L'écaille de dragon luisante
+    .use 13920
+    .mob 10678
+    .isQuestTurnedIn 5529
+step
+    .goto Western Plaguelands,69.40,72.80,15 >>Entre de nouveau dans Scholomance avec ton groupe
+    .isOnQuest 5466
+step
+    #label SortieScholo2
+    >>Utilise le |cRXP_LOOT_Souvenir lié|r sur |cRXP_ENEMY_Ras Murmegivre|r pour le rendre mortel, puis tue-le pour sa |cRXP_LOOT_Tête humaine|r
+    .complete 5466,1 --Tête humaine de Ras Murmegivre
+    .use 13752
+    .mob 10508
+    .isOnQuest 5466
+step
+    .goto Western Plaguelands,70.57,74.11
+    >>Sors et parle au |cRXP_FRIENDLY_Magistrat Marduke|r
+    .turnin 5466 >>Rends La Liche, Ras Murmegivre
+    .target 11286
+    .isQuestComplete 5466
+
+-- ===== Rendus restants : Barricade et Espoir de Lumière =====
+step
+    .goto Tirisfal Glades,83.06,71.60
+    >>Si les titres n'étaient pas finis à la première run, retourne à la Barricade et parle à |cRXP_FRIENDLY_Alexi Barov|r
+    .turnin 5341 >>Rends Fortune de la famille Barov
+    .target 11022
+    .isOnQuest 5341
 step
     .goto Eastern Plaguelands,71.66,49.94
     >>Vole à l'Espoir de Lumière et parle à |cRXP_FRIENDLY_Betina Bigglezink|r
@@ -281,10 +530,16 @@ step
     .target 11035
     .isOnQuest 4771
 step
-    #label FinScholomance
     .goto Eastern Plaguelands,71.66,49.94
     >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r
     .turnin 5529 >>Rends Portée contaminée
     .target 11035
     .isOnQuest 5529
+step
+    #label FinScholomance
+    .goto Eastern Plaguelands,71.66,49.94
+    >>Parle à |cRXP_FRIENDLY_Betina Bigglezink|r. |cRXP_WARN_Pas d'écaille si Portée contaminée n'était pas rendue avant la deuxième run : elle tombera à une prochaine run|r
+    .turnin 5582 >>Rends L'écaille de dragon luisante
+    .target 11035
+    .isOnQuest 5582
 ]])
