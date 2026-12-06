@@ -85,6 +85,7 @@ guides/Horde-Donjon-Dalaran.lua
 guides/Horde-Donjon-MonastereEcarlate.lua
 guides/Horde-Donjon-SouillesTranchebauge.lua
 guides/Horde-Donjon-CiteSubmergee.lua
+guides/Horde-Donjon-BastionKroldok.lua
 guides/Horde-Donjon-ZulFarrak.lua
 guides/Horde-Donjon-Maraudon.lua
 guides/Horde-Donjon-TempleEnglouti.lua
