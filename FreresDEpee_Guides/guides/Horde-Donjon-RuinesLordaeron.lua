@@ -4,8 +4,18 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Givers : Tabitha Tissecœur (Le Sépulcre), Nécrogarde Kristof (Brill), Morbin
 -- Plaie-lumineuse et Theodore Griffs (Undercity). Écu de Lordaeron et Tête abominable
 -- tombent dans l'instance ; la Tête lance Tourment interminable (97288-97292, Undercity).
--- Protégées : 92422 La colère de Rath'mael (après 356/99156, Brill) et 95216 La peste
--- nouvelle (après 450/451, Une recette mortelle).
+-- Règle des guides de donjon : aucune quête du donjon n'est sautée.
+-- Prérequis inclus (aucun guide de région ne les a, écrits depuis QuestieDB et FDJ) :
+-- 447, 450, 451 Une recette mortelle (Renferrel au Sépulcre, Faranell à Undercity), qui
+-- ouvrent 95216 La peste nouvelle ; 356 et 99156 Patrouille d'arrière-garde (Garde noir
+-- Linnea, à côté de Brill), qui ouvrent 92422 La colère de Rath'mael. Un joueur qui a déjà
+-- fait ces chaînes passe les étapes (accept validé si rendue, le reste gardé par .isOnQuest).
+-- 99156 est réservée aux Orcs et Morts-vivants dans QuestieDB (requiredRaces 18) : ses étapes
+-- et celles de 356 portent << Orc/Undead.
+-- Hors guide de donjon : 92422 pour les Taurens et les Trolls (seul prérequis, 99156, fermé à
+-- leur race dans QuestieDB). L'accept reste gardé par .isQuestTurnedIn 99156.
+-- Drops (wowheadData) : Coeur de vieil ours 28 %/25 %, Sang du Grouillement 33 %/28 %,
+-- mousses ~60 %, Tumeur durcie 3 à 10 % selon le murloc.
 -- Données : QuestieDB Forever (tools/questiedb.py), XP inconnue pour ces quêtes Forever.
 -- Entrée : Undercity 71.4,11.5, convertie des coordonnées monde du guide RXP Forever.
 -- Dans l'instance, QuestieDB n'a pas de coordonnées : pas d'ordre de boss connu.
@@ -20,7 +30,7 @@ RXPGuides.RegisterGuide([[
 #group Guide FDP Donjons (Horde)
 #subgroup Donjons
 
--- ===== Le Sépulcre : Tabitha =====
+-- ===== Le Sépulcre : Tabitha et Renferrel =====
 step
     #completewith Tabitha
     .goto Silverpine Forest,44.52,43.02,40 >>Va au Sépulcre, dans la Forêt des Pins-Argentés
@@ -30,6 +40,73 @@ step
     >>Parle à |cRXP_FRIENDLY_Tabitha Tissecœur|r
     .accept 92401 >>Accepte Une requête apeurée
     .target 250686
+step
+    .goto Silverpine Forest,42.80,40.86
+    >>Parle à l'|cRXP_FRIENDLY_Apothicaire Renferrel|r
+    .accept 447 >>Accepte Une recette mortelle
+    .target 1937
+
+-- ===== Prérequis : Une recette mortelle (1) =====
+step
+    #completewith SangGrouillement
+    >>Tue les |cRXP_ENEMY_Vieux ours féroces|r et les |cRXP_ENEMY_Vieux ours géants|r pour les |cRXP_LOOT_Coeurs de vieil ours|r
+    .complete 447,1 --Coeur de vieil ours (6)
+    .mob 1778
+    .mob 1797
+    .isOnQuest 447
+step
+    #label SangGrouillement
+    .goto Silverpine Forest,35.40,12.00
+    >>Au nord-ouest, dans le repaire des araignées, tue les |cRXP_ENEMY_Rôdeuses des sous-bois|r et les |cRXP_ENEMY_Rampants des brumes|r pour le |cRXP_LOOT_Sang du Grouillement|r
+    .complete 447,2 --Sang du Grouillement (6)
+    .mob 1780
+    .mob 1781
+    .isOnQuest 447
+step
+    .goto Silverpine Forest,46.60,30.00
+    >>Finis les |cRXP_LOOT_Coeurs de vieil ours|r en remontant vers le nord
+    .complete 447,1 --Coeur de vieil ours (6)
+    .mob 1778
+    .mob 1797
+    .isOnQuest 447
+
+-- ===== Prérequis : Patrouille d'arrière-garde (Orcs et Morts-vivants) =====
+step << Orc/Undead
+    .goto Tirisfal Glades,65.49,60.25
+    >>Monte à Brill et parle au |cRXP_FRIENDLY_Garde noir Linnea|r, juste à côté
+    .accept 356 >>Accepte Patrouille d'arrière-garde
+    .target 1495
+step << Orc/Undead
+    .goto Tirisfal Glades,76.20,60.30
+    >>À l'est, à la ferme Balnir, tue les |cRXP_ENEMY_Horreurs sanguinolentes|r et les |cRXP_ENEMY_Esprits vagabonds|r
+    .complete 356,1 --Horreur sanguinolente (8)
+    .complete 356,2 --Esprit vagabond (8)
+    .mob 1529
+    .mob 1532
+    .isOnQuest 356
+step << Orc/Undead
+    .goto Tirisfal Glades,65.49,60.25
+    >>Retourne voir le |cRXP_FRIENDLY_Garde noir Linnea|r
+    .turnin 356 >>Rends Patrouille d'arrière-garde
+    .target 1495
+    .isOnQuest 356
+step << Orc/Undead
+    .goto Tirisfal Glades,65.49,60.25
+    >>Parle au |cRXP_FRIENDLY_Garde noir Linnea|r
+    .accept 99156 >>Accepte Patrouille d'arrière-garde
+    .target 1495
+step << Orc/Undead
+    .goto Tirisfal Glades,83.90,44.00
+    >>Au nord-est des Clairières de Tirisfal, tue |cRXP_ENEMY_Fendécorche|r et prends son |cRXP_LOOT_Cœur|r. |cRXP_WARN_Élite 13|r
+    .complete 99156,1 --Cœur de Fendécorche
+    .mob 276020
+    .isOnQuest 99156
+step << Orc/Undead
+    .goto Tirisfal Glades,65.49,60.25
+    >>Retourne voir le |cRXP_FRIENDLY_Garde noir Linnea|r
+    .turnin 99156 >>Rends Patrouille d'arrière-garde
+    .target 1495
+    .isOnQuest 99156
 
 -- ===== Brill et Undercity =====
 step
@@ -39,16 +116,82 @@ step
     .target 251001
     .isQuestTurnedIn 99156
 step
+    .goto Undercity,48.82,69.28
+    >>Va à Undercity, à l'Apothicarium, et parle au |cRXP_FRIENDLY_Maître apothicaire Faranell|r
+    .turnin 447 >>Rends Une recette mortelle
+    .accept 450 >>Accepte Une recette mortelle
+    .target 2055
+    .isOnQuest 447
+step
+    .goto Undercity,48.82,69.28
+    >>Parle au |cRXP_FRIENDLY_Maître apothicaire Faranell|r
+    .accept 450 >>Accepte Une recette mortelle
+    .target 2055
+step
     .goto Undercity,58.08,89.51
     >>Parle à |cRXP_FRIENDLY_Morbin Plaie-lumineuse|r, dans le Quartier royal d'Undercity
     .accept 92421 >>Accepte Justice de la Lumière
     .target 266484
+
+-- ===== Prérequis : Une recette mortelle (2 et 3) =====
+step
+    .goto Silverpine Forest,42.98,73.18
+    >>Redescends dans la Forêt des Pins-Argentés jusqu'au village de Pyrewood (Bois-du-Bûcher), au sud. Dans l'auberge, prends le |cRXP_LOOT_Journal de Berard|r sur l'|cRXP_PICK_Etagère de livres de Berard|r. |cRXP_WARN_Villageois hostiles|r
+    .complete 450,1 --Journal de Berard
+    .isOnQuest 450
+step
+    .goto Silverpine Forest,42.80,40.86
+    >>Retourne au Sépulcre et parle à l'|cRXP_FRIENDLY_Apothicaire Renferrel|r
+    .turnin 450 >>Rends Une recette mortelle
+    .accept 451 >>Accepte Une recette mortelle
+    .target 1937
+    .isOnQuest 450
+step
+    .goto Silverpine Forest,42.80,40.86
+    >>Parle à l'|cRXP_FRIENDLY_Apothicaire Renferrel|r
+    .accept 451 >>Accepte Une recette mortelle
+    .target 1937
+step
+    #completewith MousseRampant
+    >>Tue les murlocs |cRXP_ENEMY_Aileron noir|r autour du lac Lordamere pour une |cRXP_LOOT_Tumeur durcie|r (drop rare, 3 à 10 %)
+    .complete 451,3 --Tumeur durcie
+    .mob 1909
+    .mob 1957
+    .mob 1958
+    .isOnQuest 451
+step
+    .goto Silverpine Forest,71.30,36.10
+    >>Va à l'est sur les îles du lac Lordamere et tue les |cRXP_ENEMY_Furtifs lacustres|r pour la |cRXP_LOOT_Mousse de Furtif du lac|r
+    .complete 451,1 --Mousse de Furtif du lac (6)
+    .mob 1953
+    .mob 1954
+    .isOnQuest 451
+step
+    #label MousseRampant
+    .goto Silverpine Forest,77.40,25.00
+    >>Plus au nord, tue les |cRXP_ENEMY_Rampants lacustres|r pour la |cRXP_LOOT_Mousse de Rampant du lac|r
+    .complete 451,2 --Mousse de Rampant du lac (6)
+    .mob 1955
+    .mob 1956
+    .isOnQuest 451
+step
+    .goto Silverpine Forest,78.50,31.50
+    >>Finis la |cRXP_LOOT_Tumeur durcie|r sur les |cRXP_ENEMY_Rampeurs des rives|r et |cRXP_ENEMY_Maîtres des flots Aileron noir|r
+    .complete 451,3 --Tumeur durcie
+    .mob 1957
+    .mob 1958
+    .isOnQuest 451
+step
+    .goto Undercity,48.82,69.28
+    >>Va à Undercity et parle au |cRXP_FRIENDLY_Maître apothicaire Faranell|r
+    .turnin 451 >>Rends Une recette mortelle
+    .target 2055
+    .isOnQuest 451
 step
     .goto Undercity,46.31,71.91
     >>Parle à |cRXP_FRIENDLY_Theodore Griffs|r à l'Apothicarium
     .accept 95216 >>Accepte La peste nouvelle
     .target 11835
-    .isQuestTurnedIn 451
 
 -- ===== Instance =====
 step
