@@ -138,10 +138,11 @@ step
     .mob 5237
     .mob 5232
 step
-    .goto Feralas,74.91,44.02
-    >>Retourne au camp Mojache. Parle à |cRXP_FRIENDLY_Blaise Montgomery|r
-    .turnin 92878 >>Rends Réduit au silence
-    .target 11752
+    .goto Feralas,74.91,42.46
+    >>Retourne au camp Mojache. Parle à |cRXP_FRIENDLY_Hadoken Swiftstrider|r
+    .turnin 2862 >>Rends La guerre avec les Griffebois
+    .accept 2863 >>Accepte Frappe sur les Alphas
+    .target 7875
 step
     .goto Feralas,75.80,43.58
     >>Parle à |cRXP_FRIENDLY_Rok Orhan|r
@@ -156,11 +157,10 @@ step
     .turnin 2987 >>Rends Cobalt Gordunni
     .target 8021
 step
-    .goto Feralas,74.91,42.46
-    >>Parle à |cRXP_FRIENDLY_Hadoken Swiftstrider|r
-    .turnin 2862 >>Rends La guerre avec les Griffebois
-    .accept 2863 >>Accepte Frappe sur les Alphas
-    .target 7875
+    .goto Feralas,74.91,44.02
+    >>Parle à |cRXP_FRIENDLY_Blaise Montgomery|r
+    .turnin 92878 >>Rends Réduit au silence
+    .target 11752
 
 -- ===== Sud : Alphas (chrono), plan de bataille, ogres et yétis =====
 step
