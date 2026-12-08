@@ -1,5 +1,18 @@
 # Changelog
 
+# [1.11.0](https://github.com/LeWawan/freres-depee/compare/v1.10.0...v1.11.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **auto:** follow the caller from the button, with size, drag and toggle options ([62dee76](https://github.com/LeWawan/freres-depee/commit/62dee76085195d96279062e32bc3da78ea45288f))
+
+
+### Features
+
+* **auto:** keep a profession tracking active ([9767b60](https://github.com/LeWawan/freres-depee/commit/9767b6097a54797c8216f957556d566e7016275e))
+* **core:** allow option buttons with a dynamic label ([736250c](https://github.com/LeWawan/freres-depee/commit/736250c8fe11ef3d1bd560c6345b02632ad7e643))
+
 # [1.10.0](https://github.com/LeWawan/freres-depee/compare/v1.9.0...v1.10.0) (2026-12-08)
 
 

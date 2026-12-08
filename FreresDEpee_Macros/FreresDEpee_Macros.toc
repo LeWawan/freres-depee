@@ -3,7 +3,7 @@
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
 ## Notes: Import et export de macros en texte, packs par classe.
 ## Author: LeWawan
-## Version: 1.10.0
+## Version: 1.11.0
 ## X-License: MIT
 ## Dependencies: FreresDEpee
 

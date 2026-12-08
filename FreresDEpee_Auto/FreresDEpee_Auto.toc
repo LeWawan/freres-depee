@@ -3,7 +3,7 @@
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
 ## Notes: Vend les gris, répare, accepte les quêtes et les résurrections, garde la recherche de métier, appel « Suivez-moi ».
 ## Author: LeWawan
-## Version: 1.10.0
+## Version: 1.11.0
 ## X-License: MIT
 ## Dependencies: FreresDEpee
 
