@@ -280,11 +280,19 @@ Modelled on RXP's `RestedXP Forever Dungeon Guide (H)` (`RXPGuides/Guides/foreve
   follow-ups. File `FreresDEpee_Guides/guides/<Faction>-Donjon-<Dungeon>.lua`, `#group Guide FDP Donjons (Horde)`,
   `#subgroup Donjons`, `#name <min>-<max> <Dungeon>`.
 - Quests started by a drop inside the dungeon get their own accept step after the drop.
-- Dungeon quests set aside by the region guides, for the next dungeon guides:
-  - City of Dalaran (Forever, entrance Alterac 8.5,59.2): 92434, 96984, 97287, 96986.
-  - The Drowned City (Forever): 95775, 96078, 95776, 95789, 95791.
-  - Maraudon: 7028, 7029, 7044, 7064, 7067 (Desolace givers).
-  - Scarlet Monastery: 1051 (turned in at Tarren Mill).
+- Every useful quest of the dungeon is in the guide, none is skipped. The dungeon's quests are
+  the ForeverDungeonJournal list (`Data/Dungeons.lua`) plus the quests of the instance zone.
+- Their prerequisite chains are copied in, even from far away: `preQuestGroup` all,
+  `preQuestSingle` the cheapest branch. Copied steps lose their `.xp <N,1` gates, and keep
+  `.isOnQuest` / `.isQuestAvailable` guards so a player who already did the chain skips them.
+  Where the level is the blocker, add an explicit `.xp N` wait step instead of a gate.
+- Kept as well: access chains (Scholomance key) and short follow-ups that give the reward.
+- Left out, and named in the header under « Hors guide de donjon » with the reason:
+  - optional breadcrumbs (`breadcrumbForQuestId` in QuestieDB) and class trainer intros, unless
+    the target lists them in `preQuestSingle` (8151 for the Sunken Temple hunter quest);
+  - class chain tails that leave the dungeon (RFK shaman 79364 to 79442);
+  - endgame: dungeon set 2 / T0.5 (8900s), class epic mounts, Shen'dralar books, librams, raid
+    attunements, required level 58 or more, Alliance, NYI.
 - Planned: chain dungeon guides and region guides into one dungeon route with `#next`
   (`#next <Group>\<name>` across groups), as RXP does.
 
