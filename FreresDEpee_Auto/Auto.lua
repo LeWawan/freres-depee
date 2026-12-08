@@ -3,12 +3,13 @@
 
 local ns = FreresDEpee
 
-local follow, makeFollowMacro -- plus bas, section Suivre
+local follow, makeFollowMacro, showFollowButton, sizeLabel, nextSize -- plus bas, section Suivre
 
 local db = ns.Register("FreresDEpee_Auto", {
     defaults = {
         sellJunk = true, repair = true, guildRepair = false, summary = true,
         questAccept = false, questTurnIn = false, acceptRes = true, followCalls = true,
+        followButton = true, followSize = "medium",
     },
     commands = { -- mêmes effets, au choix
         suivre = function() follow() end, follow = function() follow() end, train = function() follow() end,
@@ -23,6 +24,9 @@ local db = ns.Register("FreresDEpee_Auto", {
         { "questTurnIn", "Rendre les quêtes terminées" },
         { note = "Maj (Shift) enfoncé : rien d'automatique" },
         { "followCalls", "Répondre aux appels « Suivez-moi » du groupe" },
+        { "followButton", "Bouton « Suivre » à l'écran", indent = true },
+        { button = function() return sizeLabel() end, run = function() nextSize() end },
+        { button = "Afficher le bouton pour le placer", run = function() showFollowButton() end },
         { button = "Créer la macro Suivre", run = function() makeFollowMacro() end },
     },
 })
@@ -114,33 +118,97 @@ end
 
 -- Suivre ------------------------------------------------------------------
 -- Une seule macro pour tout le groupe (/fdp suivre). Sans appel reçu, elle envoie « Suivez-moi »
--- aux membres qui ont l'addon. Chez eux, un bouton « Suivre <nom> » s'affiche 30 s ; un clic
--- dessus, ou la même macro, suit celui qui a appelé.
+-- aux membres qui ont l'addon. Chez eux, un bouton « Suivre <nom> » s'affiche 30 s : un clic
+-- dessus, ou la même macro, suit celui qui a appelé. Le bouton se déplace en le glissant.
 -- Le jeu n'autorise FollowUnit que sur un clic ou une touche : le suivi ne peut pas partir seul.
 
 local PREFIX, CALL_TTL = "FDPSuivre", 30
-local caller, calledAt, followButton
+local SIZES = { -- ordre du cycle dans les options
+    { key = "small", label = "petit", w = 140, h = 22, font = "GameFontNormalSmall" },
+    { key = "medium", label = "moyen", w = 180, h = 28, font = "GameFontNormal" },
+    { key = "large", label = "gros", w = 240, h = 38, font = "GameFontNormalLarge" },
+}
+local caller, calledAt, button
 C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
 
+-- Nom sans royaume : l'expéditeur arrive parfois en « Nom-Royaume », UnitName donne « Nom ».
+local function short(name) return name and name:match("^[^-]+") end
+
 local function groupUnit(name)
-    local n = IsInRaid() and GetNumGroupMembers() or GetNumSubgroupMembers()
-    for i = 1, n do
-        local unit = (IsInRaid() and "raid" or "party") .. i
-        if UnitName(unit) == name then return unit end
+    local raid = IsInRaid()
+    for i = 1, raid and GetNumGroupMembers() or GetNumSubgroupMembers() do
+        local unit = (raid and "raid" or "party") .. i
+        if short(UnitName(unit)) == name then return unit end
     end
 end
 
-function follow()
-    if not IsInGroup() then return say("Pas de groupe à appeler.") end
-    local unit = caller and GetTime() - calledAt < CALL_TTL and groupUnit(caller)
-    if unit then
-        FollowUnit(unit)
-        caller = nil
-        if followButton then followButton:Hide() end
-    else
-        C_ChatInfo.SendAddonMessage(PREFIX, "call", IsInRaid() and "RAID" or "PARTY")
-        say("Appel « Suivez-moi » envoyé au groupe.")
+local function size()
+    for _, s in ipairs(SIZES) do if s.key == db.followSize then return s end end
+    return SIZES[2]
+end
+
+function sizeLabel() return "Taille du bouton : " .. size().label end
+
+local function applySize()
+    if not button then return end
+    local s = size()
+    button:SetSize(s.w, s.h); button.label:SetFontObject(s.font)
+end
+
+function nextSize()
+    for i, s in ipairs(SIZES) do
+        if s.key == size().key then db.followSize = SIZES[i % #SIZES + 1].key; break end
     end
+    applySize()
+end
+
+-- Suit l'appelant ; false si l'appel est périmé ou qu'il n'est plus dans le groupe.
+local function followCaller()
+    local unit = caller and GetTime() - calledAt < CALL_TTL and groupUnit(caller)
+    if button then button:Hide() end
+    if not unit then return false end
+    FollowUnit(unit)
+    caller = nil
+    return true
+end
+
+function follow()
+    if followCaller() then return end
+    if not IsInGroup() then return say("Pas de groupe à appeler.") end
+    C_ChatInfo.SendAddonMessage(PREFIX, "call", IsInRaid() and "RAID" or "PARTY")
+    say("Appel « Suivez-moi » envoyé au groupe.")
+end
+
+local function getButton()
+    if button then return button end
+    button = ns.Button(UIParent, "", 180, function(self)
+        if self.moving then return end -- fin d'un glisser, pas un clic
+        if not caller then return button:Hide() end -- bouton de test
+        if not followCaller() then say("Plus personne à suivre : l'appel a expiré ou il a quitté le groupe.") end
+    end)
+    button:SetFrameStrata("HIGH")
+    button:SetMovable(true); button:SetClampedToScreen(true); button:RegisterForDrag("LeftButton")
+    button:SetScript("OnDragStart", function(self) self.moving = true; self:StartMoving() end)
+    button:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, rel, x, y = self:GetPoint()
+        db.followPos = { point, rel, x, y }
+        C_Timer.After(0, function() self.moving = nil end)
+    end)
+    local p = db.followPos or { "TOP", "TOP", 0, -180 }
+    button:SetPoint(p[1], UIParent, p[2], p[3], p[4])
+    applySize()
+    return button
+end
+
+-- Affiche le bouton 30 s. Sans nom : aperçu depuis les options, pour le placer.
+function showFollowButton(name)
+    local b = getButton()
+    b.label:SetText(name and ("Suivre " .. name) or "Suivre (aperçu, glisse-moi)")
+    b:Show()
+    local shownAt = GetTime()
+    b.shownAt = shownAt
+    C_Timer.After(CALL_TTL, function() if b.shownAt == shownAt then b:Hide() end end)
 end
 
 function makeFollowMacro()
@@ -155,19 +223,10 @@ local followFrame = CreateFrame("Frame")
 followFrame:RegisterEvent("CHAT_MSG_ADDON")
 followFrame:SetScript("OnEvent", function(_, _, prefix, msg, _, sender)
     if prefix ~= PREFIX or msg ~= "call" or not db.followCalls then return end
-    local name = Ambiguate(sender, "none")
-    if name == UnitName("player") then return end
+    local name = short(sender)
+    if name == short(UnitName("player")) then return end
     caller, calledAt = name, GetTime()
-    if not followButton then
-        followButton = ns.Button(UIParent, "", 240, function() follow() end)
-        followButton:SetHeight(36)
-        followButton:SetPoint("TOP", 0, -180)
-        followButton:SetFrameStrata("HIGH")
-    end
-    followButton.label:SetText("Suivre " .. name)
-    followButton:Show()
-    local at = calledAt
-    C_Timer.After(CALL_TTL, function() if calledAt == at then followButton:Hide() end end)
+    if db.followButton then showFollowButton(name) end
     PlaySound(SOUNDKIT.RAID_WARNING)
     RaidNotice_AddMessage(RaidWarningFrame, name .. " : suivez-moi !", ChatTypeInfo.RAID_WARNING)
 end)
