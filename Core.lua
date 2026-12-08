@@ -23,6 +23,7 @@ end
 
 -- spec = { defaults = {...}, rows = {...}, commands = { mot = fn(reste) }, fallback = fn(msg) }
 -- rows : { clé, libellé [, indent, tbl] }, { button, run }, { edit = clé, label }, { note }
+-- button peut être une fonction qui rend le libellé : relu à l'affichage et après chaque clic.
 function ns.Register(addon, spec)
     local db = ns.DB()
     for k, v in pairs(spec.defaults or {}) do if db[k] == nil then db[k] = v end end
@@ -117,7 +118,14 @@ end
 ns.Button = button
 
 local function actionRow(page, y, opt)
-    button(page, opt.button, 190, opt.run):SetPoint("TOPLEFT", 6, y - 4)
+    local dyn = type(opt.button) == "function"
+    local b
+    b = button(page, dyn and opt.button() or opt.button, 190, function()
+        opt.run()
+        if dyn then b.label:SetText(opt.button()) end
+    end)
+    b:SetPoint("TOPLEFT", 6, y - 4)
+    if dyn then b:SetScript("OnShow", function() b.label:SetText(opt.button()) end) end
 end
 
 -- Libellé + champ texte enregistré dans la clé opt.edit.
