@@ -72,7 +72,7 @@ The weights come from **Forever Leveling BiS** at the item's required level, thr
 |---|---|
 | `/fdp` | Open or close the options window |
 | `/fdp macros` | Open the macro import/export window |
-| `/fdp suivre` | Call the group to follow you, or follow whoever called within 30 s |
+| `/fdp suivre` (or `follow`, `train`) | Call the group to follow you, or follow whoever called within 30 s |
 | `/fdp <id>` | Show the chain of quest `<id>` |
 | `/fdp duo` / `/fdp solo` | Efficiency calculation mode |
 | `/fdp debug` | Explain in chat why the panel shows or not |
@@ -187,7 +187,7 @@ Importe et exporte des macros en texte dans la fenêtre ouverte par `/fdp macros
 |---|---|
 | `/fdp` | Ouvre ou ferme la fenêtre d'options |
 | `/fdp macros` | Ouvre la fenêtre d'import et d'export des macros |
-| `/fdp suivre` | Appelle le groupe à te suivre, ou suit celui qui a appelé dans les 30 s |
+| `/fdp suivre` (ou `follow`, `train`) | Appelle le groupe à te suivre, ou suit celui qui a appelé dans les 30 s |
 | `/fdp <id>` | Affiche la suite de la quête `<id>` |
 | `/fdp duo` / `/fdp solo` | Mode de calcul de la rentabilité |
 | `/fdp debug` | Explique dans le chat pourquoi le panneau s'affiche ou non |

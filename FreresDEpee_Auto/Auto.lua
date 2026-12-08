@@ -10,7 +10,9 @@ local db = ns.Register("FreresDEpee_Auto", {
         sellJunk = true, repair = true, guildRepair = false, summary = true,
         questAccept = false, questTurnIn = false, acceptRes = true, followCalls = true,
     },
-    commands = { suivre = function() follow() end },
+    commands = { -- mêmes effets, au choix
+        suivre = function() follow() end, follow = function() follow() end, train = function() follow() end,
+    },
     rows = {
         { "sellJunk", "Vendre les objets gris" },
         { "repair", "Réparer l'équipement" },
