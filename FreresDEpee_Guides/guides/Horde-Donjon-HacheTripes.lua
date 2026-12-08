@@ -1,6 +1,6 @@
 if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde de Hache-tripes (Dire Maul, Féralas), toutes classes.
--- Givers : Gorlach le Hurleguerre (Orgrimmar, envoi 7492), Rabine Saturna (Reflet-de-Lune),
+-- Givers : Rabine Saturna (Reflet-de-Lune),
 -- Talo Thornhoof et Sage Korolusk (camp Mojache), Azj'Tordin (pavillon de Lariss, au
 -- nord-est de Mojache), Ancienne de Shen'Dralar, Capitaine Kromcrush, Kreeg le Marteleur,
 -- Knot Thimblejack et le Piège cassé (instance).
@@ -32,8 +32,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- libérer Knot) et 7429 Libérez Knot ! (run nord suivante). 1193 Un piège cassé (répétable)
 -- est une étape normale. Matériaux à acheter ou fabriquer avant : 5518/5519 (étoffe runique,
 -- cuir robuste, fil runique) et 1193 (Rouage en thorium, Huile glaciale).
--- Envois protégés : 7492 (Orgrimmar) n'est pris que si 7489 est encore disponible.
 -- Hors guide de donjon :
+--   7492 Camp Mojache (envoi facultatif d'Orgrimmar : 7489 se prend sans chez Talo),
 --   1318 (sans donneur dans QuestieDB, doublon de 7703),
 --   7483, 7484, 7485, 98685, 84555 (librams, Gardien du savoir Lydros ; 84555 sans donneur),
 --   7498, 7499, 7500, 7501, 7502, 7503, 7504, 7505, 7506 (livres de classe de Shen'dralar),
@@ -59,13 +59,7 @@ RXPGuides.RegisterGuide([[
 #group Guide FDP Donjons (Horde)
 #subgroup Donjons
 
--- ===== Orgrimmar =====
-step
-    .goto Orgrimmar,37.68,75.16
-    >>Parle à |cRXP_FRIENDLY_Gorlach le Hurleguerre|r à Orgrimmar (ou au Messager Balthazad à Undercity, au Messager Windstrider à Thunder Bluff)
-    .accept 7492 >>Accepte Camp Mojache
-    .target 10880
-    .isQuestAvailable 7489
+-- ===== Préparation =====
 step
     >>Prépare les matériaux de l'aile nord (hôtel des ventes ou métiers) : 4 |cRXP_LOOT_Rouleaux d'étoffe runique|r, 8 |cRXP_LOOT_Cuirs robustes|r et 2 |cRXP_LOOT_Fils runiques|r pour la tenue d'ogre. Le |cRXP_LOOT_Fil runique|r se vend chez les marchands de fournitures
     .collect 14048,4 --Rouleau d'étoffe runique (4)
@@ -121,12 +115,6 @@ step
     >>Parle à l'|cRXP_FRIENDLY_Aubergiste Greul|r
     .home >>Fixe ta pierre de foyer au camp Mojache
     .target 7737
-step
-    .goto Feralas,76.18,43.83
-    >>Parle à |cRXP_FRIENDLY_Talo Thornhoof|r
-    .turnin 7492 >>Rends Camp Mojache
-    .target 7776
-    .isOnQuest 7492
 step
     #label Talo
     .goto Feralas,76.18,43.83
