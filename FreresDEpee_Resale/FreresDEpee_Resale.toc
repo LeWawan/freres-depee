@@ -3,7 +3,7 @@
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
 ## Notes: Au survol d'un objet lié quand équipé : les classes qui le recherchent, d'après Forever Leveling BiS.
 ## Author: LeWawan
-## Version: 1.9.0
+## Version: 1.10.0
 ## X-License: MIT
 ## Dependencies: FreresDEpee
 ## OptionalDeps: ForeverLevelingBiS

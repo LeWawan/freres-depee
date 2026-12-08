@@ -1,5 +1,27 @@
 # Changelog
 
+# [1.10.0](https://github.com/LeWawan/freres-depee/compare/v1.9.0...v1.10.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **guides:** drop the optional blackfathom deeps breadcrumb ([107d614](https://github.com/LeWawan/freres-depee/commit/107d6140c8d77bdd10bc95c83547e4ea1c334a66))
+* **guides:** drop the optional blackrock depths breadcrumbs ([62ef349](https://github.com/LeWawan/freres-depee/commit/62ef349d4c5cf11e597732dfe3afda2ec80dd404))
+* **guides:** drop the optional blackrock spire breadcrumbs ([935591f](https://github.com/LeWawan/freres-depee/commit/935591f1448f6c1f94f1474d8ba649bd37ef7206))
+* **guides:** drop the optional dire maul breadcrumb ([6edc422](https://github.com/LeWawan/freres-depee/commit/6edc422393cb371293e9a85917e985fed1acb50b))
+* **guides:** drop the optional sunken temple class trainer breadcrumbs ([de9003d](https://github.com/LeWawan/freres-depee/commit/de9003ddfa34d35be6baf4037c8a8ea9f3df88c6))
+* **guides:** drop the optional uldaman mage breadcrumb ([45d9348](https://github.com/LeWawan/freres-depee/commit/45d93486f6551ee5bd2a4e72985c0931de7e5138))
+* **guides:** drop the optional zul'farrak breadcrumbs ([7f4dcdb](https://github.com/LeWawan/freres-depee/commit/7f4dcdb53b98afa07486fc75bdd0f191c55feb81))
+* **guides:** drop the shaman chain tail that leaves razorfen kraul ([8a888f9](https://github.com/LeWawan/freres-depee/commit/8a888f93d5e42ffc6e0845fd77f0699fa0ce19bc))
+* **guides:** reorder the tanaris route to cut two round trips ([384abad](https://github.com/LeWawan/freres-depee/commit/384abad1b4ca47ba68b0da337ad4ae9f0a294f4e))
+* **guides:** shorten the walking in the feralas camp mojache turn-ins ([c2a5f50](https://github.com/LeWawan/freres-depee/commit/c2a5f50e1c53fca066245e24ad343e846cadd1df))
+
+
+### Features
+
+* **auto:** accept follow and train as aliases of the follow command ([7e83933](https://github.com/LeWawan/freres-depee/commit/7e83933ffc4fd387cfa08fa880944bc61b475140))
+* **auto:** add a follow me call with an on-screen follow button ([11d6988](https://github.com/LeWawan/freres-depee/commit/11d6988d27f58a1c8c3ffe7a337fb3ec8e8aaaf5))
+
 # [1.9.0](https://github.com/LeWawan/freres-depee/compare/v1.8.0...v1.9.0) (2026-12-06)
 
 
