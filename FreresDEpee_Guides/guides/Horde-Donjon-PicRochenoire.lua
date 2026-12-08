@@ -3,8 +3,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- des Vents brûlants et les Steppes ardentes), toutes classes.
 -- Givers : Chef de guerre Goretooth, Galamav le Tireur d'élite, Lexlort et Ombremage Vivian
 -- Lagrave (Kargath, Terres ingrates), Kibler, John le Loqueteux et Tinkee Steamboil (Crête de
--- la flamme, Steppes ardentes), Warosh, Bijou, Vaelan et Awbee (dans l'instance), Apothicaire
--- Zinge (Undercity), Yeh'kinya et Prospecteur Ironboot (Port-Vapeur, Tanaris), Felnok
+-- la flamme, Steppes ardentes), Warosh, Bijou, Vaelan et Awbee (dans l'instance),
+-- Yeh'kinya et Prospecteur Ironboot (Port-Vapeur, Tanaris), Felnok
 -- Steelspring (Long-guet, Berceau-de-l'Hiver), Thrall (Orgrimmar).
 -- Règle des guides de donjon : aucune quête du donjon n'est sautée, les prérequis sont inclus.
 -- Données : QuestieDB Forever (tools/questiedb.py), zone 1583 (le Sommet du pic partage la zone).
@@ -15,18 +15,17 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Entrée : Eastern Kingdoms 48.95,63.89 (RXP Classic-Attunements.lua).
 -- Taux de drop wowheadData : Corne intacte de Noroît 12444 27,8 % sur la Petite Noroît
 -- (8 cornes, ~58 kills en duo).
--- Niveau 57 requis : 4769, 4768, 4742, 4743, 4907, 4734, 4735 et 5160. Une attente explicite
--- du niveau 57 précède Undercity (première de ces prises) ; aucune prise n'est sautée.
+-- Niveau 57 requis : 4768, 4742, 4743, 4734, 4735 et 5160. Une attente explicite du niveau
+-- 57 précède Kargath (première de ces prises) ; aucune prise n'est sautée.
 -- Prérequis inclus :
 --   chaîne de Mosh'aru 3520 -> 3527 -> 4787 -> 3528 (Yeh'kinya, Féralas, Zul'Farrak,
 --   Jintha'Alor, Temple englouti), copiée de Horde-Donjon-TempleEnglouti.lua (gardes de
 --   trajet refaites sur 3520/3527/4787/3528, étapes hors chaîne retirées), puis 5065 Les
 --   tablettes perdues de Mosh'aru (Zul'Mashar, Maleterres de l'Est) et 4788, écrites depuis
 --   QuestieDB ;
---   chaîne de Tinkee 4726 -> 4808 -> 4809 -> 4810 -> 4907 -> 4734 -> 4735 : 4726 copiée de
---   Horde-BurningSteppes.lua, 4808 de Horde-Winterspring.lua, 4809, 4810, 4907 écrites
+--   chaîne de Tinkee 4726 -> 4808 -> 4809 -> 4810 -> 4734 -> 4735 : 4726 copiée de
+--   Horde-BurningSteppes.lua, 4808 de Horde-Winterspring.lua, 4809 et 4810 écrites
 --   depuis QuestieDB ;
---   4769 Vivian Lagrave et la tablette de Darkstone (Undercity, avant 4768) ;
 --   4742 -> 4743 Le sceau de l'ascension (Brandeguerre, Tourbière du Ver, Marécage
 --   d'Âprefange), clé de la porte du Sommet ;
 --   4974 Pour la Horde ! (suite de 4941, Rend au Sommet du pic), 5160 Le Protectorat de la
@@ -34,10 +33,10 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Itinéraire : Tanaris -> Féralas -> Tanaris -> Zul'Farrak -> Tanaris -> Hinterlands
 -- (Jintha'Alor) -> Crête de la flamme (Tinkee) -> Tanaris -> Berceau-de-l'Hiver (Felnok) ->
 -- Temple englouti -> Crête de la flamme -> Tanaris -> Maleterres de l'Est (Zul'Mashar) ->
--- Undercity -> Kargath -> Crête de la flamme -> Bas du pic Rochenoire (Vaelan, Pierre-du-pic,
+-- Kargath -> Crête de la flamme -> Bas du pic Rochenoire (Vaelan, Pierre-du-pic,
 -- Hordemar et Bijou, Vosh'gajin et Voone, araignées et Matriarche Couveuse, Omokk et Urok,
 -- Zigris, Halycon, Gizrul, Wyrmthalak) -> Crête de la flamme -> Kargath -> Orgrimmar ->
--- Marécage d'Âprefange (Brandeguerre) -> Tanaris -> Berceau-de-l'Hiver -> Crête de la flamme
+-- Marécage d'Âprefange (Brandeguerre) -> Tanaris -> Crête de la flamme
 -- -> Pic Rochenoire (Vaelan, tablettes Smolderthorn, Sommet : Colonie, Rend, Awbee) -> Crête
 -- de la flamme -> Sommet (oeufs) -> Crête de la flamme -> Tanaris -> Berceau-de-l'Hiver
 -- (Haleh) -> Orgrimmar (fin).
@@ -45,6 +44,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- (documents de Rochenoire à apparition aléatoire, 15 oeufs chacun en duo).
 -- Entrantes : 4729, 4862 et 4866 (coupées par le guide des Steppes ardentes) sont prises ici.
 -- Hors guide de donjon :
+--   4769 Vivian Lagrave et la tablette de Darkstone et 4907 Tinkee Steamboil (envois
+--   facultatifs : 4768 et 4734 se prennent sans, à Kargath et à la Crête de la flamme),
 --   6566 Ce que le vent apporte, 6567 Le Champion de la Horde, 6568 Le testament de Rexxar,
 --   6569 Illusions d'Occulus, 6570 Brandeguerre, 6582 L'épreuve des crânes, Clairvoyant, 6583
 --   L'épreuve des crânes, Somnus, 6584 L'épreuve des crânes, Chronalis, 6585 L'épreuve des
@@ -290,18 +291,6 @@ step
 step
     .xp 57 >>|cRXP_WARN_Monte niveau 57 : Vivian Lagrave, Le sceau de l'ascension, la chaîne des oeufs de Tinkee et Le Protectorat de la matrone le demandent|r
 
--- ===== Undercity : Zinge =====
-step
-    #completewith Zinge
-    .goto Undercity,50.14,67.97,20 >>Vole à Undercity et va à l'Apothicarium
-    .isQuestAvailable 4769
-step
-    #label Zinge
-    .goto Undercity,50.14,67.97
-    >>Parle à l'|cRXP_FRIENDLY_Apothicaire Zinge|r, à l'Apothicarium
-    .accept 4769 >>Accepte Vivian Lagrave et la tablette de Darkstone
-    .target 5204
-
 -- ===== Kargath =====
 step
     #completewith Goretooth
@@ -328,12 +317,6 @@ step
     >>Parle à |cRXP_FRIENDLY_Lexlort|r
     .accept 4981 >>Accepte Agent Bijou
     .target 9080
-step
-    .goto Badlands,2.90,47.76
-    >>Parle à l'|cRXP_FRIENDLY_Ombremage Vivian Lagrave|r
-    .turnin 4769 >>Rends Vivian Lagrave et la tablette de Darkstone
-    .target 9078
-    .isOnQuest 4769
 step
     .goto Badlands,2.90,47.76
     >>Parle à l'|cRXP_FRIENDLY_Ombremage Vivian Lagrave|r
@@ -579,20 +562,6 @@ step
     .target 10460
     .isQuestTurnedIn 5065
 
--- ===== Berceau-de-l'Hiver : Felnok =====
-step
-    #completewith FelnokPic2
-    .goto Winterspring,61.63,38.61,40 >>Vole à Long-guet, au Berceau-de-l'Hiver
-    .isQuestTurnedIn 4810
-    .isQuestAvailable 4907
-step
-    #label FelnokPic2
-    .goto Winterspring,61.63,38.61
-    >>Parle à |cRXP_FRIENDLY_Felnok Steelspring|r
-    .accept 4907 >>Accepte Tinkee Steamboil
-    .target 10468
-    .isQuestTurnedIn 4810
-
 -- ===== Crête de la flamme : Tinkee =====
 step
     #completewith TinkeePic3
@@ -600,12 +569,6 @@ step
     .isQuestAvailable 4734
 step
     #label TinkeePic3
-    .goto Burning Steppes,65.24,24.00
-    >>Parle à |cRXP_FRIENDLY_Tinkee Steamboil|r
-    .turnin 4907 >>Rends Tinkee Steamboil
-    .target 10267
-    .isOnQuest 4907
-step
     .goto Burning Steppes,65.24,24.00
     >>Parle à |cRXP_FRIENDLY_Tinkee Steamboil|r. Il te donne le |cRXP_LOOT_Prototype d'Oeufilloscope|r
     .accept 4734 >>Accepte Un oeuf congelé
