@@ -16,6 +16,8 @@ jobs:
         run: for f in *.lua FreresDEpee_*/*.lua FreresDEpee_*/guides/*.lua tests/*.lua; do luac5.1 -p "$f"; done
       - name: Smoke test
         run: lua5.1 tests/smoke.lua .
+      - name: Auto test
+        run: lua5.1 tests/auto.lua .
 
   # Sur main : semantic-release calcule la version depuis les commits, met à jour CHANGELOG.md
   # et le .toc, crée le tag et la release GitHub. Le packager publie ensuite sur CurseForge.
