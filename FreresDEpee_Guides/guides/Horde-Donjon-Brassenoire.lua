@@ -1,11 +1,10 @@
 if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde des Profondeurs de Brassenoire (Ashenvale), toutes classes.
--- Givers : Je'neu Sancrea et Ulric Voile-de-givre (Zoram'gar), Tsunaman (Roche-Soleil),
+-- Givers : Je'neu Sancrea et Ulric Voile-de-givre (Zoram'gar),
 -- Garde d'argent Thaelrid (instance, rendu à Bashana Runetotem, Thunder Bluff), Lumina
 -- Chantelevent et Trevan Rol (Sépulcre, paladin), Doan Karhan (Tarides, démoniste).
 -- Règle des guides de donjon : aucune quête du donjon n'est sautée.
--- Ajoutées : 6562 Problèmes dans les profondeurs (Tsunaman, position reprise de
--- Horde-StonetalonMountains.lua), 6561 L'infamie de Brassenoire (Thaelrid, Kelris, Bashana).
+-- Ajoutée : 6561 L'infamie de Brassenoire (Thaelrid, Kelris, Bashana).
 -- Prérequis inclus (paladin) : 95140 Le vieil Œil-de-feu, listée par ForeverDungeonJournal pour
 -- ce donjon. Chaîne de Lumina (91858 à 95034) copiée de Horde-Classe-Paladin-Lumina.lua (gate
 -- .xp 18 retiré), puis 95036 Une lame caressée par la lune et sa gemme de Kor (95042, Ulric),
@@ -13,7 +12,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- aussi le bois des Mortemines et le lingot du Donjon d'Ombrecroc : étapes en fin de guide.
 -- QuestieDB réserve la chaîne aux Morts-vivants (ForeverDungeonJournal dit aussi Taurens) :
 -- étapes en << Undead Paladin, sauf 95042 (toutes races Horde, gardée par 95036).
--- Hors guide de donjon : 1198 À la recherche de Thaelrid (Alliance, donneuse à Darnassus) ;
+-- Hors guide de donjon : 6562 Problèmes dans les profondeurs (Tsunaman, Roche-Soleil),
+-- envoi facultatif : 6563 se prend sans chez Je'neu. 1198 À la recherche de Thaelrid (Alliance, donneuse à Darnassus) ;
 -- 78917 The Heart of the Void (Saison de la Découverte, sans donneur, blacklistée par Questie).
 -- Données : QuestieDB Forever (tools/questiedb.py). Les saphirs et les Prêtresses des
 -- marées sont dans la grotte d'accès (zone Ashenvale) ; dans l'instance, QuestieDB n'a
@@ -110,21 +110,6 @@ step << Undead Paladin
     .target 248840
     .isOnQuest 95036
 
--- ===== Roche-Soleil : Tsunaman =====
-step
-    #completewith Tsunaman
-    .goto Stonetalon Mountains,47.40,64.20,40 >>Va à la Retraite de Roche-Soleil, dans les Serres-Rocheuses
-    .isQuestAvailable 6563
-    .isNotOnQuest 6563
-step
-    #label Tsunaman
-    .goto Stonetalon Mountains,47.40,64.20
-    >>Parle à |cRXP_FRIENDLY_Tsunaman|r
-    .accept 6562 >>Accepte Problèmes dans les profondeurs
-    .target 11862
-    .isQuestAvailable 6563
-    .isNotOnQuest 6563
-
 -- ===== Zoram'gar : quêtes de Je'neu =====
 step
     #completewith Jeneu
@@ -134,12 +119,6 @@ step
     >>Parle à |cRXP_FRIENDLY_Andruk|r
     .fp Zoram'gar Outpost >>Prends le point de vol de Zoram'gar
     .target 11901
-step
-    .goto Ashenvale,11.56,34.29
-    >>Parle à |cRXP_FRIENDLY_Je'neu Sancrea|r
-    .turnin 6562 >>Rends Problèmes dans les profondeurs
-    .target 12736
-    .isOnQuest 6562
 step
     #label Jeneu
     .goto Ashenvale,11.56,34.29
