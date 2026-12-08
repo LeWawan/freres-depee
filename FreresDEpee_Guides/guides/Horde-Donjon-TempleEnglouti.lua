@@ -19,10 +19,10 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 --   Jintha'Alor), écrite depuis QuestieDB : 3527 demande une run de Zul'Farrak (Theka le
 --   Martyr et l'Hydromancienne Velratha) ;
 --   quêtes de classe, écrites depuis QuestieDB (aucun guide ne les avait) : chasseur
---   8151 -> 8153 -> 8231 -> 8232, voleur 8233 -> 8234 -> 8235 -> 8236, mage 8250, 8251 ->
---   8252 -> 8253, prêtre 8254 -> 8255 -> 8256 -> 8257, chaman 8410 -> 8412 -> 8413, démoniste
---   8419 -> 8421 -> 8422, guerrier 8417 -> 8423 -> 8424 -> 8425, druide 9063 -> 9052 ->
---   9051 -> 9053. 8233, 8250, 8417 et 9063 sont des quêtes d'introduction facultatives.
+--   8151 -> 8153 -> 8231 -> 8232, voleur 8234 -> 8235 -> 8236, mage 8251 -> 8252 -> 8253,
+--   prêtre 8255 -> 8256 -> 8257, chaman 8410 -> 8412 -> 8413, démoniste 8419 -> 8421 -> 8422,
+--   guerrier 8423 -> 8424 -> 8425, druide 9052 -> 9051 -> 9053. Les envois des maîtres de
+--   classe 8233, 8250, 8254, 8417 et 9063 sont hors guide (facultatifs : la suite se prend sans).
 --   Elles demandent le niveau 50 et leurs étapes commencent à Orgrimmar, au début de l'itinéraire :
 --   une étape d'attente .xp 50 les précède. Une étape par classe (step << Classe), y compris
 --   dans l'instance.
@@ -63,21 +63,6 @@ step << Hunter
     >>Parle à |cRXP_FRIENDLY_Ormak Grimshot|r, maître des chasseurs
     .accept 8151 >>Accepte Le charme du chasseur
     .target 3352
-step << Rogue
-    .goto Orgrimmar,43.90,54.63
-    >>Parle à |cRXP_FRIENDLY_Ormok|r, maître des voleurs
-    .accept 8233 >>Accepte Une requête toute simple
-    .target 3328
-step << Mage
-    .goto Orgrimmar,39.16,86.27
-    >>Parle à |cRXP_FRIENDLY_Uthel'nay|r, maîtresse des mages
-    .accept 8250 >>Accepte L'art du mage
-    .target 7311
-step << Priest
-    .goto Orgrimmar,35.59,87.82
-    >>Parle à |cRXP_FRIENDLY_Ur'kyo|r, maître des prêtres
-    .accept 8254 >>Accepte Aider le Cercle
-    .target 6018
 step << Shaman
     .goto Orgrimmar,38.66,35.92
     >>Parle à |cRXP_FRIENDLY_Sagorne Creststrider|r, maître des chamans
@@ -88,16 +73,6 @@ step << Warlock
     >>Parle à |cRXP_FRIENDLY_Zevrost|r, maître des démonistes
     .accept 8419 >>Accepte La demande d'un diablotin
     .target 3326
-step << Warrior
-    .goto Orgrimmar,80.39,32.38
-    >>Parle à |cRXP_FRIENDLY_Sorek|r, maître des guerriers
-    .accept 8417 >>Accepte Un esprit troublé
-    .target 3354
-step << Druid
-    .goto Thunder Bluff,76.48,27.22
-    >>Vole aux Pitons-du-Tonnerre. Parle à |cRXP_FRIENDLY_Turak Runetotem|r, sur le piton des Anciens
-    .accept 9063 >>Accepte Torwa Pathfinder
-    .target 3033
 
 -- ===== Azshara : Ogtinc et Xylem (chasseur, prêtre, mage) =====
 step << Hunter
@@ -109,15 +84,11 @@ step << Hunter
 step << Priest
     .goto Azshara,42.40,42.62
     >>Vole à Valormok, en Azshara, puis va au sommet des falaises au nord-est des ruines d'Eldarath. Parle à |cRXP_FRIENDLY_Ogtinc|r
-    .turnin 8254 >>Rends Aider le Cercle
     .accept 8255 >>Accepte Courser les coursiers
     .target 8405
 step << Mage
-    .goto Azshara,28.11,50.09
-    >>Vole à Valormok, en Azshara. Parle à |cRXP_FRIENDLY_Sanath Lim-yo|r, au pied de la tour de Xylem
-    .turnin 8250 >>Rends L'art du mage
-    .target 8395
-    .isOnQuest 8250
+    .goto Azshara,28.11,50.09,20 >>Vole à Valormok, en Azshara. Va voir |cRXP_FRIENDLY_Sanath Lim-yo|r, au pied de la tour de Xylem
+    .isQuestAvailable 8251
 step << Mage
     .goto Azshara,29.25,40.21
     >>Fais-toi monter par |cRXP_FRIENDLY_Sanath Lim-yo|r au sommet de la tour, puis parle à l'|cRXP_FRIENDLY_Archimage Xylem|r
@@ -296,12 +267,6 @@ step
 step << Druid
     .goto Un'Goro Crater,71.64,75.96
     >>Au sud-est, parle à |cRXP_FRIENDLY_Torwa Pathfinder|r
-    .turnin 9063 >>Rends Torwa Pathfinder
-    .target 9619
-    .isOnQuest 9063
-step << Druid
-    .goto Un'Goro Crater,71.64,75.96
-    >>Parle à |cRXP_FRIENDLY_Torwa Pathfinder|r
     .accept 9052 >>Accepte Le poison de Pétale-de-sang
     .target 9619
 step << Druid
@@ -479,12 +444,6 @@ step
 step << Warrior
     .goto Swamp of Sorrows,34.29,66.14
     >>A l'ouest de Pierrêche, à l'entrée des Terres foudroyées, parle au |cRXP_FRIENDLY_Héros déchu de la Horde|r
-    .turnin 8417 >>Rends Un esprit troublé
-    .target 7572
-    .isOnQuest 8417
-step << Warrior
-    .goto Swamp of Sorrows,34.29,66.14
-    >>Parle au |cRXP_FRIENDLY_Héros déchu de la Horde|r
     .accept 8423 >>Accepte Fraternité entre guerriers
     .target 7572
 step << Warrior
@@ -520,12 +479,6 @@ step << Warrior
 step << Rogue
     .goto Alterac Mountains,86.02,78.88
     >>Vole de Pierrêche à Moulin-de-Tarren. A l'est, monte au manoir de Ravenholdt. Parle au |cRXP_FRIENDLY_Seigneur Jorach Ravenholdt|r
-    .turnin 8233 >>Rends Une requête toute simple
-    .target 6768
-    .isOnQuest 8233
-step << Rogue
-    .goto Alterac Mountains,86.02,78.88
-    >>Parle au |cRXP_FRIENDLY_Seigneur Jorach Ravenholdt|r
     .accept 8234 >>Accepte Sac azur scellé
     .target 6768
 step << Shaman
