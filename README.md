@@ -13,6 +13,7 @@ A small leveling companion: it handles the chores for you and shows, for every q
 - **Accepts resurrections** automatically out of combat.
 - **Accepts and turns in quests** automatically (off by default). A quest with a reward choice is never turned in for you.
 - **Chat summary**: gold earned, repair cost.
+- **Profession tracking kept on** (Find Minerals, Find Herbs...): turned back on at login, after a death and after combat. Pick which one in `/fdp`, or let it take the first one you know. It only acts when no tracking is on, so a tracking you picked yourself (hunter tracking included) is never replaced, and one you turned off stays off until your next death or login.
 - **Follow me**: one macro for the whole group (`/fdp suivre`, button "Créer la macro Suivre" in `/fdp`). Pressed first, it calls "follow me" to the members who have the addon. They get a raid warning and a "Suivre <name>" button on screen for 30 s: a click on it, or the same macro, follows the caller. In `/fdp` you can turn the button off, pick its size (small, medium, large) and show it to drag it where you want. The game only allows follow on a key press or click, so it cannot start on its own.
 
 Hold **Shift** while talking to an NPC to pause the automations for that interaction.
@@ -103,7 +104,7 @@ export WOW_ADDONS="/path/to/World of Warcraft/_forever_/Interface/AddOns"
 | Path | Content |
 |---|---|
 | `FreresDEpee.toc`, `Core.lua` | The core: the `/fdp` window, the module list and `ns.Register`, shared through the `FreresDEpee` global. |
-| `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations, follow me call. |
+| `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations, profession tracking, follow me call. |
 | `FreresDEpee_QuestChain/` | `QuestChain.lua`: the panel. `Profit.lua`: efficiency estimates and recorded runs. |
 | `FreresDEpee_Macros/` | `Macros.lua`: import, export and tokens. `Packs.lua`: class packs. |
 | `FreresDEpee_Guides/` | RestedXP guides in `guides/`, registered only when RXPGuides is loaded. |
@@ -141,6 +142,7 @@ Un petit compagnon de route pour le leveling : il fait les corvées à ta place 
 - **Résurrections** acceptées automatiquement hors combat.
 - **Quêtes** acceptées et rendues automatiquement (désactivé par défaut). Une quête avec un choix de récompense n'est jamais rendue à ta place.
 - **Bilan dans le chat** : or gagné, coût de réparation.
+- **Recherche de métier toujours active** (Découverte de gisements, Découverte d'herbes...) : réactivée à la connexion, après une mort et après un combat. Choisis laquelle dans `/fdp`, ou laisse la première que tu connais. Elle n'agit que si aucune recherche n'est active : un pistage choisi à la main (chasseur compris) n'est jamais remplacé, et une recherche coupée à la main le reste jusqu'à ta prochaine mort ou connexion.
 - **Suivez-moi** : une seule macro pour tout le groupe (`/fdp suivre`, bouton « Créer la macro Suivre » dans `/fdp`). Le premier qui appuie envoie l'appel aux membres qui ont l'addon. Ils reçoivent une alerte et un bouton « Suivre <nom> » à l'écran pendant 30 s : un clic dessus, ou la même macro, suit celui qui a appelé. Dans `/fdp`, tu peux couper le bouton, choisir sa taille (petit, moyen, gros) et l'afficher pour le glisser où tu veux. Le jeu n'autorise le suivi que sur une touche ou un clic : il ne peut pas partir tout seul.
 
 Maintiens **Maj (Shift)** en parlant à un PNJ pour suspendre les automatisations le temps d'une interaction.

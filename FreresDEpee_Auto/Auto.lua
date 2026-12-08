@@ -1,15 +1,17 @@
--- Frères d'Épée - Auto : vend les gris, répare, accepte quêtes et résurrections.
+-- Frères d'Épée - Auto : vend les gris, répare, accepte quêtes et résurrections, garde la
+-- recherche de métier active, appel « Suivez-moi ».
 -- Maintenir Maj (Shift) suspend toutes les automatisations le temps de l'interaction.
 
 local ns = FreresDEpee
 
 local follow, makeFollowMacro, showFollowButton, sizeLabel, nextSize -- plus bas, section Suivre
+local trackLabel, nextTrack -- plus bas, section Recherche
 
 local db = ns.Register("FreresDEpee_Auto", {
     defaults = {
         sellJunk = true, repair = true, guildRepair = false, summary = true,
         questAccept = false, questTurnIn = false, acceptRes = true, followCalls = true,
-        followButton = true, followSize = "medium",
+        followButton = true, followSize = "medium", trackKeep = true, trackSpell = 0,
     },
     commands = { -- mêmes effets, au choix
         suivre = function() follow() end, follow = function() follow() end, train = function() follow() end,
@@ -23,6 +25,8 @@ local db = ns.Register("FreresDEpee_Auto", {
         { "questAccept", "Accepter les quêtes" },
         { "questTurnIn", "Rendre les quêtes terminées" },
         { note = "Maj (Shift) enfoncé : rien d'automatique" },
+        { "trackKeep", "Garder une recherche de métier active" },
+        { button = function() return trackLabel() end, run = function() nextTrack() end },
         { "followCalls", "Répondre aux appels « Suivez-moi » du groupe" },
         { "followButton", "Bouton « Suivre » à l'écran", indent = true },
         { button = function() return sizeLabel() end, run = function() nextSize() end },
@@ -229,6 +233,98 @@ followFrame:SetScript("OnEvent", function(_, _, prefix, msg, _, sender)
     if db.followButton then showFollowButton(name) end
     PlaySound(SOUNDKIT.RAID_WARNING)
     RaidNotice_AddMessage(RaidWarningFrame, name .. " : suivez-moi !", ChatTypeInfo.RAID_WARNING)
+end)
+
+-- Recherche ---------------------------------------------------------------
+-- Garde une recherche de métier active (gisements, herbes...) : à la connexion, après une mort,
+-- après un combat, quand un métier est appris. Le jeu n'en garde qu'une à la fois : on n'agit que
+-- si aucune recherche n'est active, pour ne jamais remplacer un pistage choisi à la main. Une
+-- recherche coupée à la main reste coupée jusqu'à la prochaine mort ou connexion.
+
+local TRACKERS = { -- ordre du choix automatique : la première apprise
+    { spell = 2580, label = "Gisements" },
+    { spell = 2383, label = "Herbes" },
+    { spell = 43308, label = "Poissons" },
+    { spell = 2481, label = "Trésors" },
+}
+local tried, warned
+
+local function spellName(id)
+    local info = C_Spell and C_Spell.GetSpellInfo and C_Spell.GetSpellInfo(id)
+    return info and info.name or (GetSpellInfo and GetSpellInfo(id))
+end
+
+-- Index du pistage d'un sort dans le menu de la minicarte, et s'il est actif.
+local function trackingIndex(spell)
+    local name = spellName(spell)
+    for i = 1, C_Minimap.GetNumTrackingTypes() or 0 do
+        local info = C_Minimap.GetTrackingInfo(i)
+        if info and (info.spellID == spell or name and info.name == name) then return i, info.active end
+    end
+end
+
+local function anySpellActive()
+    for i = 1, C_Minimap.GetNumTrackingTypes() or 0 do
+        local info = C_Minimap.GetTrackingInfo(i)
+        if info and info.active and info.type == "spell" then return true end
+    end
+end
+
+local function candidates()
+    local list = db.trackSpell ~= 0 and { db.trackSpell } or {}
+    for _, t in ipairs(TRACKERS) do list[#list + 1] = t.spell end
+    return list
+end
+
+local function keepTracking()
+    if not db.trackKeep or tried or InCombatLockdown() or UnitIsDeadOrGhost("player") then return end
+    if anySpellActive() then tried = true; return end -- déjà là : la couper à la main restera respecté
+    for _, spell in ipairs(candidates()) do
+        local i = trackingIndex(spell)
+        if i then
+            tried = true
+            C_Minimap.SetTracking(i, true)
+            C_Timer.After(1, function() -- le jeu peut refuser hors clic : on le dit une fois
+                if not warned and not select(2, trackingIndex(spell)) then
+                    warned = true
+                    say("Le jeu n'a pas laissé activer la recherche « " .. (spellName(spell) or spell) .. " » : active-la à la main.")
+                end
+            end)
+            return
+        end
+    end
+end
+
+function trackLabel()
+    for _, t in ipairs(TRACKERS) do
+        if t.spell == db.trackSpell then return "Recherche : " .. t.label end
+    end
+    return "Recherche : la première apprise"
+end
+
+-- Passe au choix suivant et l'active tout de suite s'il est appris.
+function nextTrack()
+    local order = { 0 }
+    for _, t in ipairs(TRACKERS) do order[#order + 1] = t.spell end
+    for i, s in ipairs(order) do
+        if s == db.trackSpell then db.trackSpell = order[i % #order + 1]; break end
+    end
+    local i, active = trackingIndex(db.trackSpell)
+    if db.trackKeep and i and not active and not InCombatLockdown() then C_Minimap.SetTracking(i, true) end
+end
+
+local trackFrame = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "PLAYER_REGEN_ENABLED",
+    "MINIMAP_UPDATE_TRACKING", "LEARNED_SPELL_IN_TAB" }) do
+    trackFrame:RegisterEvent(e)
+end
+-- Nouvelle chance après une mort, une connexion ou un sort appris ; pas à chaque changement de zone.
+trackFrame:SetScript("OnEvent", function(_, event, login, reload)
+    if event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" or event == "LEARNED_SPELL_IN_TAB"
+        or event == "PLAYER_ENTERING_WORLD" and (login or reload) then
+        tried = nil
+    end
+    keepTracking()
 end)
 
 -- Événements --------------------------------------------------------------
