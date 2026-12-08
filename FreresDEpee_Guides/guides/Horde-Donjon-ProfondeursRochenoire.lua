@@ -3,8 +3,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Givers : Kargath (Thunderheart, Galamav, Goretooth, Lexlort, Vivian Lagrave, Theodora
 -- Mulvadania, affiches), Lotwil Veriatus (Terres ingrates), Crête de la flamme (Maxwort
 -- Uberglint, Yuka Screwspigot), Cyrus Therepentous (est des Steppes ardentes), Franclorn
--- Forgewright (fantôme du Mont Rochenoire), Apothicaire Zinge (Undercity), Thrall
--- (Orgrimmar), Alaana Marchetempête (Mulgore), Yorba Screwspigot (Tanaris), Gor'shak,
+-- Forgewright (fantôme du Mont Rochenoire), Thrall
+-- (Orgrimmar), Alaana Marchetempête (Mulgore), Gor'shak,
 -- Moira, Nagmara, Rocknot et le Calice spectral (instance).
 -- Règle des guides de donjon : aucune quête du donjon n'est sautée, prérequis inclus.
 -- Données : QuestieDB Forever (tools/questiedb.py), zones 1584 (quêtes), 25 (Mont Rochenoire)
@@ -25,20 +25,18 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- 2,8-6,2 % wowheadData, 80 % cmangosData), 7201 (10 Essences des éléments, 0,5-3 %
 -- wowheadData, 33 % cmangosData), 4061 (~41 kills en duo, 48,9 % sur les Ravageurs de guerre).
 -- Itinéraire en trois passages :
---   préparation : Undercity (Zinge) -> Kargath (pierre de foyer, prises) -> Crête de la
+--   préparation : Kargath (pierre de foyer, prises) -> Crête de la
 --   flamme -> Ravageurs de guerre -> Cyrus -> Franclorn et Pyron (Mont Rochenoire) -> foyer
 --   Kargath (suites de Pyron, 4061) -> Lotwil (4062, 4063) ;
 --   passage 1 : bloc de détention (Gerstahn, Gor'shak, Kharan, chambre forte), Anneau de la
 --   Loi, Tombe des invocateurs (calice), Fineous, Incendius, Bael'Gar, monument de
 --   Franclorn, Grim Guzzler (Nagmara, Rocknot) -> foyer Kargath ;
 --   Kalimdor : Orgrimmar (Thrall, Gromsang), Azshara (géants des falaises), Mulgore (Alaana),
---   Tanaris (Yorba), Un'Goro (fiole) -> Crête de la flamme (Yuka) ;
+--   Un'Goro (fiole) ;
 --   passage 2 : Nagmara, Ribbly, officiers Sombrefer, Argelmach, Lycée, Magmus, empereur
 --   Dagran Thaurissan -> Kargath -> Steppes ardentes (rendus, escorte de Grark) -> Kargath ;
 --   passage 3 : général Forgehargne -> Kargath (Vivian, Lotwil) -> Orgrimmar -> Mulgore (fin).
--- Prérequis inclus : 4133 Vivian Lagrave (envoi d'Undercity, avant 4134), 4324 Yuka
--- Screwspigot (envoi de Tanaris, avant 4136 : 4136 n'est prise qu'après le passage en
--- Tanaris, sauf si 4324 est déjà dans le journal), 4061 La révolte des machines (copiée de
+-- Prérequis inclus : 4061 La révolte des machines (copiée de
 -- Horde-BurningSteppes.lua, Ravageurs de guerre ; 4062 et 4063 écrites depuis QuestieDB),
 -- 4023 Un goût de flammes
 -- (prérequis de 4024 pour qui n'a pas rendu 3481 : Cuir de dragon noir sur le Drake noir
@@ -48,6 +46,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- par .isOnQuest tant qu'il est dans le journal.
 -- Quête de métier : 4083 Le Calice spectral (Minage 230), étape filtrée par .skill.
 -- Hors guide de donjon :
+--   4133 Vivian Lagrave et 4324 Yuka Screwspigot (envois facultatifs : 4134 et 4136 se
+--   prennent sans, à Kargath et à la Crête de la flamme),
 --   3441, 3442, 3443, 3452, 3453, 3454, 3462, 3463, 3481 (chaîne de Velarok Lamevent, Gorge
 --   des Vents brûlants : seul prérequis de 4022 ; 4024 accepte aussi 4023, sans prérequis,
 --   prise ici),
@@ -70,21 +70,6 @@ RXPGuides.RegisterGuide([[
 #group Guide FDP Donjons (Horde)
 #subgroup Donjons
 
--- ===== Undercity : envoi vers Vivian Lagrave =====
-step
-    #completewith Zinge
-    .goto Undercity,50.14,67.97,30 >>Va voir l'|cRXP_FRIENDLY_Apothicaire Zinge|r à Undercity
-    .isQuestAvailable 4134
-    .isNotOnQuest 4134
-step
-    #label Zinge
-    .goto Undercity,50.14,67.97
-    >>Parle à l'|cRXP_FRIENDLY_Apothicaire Zinge|r
-    .accept 4133 >>Accepte Vivian Lagrave
-    .target 5204
-    .isQuestAvailable 4134
-    .isNotOnQuest 4134
-
 -- ===== Kargath : prises =====
 step
     #completewith ArriveeKargath
@@ -105,12 +90,6 @@ step
     >>Parle à |cRXP_FRIENDLY_Thunderheart|r
     .accept 3906 >>Accepte Discordance des flammes
     .target 9084
-step
-    .goto Badlands,2.90,47.76
-    >>Parle à l'|cRXP_FRIENDLY_Ombremage Vivian Lagrave|r
-    .turnin 4133 >>Rends Vivian Lagrave
-    .target 9078
-    .isOnQuest 4133
 step
     .goto Badlands,2.90,47.76
     >>Parle à l'|cRXP_FRIENDLY_Ombremage Vivian Lagrave|r
@@ -138,16 +117,14 @@ step
     .target 13177
 step
     .goto Burning Steppes,65.15,23.91
-    >>Parle à |cRXP_FRIENDLY_Maxwort Uberglint|r. |cRXP_WARN_Sans l'envoi de Yorba dans ton journal, n'accepte pas encore Ribbly Screwspigot chez Yuka, juste à côté : l'envoi se prend en Tanaris plus tard|r
+    >>Parle à |cRXP_FRIENDLY_Maxwort Uberglint|r
     .accept 4123 >>Accepte Le Coeur de la montagne
     .target 9536
 step
     .goto Burning Steppes,66.06,21.95
     >>Parle à |cRXP_FRIENDLY_Yuka Screwspigot|r
-    .turnin 4324 >>Rends Yuka Screwspigot
     .accept 4136 >>Accepte Ribbly Screwspigot
     .target 9544
-    .isOnQuest 4324
 step
     .goto Burning Steppes,60.79,38.50
     >>Tue les |cRXP_ENEMY_Ravageurs de guerre|r pour leurs |cRXP_LOOT_Fragments d'élémentaire fracturés|r. Les |cRXP_ENEMY_Grands élémentaires d'obsidienne|r en donnent rarement
@@ -425,21 +402,8 @@ step
     .accept 97197 >>Accepte Fragment des terres de Feu
     .target 259119
 step
-    #completewith Yorba
-    .goto Tanaris,67.04,24.01,40 >>Vole vers Gadgetzan et va au port gobelin, au nord-est de Tanaris
-    .isQuestAvailable 4136
-    .isNotOnQuest 4136
-step
-    #label Yorba
-    .goto Tanaris,67.04,24.01
-    >>Parle à |cRXP_FRIENDLY_Yorba Screwspigot|r
-    .accept 4324 >>Accepte Yuka Screwspigot
-    .target 9706
-    .isQuestAvailable 4136
-    .isNotOnQuest 4136
-step
     #completewith Golakka
-    .goto Un'Goro Crater,31.96,49.63,40 >>Depuis Gadgetzan, va au sud-ouest de Tanaris, descends dans le cratère d'Un'Goro et rejoins les sources chaudes de Golakka, à l'ouest. |cRXP_WARN_Attention aux diablosaures élites qui patrouillent|r
+    .goto Un'Goro Crater,31.96,49.63,40 >>Vole vers Gadgetzan, va au sud-ouest de Tanaris, descends dans le cratère d'Un'Goro et rejoins les sources chaudes de Golakka, à l'ouest. |cRXP_WARN_Attention aux diablosaures élites qui patrouillent|r
     .isOnQuest 4201
 step
     #label Golakka
@@ -448,18 +412,6 @@ step
     .complete 4201,3 --Fiole de Nagmara remplie
     .use 11412
     .isOnQuest 4201
-step
-    #completewith CreteYuka
-    .goto Burning Steppes,65.69,24.22,40 >>Rentre aux Royaumes de l'est (zeppelin d'Orgrimmar vers Grom'gol ou Undercity) et vole vers la Crête de la flamme
-    .isNotOnQuest 4136
-    .isQuestAvailable 4136
-step
-    #label CreteYuka
-    .goto Burning Steppes,66.06,21.95
-    >>Parle à |cRXP_FRIENDLY_Yuka Screwspigot|r
-    .turnin -4324 >>Rends Yuka Screwspigot
-    .accept 4136 >>Accepte Ribbly Screwspigot
-    .target 9544
 
 -- ===== Profondeurs de Rochenoire : deuxième passage =====
 step
