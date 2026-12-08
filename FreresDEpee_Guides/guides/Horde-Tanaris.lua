@@ -8,10 +8,10 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- ~75 %. Bracelet 278186 sans taux : 35 % supposés. Horaires 9250 et balise 8623 sans
 -- source de drop fiable : étapes opportunistes.
 -- Itinéraire : Gadgetzan -> mare du guet de Tristesable (992) -> Gadgetzan -> camp
--- Bat-le-désert nord (1690) -> Gadgetzan -> camp sud (1691, Caliph) -> port gobelin -> crique
--- des pirates -> port -> Gadgetzan -> totems et Repaire nuisible -> vallée des Chardonniers
--- -> base des Cognedunes -> pierre de foyer Gadgetzan -> Gouffre béant (Scrimshank, robot)
--- -> Gadgetzan -> port gobelin (fin).
+-- Bat-le-désert nord (1690) -> Gadgetzan -> port gobelin -> crique des pirates -> camp sud
+-- (1691, Caliph) -> Gadgetzan -> totems et Repaire nuisible -> Gadgetzan (82, prend 10) ->
+-- base des Cognedunes -> vallée des Chardonniers -> Gouffre béant (Scrimshank, robot) ->
+-- pierre de foyer Gadgetzan -> port gobelin (fin, tous les rendus du port d'un coup).
 -- Sortante : 32 L'ascension des silithides se rend à Orgrimmar (Zilzibin Drumlore).
 -- Coupées (duo : kills = 2 x nombre x 100 / taux) :
 --   8365 Ohé, des chapeaux de pirate ! (20 chapeaux à ~32 % = ~125 kills), 2874 Livraison à
@@ -120,7 +120,7 @@ step
     .accept 82 >>Accepte Enquête au Repaire nuisible
     .target 7724
 
--- ===== Camp Bat-le-désert =====
+-- ===== Camp Bat-le-désert (nord) =====
 step
     #completewith FinBatLeDesert
     >>Ramasse les |cRXP_LOOT_Outres de Bat-le-désert|r sur les Bat-le-désert
@@ -144,36 +144,6 @@ step
     .turnin 1707 >>Rends Prime de la poche à eau
     .target 7408
     .isQuestComplete 1707
-step
-    .goto Tanaris,60.80,37.00
-    >>Tue les |cRXP_ENEMY_Voleuses|r, |cRXP_ENEMY_Assassins|r et |cRXP_ENEMY_Mages de l'ombre Bat-le-désert|r, au sud du camp
-    .complete 1691,1 --Voleuse Bat-le-désert (8)
-    .complete 1691,2 --Assassin Bat-le-désert (6)
-    .complete 1691,3 --Mage de l'ombre Bat-le-désert (10)
-    .mob 5615
-    .mob 5623
-    .mob 5617
-step
-    #label FinBatLeDesert
-    .goto Tanaris,61.77,38.17
-    >>Tue |cRXP_ENEMY_Caliph Dard-de-scorpide|r et prends sa |cRXP_LOOT_Tête|r
-    .complete 2781,1 --Tête de Caliph Dard-de-scorpide
-    .mob 7847
-step
-    .goto Tanaris,61.30,36.00
-    >>Finis les |cRXP_LOOT_Outres de Bat-le-désert|r si besoin
-    .complete 1707,1 --Outre de Bat-le-désert (5)
-    .mob 5615
-    .mob 5617
-    .mob 5623
-step
-    .goto Tanaris,61.30,36.00
-    >>Ramasse 5 |cRXP_LOOT_Outres|r pour Etancher cette soif. |cRXP_WARN_Si Prime de la poche à eau n'est pas encore rendue, rends-la d'abord : les deux quêtes comptent les mêmes outres|r
-    .complete 379,1 --Outre de Bat-le-désert (5)
-    .mob 5615
-    .mob 5617
-    .mob 5623
-    .isOnQuest 379
 
 -- ===== Port gobelin et crique des pirates =====
 step
@@ -218,7 +188,7 @@ step
 step
     #label FinCrique
     .goto Tanaris,73.00,46.00
-    >>Finis les pirates des |cRXP_ENEMY_Mers du sud|r
+    >>Finis les pirates des |cRXP_ENEMY_Mers du sud|r. |cRXP_WARN_Garde les rendus du port pour la fin du guide : tu y repasses pour Collecte chez les Cognedunes|r
     .complete 8366,1 --Pirate des Mers du sud (10)
     .complete 8366,2 --Flibustier des Mers du sud (10)
     .complete 8366,3 --Portefaix des Mers du sud (10)
@@ -227,23 +197,38 @@ step
     .mob 7856
     .mob 7857
     .mob 7858
+
+-- ===== Camp Bat-le-désert (sud), sur le chemin du retour =====
 step
-    .goto Tanaris,67.06,23.89
-    >>Retourne au port voir le |cRXP_FRIENDLY_Chef de la sécurité Bilgewhizzle|r
-    .turnin 8366 >>Rends Le racket des Mers du sud
-    .turnin 2875 >>Rends ON RECHERCHE : André Barbe-en-feu
-    .target 7882
+    .goto Tanaris,60.80,37.00
+    >>Remonte au nord-ouest de la crique jusqu'au camp sud des Bat-le-désert. Tue les |cRXP_ENEMY_Voleuses|r, |cRXP_ENEMY_Assassins|r et |cRXP_ENEMY_Mages de l'ombre Bat-le-désert|r
+    .complete 1691,1 --Voleuse Bat-le-désert (8)
+    .complete 1691,2 --Assassin Bat-le-désert (6)
+    .complete 1691,3 --Mage de l'ombre Bat-le-désert (10)
+    .mob 5615
+    .mob 5623
+    .mob 5617
 step
-    .goto Tanaris,67.06,23.89
-    >>Parle au |cRXP_FRIENDLY_Chef de la sécurité Bilgewhizzle|r
-    .turnin 2876 >>Rends Horaires des bateaux
-    .target 7882
-    .isOnQuest 2876
+    #label FinBatLeDesert
+    .goto Tanaris,61.77,38.17
+    >>Tue |cRXP_ENEMY_Caliph Dard-de-scorpide|r et prends sa |cRXP_LOOT_Tête|r
+    .complete 2781,1 --Tête de Caliph Dard-de-scorpide
+    .mob 7847
 step
-    .goto Tanaris,67.11,23.98
-    >>Parle à |cRXP_FRIENDLY_Stoley|r. |cRXP_WARN_N'accepte pas Livraison à MacKinley (Baie-du-Butin)|r
-    .turnin 2873 >>Rends Chargement de Stoley
-    .target 7881
+    .goto Tanaris,61.30,36.00
+    >>Finis les |cRXP_LOOT_Outres de Bat-le-désert|r si besoin
+    .complete 1707,1 --Outre de Bat-le-désert (5)
+    .mob 5615
+    .mob 5617
+    .mob 5623
+step
+    .goto Tanaris,61.30,36.00
+    >>Ramasse 5 |cRXP_LOOT_Outres|r pour Etancher cette soif. |cRXP_WARN_Si Prime de la poche à eau n'est pas encore rendue, rends-la d'abord : les deux quêtes comptent les mêmes outres|r
+    .complete 379,1 --Outre de Bat-le-désert (5)
+    .mob 5615
+    .mob 5617
+    .mob 5623
+    .isOnQuest 379
 
 -- ===== Retour à Gadgetzan =====
 step
@@ -308,6 +293,44 @@ step
     .mob 5455
     .mob 5456
     .mob 5457
+step
+    .goto Tanaris,50.89,26.96
+    >>Rentre à Gadgetzan et parle à l'|cRXP_FRIENDLY_Alchimiste Pestlezugg|r
+    .turnin 82 >>Rends Enquête au Repaire nuisible
+    .target 5594
+step
+    .goto Tanaris,50.21,27.48
+    >>Parle au |cRXP_FRIENDLY_Grand Géomètre Fizzledowser|r
+    .accept 10 >>Accepte La rédemption de Scrimshank
+    .target 7724
+
+-- ===== Base des Cognedunes =====
+step
+    #completewith Bracelet
+    >>Les ogres |cRXP_ENEMY_Cognedunes|r peuvent lâcher le |cRXP_LOOT_Bracelet brillamment poli|r
+    .complete 97530,1 --Bracelet brillamment poli
+step
+    .goto Tanaris,40.50,55.00
+    >>Au sud-ouest, tue les |cRXP_ENEMY_Brutes|r et |cRXP_ENEMY_Massacreurs Cognedunes|r
+    .complete 5863,1 --Brute Cognedune (10)
+    .complete 5863,2 --Massacreur Cognedune (10)
+    .mob 5474
+    .mob 5472
+step
+    .goto Tanaris,41.50,57.81
+    >>Tue |cRXP_ENEMY_Gor'marok le Ravageur|r
+    .complete 5863,3 --Gor'marok le Ravageur
+    .mob 12046
+step
+    #label Bracelet
+    .goto Tanaris,41.00,56.00
+    >>Finis le |cRXP_LOOT_Bracelet brillamment poli|r sur les ogres
+    .complete 97530,1 --Bracelet brillamment poli
+    .mob 5471
+    .mob 5472
+    .mob 5473
+    .mob 5474
+    .mob 5475
 
 -- ===== Vallée des Chardonniers =====
 step
@@ -329,73 +352,10 @@ step
     .complete 2605,1 --Glande de rosée remplie
     .mob 5481
 
--- ===== Base des Cognedunes =====
-step
-    #completewith Bracelet
-    >>Les ogres |cRXP_ENEMY_Cognedunes|r peuvent lâcher le |cRXP_LOOT_Bracelet brillamment poli|r
-    .complete 97530,1 --Bracelet brillamment poli
-step
-    .goto Tanaris,40.50,55.00
-    >>Tue les |cRXP_ENEMY_Brutes|r et |cRXP_ENEMY_Massacreurs Cognedunes|r
-    .complete 5863,1 --Brute Cognedune (10)
-    .complete 5863,2 --Massacreur Cognedune (10)
-    .mob 5474
-    .mob 5472
-step
-    .goto Tanaris,41.50,57.81
-    >>Tue |cRXP_ENEMY_Gor'marok le Ravageur|r
-    .complete 5863,3 --Gor'marok le Ravageur
-    .mob 12046
-step
-    #label Bracelet
-    .goto Tanaris,41.00,56.00
-    >>Finis le |cRXP_LOOT_Bracelet brillamment poli|r sur les ogres
-    .complete 97530,1 --Bracelet brillamment poli
-    .mob 5471
-    .mob 5472
-    .mob 5473
-    .mob 5474
-    .mob 5475
-step
-    .hs >>Utilise ta pierre de foyer vers Gadgetzan
-
--- ===== Gadgetzan =====
-step
-    .goto Tanaris,50.89,26.96
-    >>Parle à l'|cRXP_FRIENDLY_Alchimiste Pestlezugg|r
-    .turnin 82 >>Rends Enquête au Repaire nuisible
-    .target 5594
-step
-    .goto Tanaris,50.21,27.48
-    >>Parle au |cRXP_FRIENDLY_Grand Géomètre Fizzledowser|r
-    .accept 10 >>Accepte La rédemption de Scrimshank
-    .target 7724
-step
-    .goto Tanaris,52.82,27.40
-    >>Parle à |cRXP_FRIENDLY_Andi Lynn|r
-    .turnin 5863 >>Rends La base des Cognedunes
-    .target 11758
-step
-    .goto Tanaris,51.57,26.76
-    >>Parle à |cRXP_FRIENDLY_Tran'rek|r
-    .turnin 3362 >>Rends La vallée des Chardonniers
-    .target 7876
-step
-    .goto Tanaris,51.81,28.66
-    >>Parle à |cRXP_FRIENDLY_Marin Noggenfogger|r
-    .turnin 2605 >>Rends Le gobelin assoiffé
-    .accept 2606 >>Accepte De bon goût
-    .target 7564
-step
-    .goto Tanaris,51.06,26.87
-    >>Parle à |cRXP_FRIENDLY_Sprinkle|r. |cRXP_WARN_N'accepte pas la suite (ingrédient dans les Hinterlands)|r
-    .turnin 2606 >>Rends De bon goût
-    .target 7583
-
 -- ===== Gouffre béant : Scrimshank =====
 step
     .goto Tanaris,55.96,71.17
-    >>Au sud, dans le Gouffre béant des |cRXP_ENEMY_Hazzali|r, ramasse l'|cRXP_PICK_Equipement d'analyse de Scrimshank|r
+    >>À l'est, dans le Gouffre béant des |cRXP_ENEMY_Hazzali|r, ramasse l'|cRXP_PICK_Equipement d'analyse de Scrimshank|r
     .complete 10,1 --Equipement d'analyse de Scrimshank
 step
     #label RobotOOX
@@ -405,8 +365,33 @@ step
     .target 7784
     .isOnQuest 351
 step
+    .hs >>Utilise ta pierre de foyer vers Gadgetzan
+
+-- ===== Gadgetzan =====
+step
+    .goto Tanaris,52.82,27.40
+    >>Parle à |cRXP_FRIENDLY_Andi Lynn|r
+    .turnin 5863 >>Rends La base des Cognedunes
+    .target 11758
+step
+    .goto Tanaris,51.81,28.66
+    >>Parle à |cRXP_FRIENDLY_Marin Noggenfogger|r
+    .turnin 2605 >>Rends Le gobelin assoiffé
+    .accept 2606 >>Accepte De bon goût
+    .target 7564
+step
+    .goto Tanaris,51.57,26.76
+    >>Parle à |cRXP_FRIENDLY_Tran'rek|r
+    .turnin 3362 >>Rends La vallée des Chardonniers
+    .target 7876
+step
+    .goto Tanaris,51.06,26.87
+    >>Parle à |cRXP_FRIENDLY_Sprinkle|r. |cRXP_WARN_N'accepte pas la suite (ingrédient dans les Hinterlands)|r
+    .turnin 2606 >>Rends De bon goût
+    .target 7583
+step
     .goto Tanaris,50.21,27.48
-    >>Rentre à Gadgetzan et parle au |cRXP_FRIENDLY_Grand Géomètre Fizzledowser|r
+    >>Parle au |cRXP_FRIENDLY_Grand Géomètre Fizzledowser|r
     .turnin 10 >>Rends La rédemption de Scrimshank
     .accept 110 >>Accepte Analyse des morceaux d'insectes
     .target 7724
@@ -428,7 +413,20 @@ step
     .goto Tanaris,67.06,23.89
     >>Va au port gobelin et parle au |cRXP_FRIENDLY_Chef de la sécurité Bilgewhizzle|r
     .turnin 97530 >>Rends Collecte chez les Cognedunes
+    .turnin 8366 >>Rends Le racket des Mers du sud
+    .turnin 2875 >>Rends ON RECHERCHE : André Barbe-en-feu
     .target 7882
+step
+    .goto Tanaris,67.06,23.89
+    >>Parle au |cRXP_FRIENDLY_Chef de la sécurité Bilgewhizzle|r
+    .turnin 2876 >>Rends Horaires des bateaux
+    .target 7882
+    .isOnQuest 2876
+step
+    .goto Tanaris,67.11,23.98
+    >>Parle à |cRXP_FRIENDLY_Stoley|r. |cRXP_WARN_N'accepte pas Livraison à MacKinley (Baie-du-Butin)|r
+    .turnin 2873 >>Rends Chargement de Stoley
+    .target 7881
 step
     #label FinTanaris
     +|cRXP_WARN_Niveau conseillé pour la suite : 48. En dessous, farme un peu sur la route ou fais un donjon|r. Coche pour continuer
