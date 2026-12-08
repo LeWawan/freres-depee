@@ -4,9 +4,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Mebok Mizzyrix (Cabestan), Willix (dans l'instance). Charlga Trancheflanc lâche le
 -- Petit parchemin (6522, rendu à Varimathras, suite 6521 aux Souilles de Tranchebauge).
 -- Corvée de guano (1109) ouvre Des cœurs zélés (1113, Monastère écarlate).
--- Chaman : suite Forever de L'appel de l'air, 79360 -> 79364 -> 79361 -> 79366 -> 79442.
--- Seule 79360 se fait dans l'instance ; 79361 demande des totems tordus sur quatre zones
--- (Désolace, Marécage d'Âprefange, Marais des Chagrins, Terres ingrates), niveau 43.
+-- Chaman : 79360 Soutien élémentaire se fait dans l'instance. Sa suite (79364 -> 79361 ->
+-- 79366 -> 79442, totems tordus sur quatre zones, niveau 43) sort du donjon : hors guide.
 -- Règle des guides de donjon : aucune quête du donjon n'est sautée.
 -- Prérequis inclus (chaman) : 1531/1532 L'appel de l'air (niveau requis 30), qui ouvre 79360.
 -- Étapes copiées de Horde-Classe-Shaman-Air.lua, sans gate. Elles sont en deuxième passage, en
@@ -142,7 +141,6 @@ step << Shaman
     .goto Thousand Needles,46.14,51.71
     >>Va au poste de Librevent et parle à |cRXP_FRIENDLY_Rau Cliffrunner|r
     .turnin 79360 >>Rends Soutien élémentaire
-    .accept 79364 >>Accepte Surveiller les cieux
     .target 4722
     .isQuestComplete 79360
 step
@@ -281,7 +279,6 @@ step << Shaman
     .goto Thousand Needles,46.14,51.71
     >>Va au poste de Librevent et parle à |cRXP_FRIENDLY_Rau Cliffrunner|r
     .turnin 79360 >>Rends Soutien élémentaire
-    .accept 79364 >>Accepte Surveiller les cieux
     .target 4722
     .isQuestComplete 79360
 
@@ -320,83 +317,4 @@ step
     .accept 6521 >>Accepte Une alliance impie
     .target 2425
     .isQuestTurnedIn 6522
-
--- ===== Chaman : suite de Soutien élémentaire (hors donjon) =====
-step << Shaman
-    .goto Thousand Needles,53.54,42.65
-    >>Va voir |cRXP_FRIENDLY_Prate Cloudseer|r, sur le plateau à l'est de Librevent (Mille pointes)
-    .turnin 79364 >>Rends Surveiller les cieux
-    .accept 79361 >>Accepte Tempête, terre et feu
-    .target 5905
-    .isOnQuest 79364
-step << Shaman
-    #completewith Prate2
-    >>|cRXP_WARN_Tempête, terre et feu (niveau 43) : 5 totems de chaque sorte, sur quatre zones. Fais-les au fil de ta route|r
-    .complete 79361,1 --Totem d'eau tordu (5)
-    .complete 79361,2 --Totem de terre tordu (5)
-    .complete 79361,3 --Totem de feu tordu (5)
-    .complete 79361,4 --Totem d'air tordu (5)
-    .isOnQuest 79361
-step << Shaman
-    .goto Desolace,35.81,61.25,40
-    >>Tue les |cRXP_ENEMY_Centaures Maraudine|r autour de Maraudon (Désolace) pour les |cRXP_LOOT_Totems d'air tordus|r
-    .complete 79361,4 --Totem d'air tordu (5)
-    .mob 4654
-    .mob 4655
-    .mob 4657
-    .isOnQuest 79361
-step << Shaman
-    .goto Dustwallow Marsh,57.00,15.00,40
-    >>Tue les |cRXP_ENEMY_Murlocs Aileron boueux|r au nord du Marécage d'Âprefange pour les |cRXP_LOOT_Totems d'eau tordus|r
-    .complete 79361,1 --Totem d'eau tordu (5)
-    .mob 4358
-    .mob 4359
-    .isOnQuest 79361
-step << Shaman
-    .goto Swamp of Sorrows,50.16,34.18,40
-    >>Tue les |cRXP_ENEMY_Perdus|r du Marais des Chagrins pour les |cRXP_LOOT_Totems de terre tordus|r
-    .complete 79361,2 --Totem de terre tordu (5)
-    .mob 755
-    .mob 757
-    .isOnQuest 79361
-step << Shaman
-    .goto Badlands,62.52,68.44,40
-    >>Tue les |cRXP_ENEMY_Ogres Crache-poussières|r des Terres ingrates pour les |cRXP_LOOT_Totems de feu tordus|r
-    .complete 79361,3 --Totem de feu tordu (5)
-    .mob 2701
-    .mob 2715
-    .isOnQuest 79361
-step << Shaman
-    #label Prate2
-    .goto Thousand Needles,53.54,42.65
-    >>Retourne voir |cRXP_FRIENDLY_Prate Cloudseer|r à Mille pointes
-    .turnin 79361 >>Rends Tempête, terre et feu
-    .accept 79366 >>Accepte Entendez mon appel
-    .target 5905
-    .isQuestComplete 79361
-step << Shaman
-    .goto Thousand Needles,36.70,39.12,40
-    >>Utilise les totems tordus sur le rituel des huragriffes et tue les |cRXP_ENEMY_Tempêtes ravageuses|r pour l'|cRXP_LOOT_Œil de la tempête|r
-    .complete 79366,1 --Œil de la tempête
-    .mob 216474
-    .isOnQuest 79366
-step << Shaman
-    .goto Thousand Needles,46.14,51.71
-    >>Parle à |cRXP_FRIENDLY_Rau Cliffrunner|r à Librevent
-    .turnin 79366 >>Rends Entendez mon appel
-    .target 4722
-    .isQuestComplete 79366
-step << Orc Shaman/Tauren Shaman/Troll Shaman
-    .goto Thousand Needles,46.14,51.71
-    >>Parle à |cRXP_FRIENDLY_Rau Cliffrunner|r
-    .accept 79442 >>Accepte Les armes de la tempête
-    .target 4722
-    .isQuestTurnedIn 79366
-step << Shaman
-    #label FinTranchebauge
-    .goto Alterac Mountains,80.50,66.92
-    >>Apporte l'|cRXP_LOOT_Œil de la tempête|r à |cRXP_FRIENDLY_Bath'rah la Vigie des vents|r, au sud-est des Montagnes d'Alterac
-    .turnin 79442 >>Rends Les armes de la tempête
-    .target 6176
-    .isOnQuest 79442
 ]])
