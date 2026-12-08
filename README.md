@@ -72,6 +72,7 @@ The weights come from **Forever Leveling BiS** at the item's required level, thr
 |---|---|
 | `/fdp` | Open or close the options window |
 | `/fdp macros` | Open the macro import/export window |
+| `/fdp suivre` | Call the group to follow you, or follow whoever called within 30 s |
 | `/fdp <id>` | Show the chain of quest `<id>` |
 | `/fdp duo` / `/fdp solo` | Efficiency calculation mode |
 | `/fdp debug` | Explain in chat why the panel shows or not |
@@ -102,7 +103,7 @@ export WOW_ADDONS="/path/to/World of Warcraft/_forever_/Interface/AddOns"
 | Path | Content |
 |---|---|
 | `FreresDEpee.toc`, `Core.lua` | The core: the `/fdp` window, the module list and `ns.Register`, shared through the `FreresDEpee` global. |
-| `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations. |
+| `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations, follow me call. |
 | `FreresDEpee_QuestChain/` | `QuestChain.lua`: the panel. `Profit.lua`: efficiency estimates and recorded runs. |
 | `FreresDEpee_Macros/` | `Macros.lua`: import, export and tokens. `Packs.lua`: class packs. |
 | `FreresDEpee_Guides/` | RestedXP guides in `guides/`, registered only when RXPGuides is loaded. |
@@ -186,6 +187,7 @@ Importe et exporte des macros en texte dans la fenêtre ouverte par `/fdp macros
 |---|---|
 | `/fdp` | Ouvre ou ferme la fenêtre d'options |
 | `/fdp macros` | Ouvre la fenêtre d'import et d'export des macros |
+| `/fdp suivre` | Appelle le groupe à te suivre, ou suit celui qui a appelé dans les 30 s |
 | `/fdp <id>` | Affiche la suite de la quête `<id>` |
 | `/fdp duo` / `/fdp solo` | Mode de calcul de la rentabilité |
 | `/fdp debug` | Explique dans le chat pourquoi le panneau s'affiche ou non |
