@@ -13,6 +13,7 @@ A small leveling companion: it handles the chores for you and shows, for every q
 - **Accepts resurrections** automatically out of combat.
 - **Accepts and turns in quests** automatically (off by default). A quest with a reward choice is never turned in for you.
 - **Chat summary**: gold earned, repair cost.
+- **Follow me**: one macro for the whole group (`/fdp suivre`, button "Créer la macro Suivre" in `/fdp`). Pressed first, it calls "follow me" to the members who have the addon. They get a raid warning and a "Suivre <name>" button on screen for 30 s: a click on it, or the same macro, follows the caller. The game only allows follow on a key press or click, so it cannot start on its own.
 
 Hold **Shift** while talking to an NPC to pause the automations for that interaction.
 
@@ -139,6 +140,7 @@ Un petit compagnon de route pour le leveling : il fait les corvées à ta place 
 - **Résurrections** acceptées automatiquement hors combat.
 - **Quêtes** acceptées et rendues automatiquement (désactivé par défaut). Une quête avec un choix de récompense n'est jamais rendue à ta place.
 - **Bilan dans le chat** : or gagné, coût de réparation.
+- **Suivez-moi** : une seule macro pour tout le groupe (`/fdp suivre`, bouton « Créer la macro Suivre » dans `/fdp`). Le premier qui appuie envoie l'appel aux membres qui ont l'addon. Ils reçoivent une alerte et un bouton « Suivre <nom> » à l'écran pendant 30 s : un clic dessus, ou la même macro, suit celui qui a appelé. Le jeu n'autorise le suivi que sur une touche ou un clic : il ne peut pas partir tout seul.
 
 Maintiens **Maj (Shift)** en parlant à un PNJ pour suspendre les automatisations le temps d'une interaction.
 
