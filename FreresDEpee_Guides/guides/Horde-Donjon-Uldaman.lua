@@ -12,7 +12,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- (wowheadData) sur les nains Ombreforge du site de fouilles et de l'instance : farm long.
 -- Les Disques de platine (2278, niveau 47) se prennent dès le niveau 40 : au premier passage si
 -- tu l'as, sinon en fin de guide après une attente explicite du niveau 40.
--- Mage : chaîne céleste de Tabetha (1953-1958) ; seule la Source d'énergie en obsidienne
+-- Mage : chaîne céleste de Tabetha (1954-1958, l'envoi 1953 des maîtres des mages est
+-- facultatif et hors guide) ; seule la Source d'énergie en obsidienne
 -- (1956) est dans Uldaman, l'Orbe infernal (1954) tombe en Désolace.
 -- Données : QuestieDB Forever (tools/questiedb.py). Dans l'instance, QuestieDB n'a pas de
 -- coordonnées : ordre des salles décrit dans le texte.
@@ -33,11 +34,6 @@ step
     >>Parle à |cRXP_FRIENDLY_Patrick Garrett|r, dans le Quartier des voleurs à Undercity
     .accept 2342 >>Accepte Des Trésors à recouvrer
     .target 5651
-step << Mage
-    .goto Undercity,85.14,10.03
-    >>Parle à |cRXP_FRIENDLY_Anastasia Hartwell|r, maître des mages (ou Deino à Orgrimmar, Ursyn Ghull à Thunder Bluff)
-    .accept 1953 >>Accepte Retourner dans le Marais
-    .target 4568
 step
     .goto Orgrimmar,59.49,36.57
     >>Parle à |cRXP_FRIENDLY_Dran Droffers|r dans la Vallée de l'Honneur à Orgrimmar
@@ -48,7 +44,6 @@ step
 step << Mage
     .goto Dustwallow Marsh,46.06,57.09
     >>Va voir |cRXP_FRIENDLY_Tabetha|r au Marécage d'Âprefange
-    .turnin 1953 >>Rends Retourner dans le Marais
     .accept 1954 >>Accepte L'orbe infernal
     .target 6546
 step << Mage
