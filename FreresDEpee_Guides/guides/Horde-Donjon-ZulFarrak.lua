@@ -2,8 +2,7 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Guide FDP : quêtes Horde de Zul'Farrak (nord-ouest de Tanaris), toutes classes.
 -- Givers : Mazu'kon (Mulgore), Tabetha (Marécage d'Âprefange), Bilgewhizzle, Trenton
 -- Lighthammer et Tran'rek (Gadgetzan), Yeh'kinya (Port-Vapeur), Wizzle Brassbolts (Salines,
--- Mille pointes), Maître Gadrin (Sen'jin), Krazek (Baie-du-Butin). Mage : La mission de
--- Tabetha (2861) chez Deino à Orgrimmar, Un cours d'écriture (82084) chez Owen Thadd
+-- Mille pointes), Maître Gadrin (Sen'jin). Mage : Un cours d'écriture (82084) chez Owen Thadd
 -- (Undercity). Voleur : Fahrad (Ravenholdt).
 -- Données : QuestieDB Forever (tools/questiedb.py), zones 978 (quêtes) et 1176 (mobs de
 -- l'instance), ForeverDungeonJournal (Dungeons.lua, QuestUpdates.lua, QuestChains.lua).
@@ -14,7 +13,7 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- Itinéraire : (voleur : Ravenholdt, Pins-Argentés, Serres-Rocheuses, Ombrecroc et Monastère
 -- en solo) -> Undercity -> Hinterlands (bouteille de venin) -> Moulin-de-Tarren ->
 -- Hinterlands (gardes Witherbark, Qiaga et autel de Jintha'Alor) -> Moulin-de-Tarren ->
--- Baie-du-Butin -> Sen'jin -> Orgrimmar -> Mulgore -> Mur-de-Fougères (Tabetha) -> Salines
+-- Sen'jin -> Orgrimmar -> Mulgore -> Mur-de-Fougères (Tabetha) -> Salines
 -- (Wizzle) -> Gadgetzan -> Port-Vapeur -> Féralas (Hurleurs) -> Port-Vapeur -> Zul'Farrak ->
 -- pierre de foyer Gadgetzan -> Port-Vapeur -> Salines -> Tabetha -> Mazu'kon -> Sen'jin ->
 -- (mage : Undercity ; voleur : Ravenholdt).
@@ -29,7 +28,6 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 --   2936 Le dieu-araignée : 2933 Bouteilles de venin (objet dans les Hinterlands), 2934
 --   Glande à venin intacte et 2935 Consulter Maître Gadrin (Apothicaire Lydon, Moulin-de-Tarren).
 --   3527 La prophétie de Mosh'aru : 3520 Esprits de Hurleurs (Yeh'kinya, Hurleurs de Féralas).
---   2864 Tran'rek : accept chez Krazek à Baie-du-Butin.
 --   Mage : 82084 Un cours d'écriture (plume en Hinterlands, résine de Zukk'ash en Féralas,
 --   papyrus dans l'instance ; quantités de ForeverDungeonJournal).
 --   Voleur : 80411 Le talisman de Kazdor, chaîne de ForeverDungeonJournal (QuestUpdates.lua) :
@@ -41,8 +39,9 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 -- L'agent durcissant (3042) demande souvent deux passages : son rendu, protégé par .isOnQuest,
 -- reste affiché tant que la quête est dans le journal (refaire une run puis revenir). Il tombe aussi,
 -- moins souvent, sur d'autres trolls de l'instance (2 à 16 %, Ruuzlu et Ukorz compris).
--- Hors guide de donjon : 2769 Les frères Brassbolts (envoi Alliance vers 2770), 96770 La tête
--- du féticheur et 2991 Médaillon de Nekrum (Alliance).
+-- Hors guide de donjon : 2864 Tran'rek (Krazek, Baie-du-Butin) et 2861 La mission de
+-- Tabetha (maîtres des mages), envois facultatifs : 2865 et 2846 se prennent sans.
+-- 2769 Les frères Brassbolts (envoi Alliance vers 2770), 96770 La tête du féticheur et 2991 Médaillon de Nekrum (Alliance).
 
 RXPGuides.RegisterGuide([[
 #classic
@@ -207,26 +206,13 @@ step << Rogue
     .target 6707
     .isQuestTurnedIn 78699
 
--- ===== Baie-du-Butin : Krazek =====
-step
-    .goto Stranglethorn Vale,26.95,77.21
-    >>Va à Baie-du-Butin (zeppelin d'Undercity pour Grom'gol, puis vol ou route vers le sud) et parle à |cRXP_FRIENDLY_Krazek|r
-    .accept 2864 >>Accepte Tran'rek
-    .target 773
-    .isQuestAvailable 2865
-
 -- ===== Kalimdor : Sen'jin, Orgrimmar, Mulgore =====
 step
     .goto Durotar,55.95,74.72
-    >>Prends le bateau pour Cabestan et va au village de Sen'jin. Parle à |cRXP_FRIENDLY_Maître Gadrin|r
+    >>Prends le zeppelin d'Undercity pour Orgrimmar et va au village de Sen'jin, en Durotar. Parle à |cRXP_FRIENDLY_Maître Gadrin|r
     .turnin 2935 >>Rends Consulter Maître Gadrin
     .accept 2936 >>Accepte Le dieu-araignée
     .target 3188
-step << Mage
-    .goto Orgrimmar,38.45,86.13
-    >>Parle à |cRXP_FRIENDLY_Deino|r, maître des mages dans la Vallée de la Sagesse (ou Anastasia Hartwell à Undercity)
-    .accept 2861 >>Accepte La mission de Tabetha
-    .target 5885
 step
     #completewith Mazukon
     .goto Mulgore,32.50,20.66,40 >>Va voir |cRXP_FRIENDLY_Mazu'kon|r au nord-ouest de Mulgore (vol vers Thunder Bluff)
@@ -243,13 +229,6 @@ step
     #completewith Tabetha
     .goto Dustwallow Marsh,46.06,57.09,40 >>Va à la maison de |cRXP_FRIENDLY_Tabetha|r, au centre du Marécage d'Âprefange (vol vers Mur-de-Fougères)
     .isQuestAvailable 2846
-step << Mage
-    .goto Dustwallow Marsh,46.06,57.09
-    >>Parle à |cRXP_FRIENDLY_Tabetha|r
-    .turnin 2861 >>Rends La mission de Tabetha
-    .accept 2846 >>Accepte La tiare des abysses
-    .target 6546
-    .isOnQuest 2861
 step
     #label Tabetha
     .goto Dustwallow Marsh,46.06,57.09
@@ -289,12 +268,6 @@ step
     >>Parle à |cRXP_FRIENDLY_Trenton Lighthammer|r
     .accept 3042 >>Accepte Agent durcissant troll
     .target 7804
-step
-    .goto Tanaris,51.57,26.76
-    >>Parle à |cRXP_FRIENDLY_Tran'rek|r
-    .turnin 2864 >>Rends Tran'rek
-    .target 7876
-    .isOnQuest 2864
 step
     .goto Tanaris,51.57,26.76
     >>Parle à |cRXP_FRIENDLY_Tran'rek|r
