@@ -319,9 +319,13 @@ for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_ALIVE", "PLAYER_UNGHOST", 
     trackFrame:RegisterEvent(e)
 end
 -- Nouvelle chance après une mort, une connexion ou un sort appris ; pas à chaque changement de zone.
+-- À la connexion le menu de pistage n'est pas encore prêt : on bloque les essais quelques secondes.
 trackFrame:SetScript("OnEvent", function(_, event, login, reload)
-    if event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" or event == "LEARNED_SPELL_IN_TAB"
-        or event == "PLAYER_ENTERING_WORLD" and (login or reload) then
+    if event == "PLAYER_ENTERING_WORLD" and (login or reload) then
+        tried = true
+        return C_Timer.After(5, function() tried = nil; keepTracking() end)
+    end
+    if event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" or event == "LEARNED_SPELL_IN_TAB" then
         tried = nil
     end
     keepTracking()

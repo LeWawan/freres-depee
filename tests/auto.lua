@@ -262,21 +262,25 @@ end
 local function clear() for _, t in ipairs(tracking) do t.active = nil end end
 
 -- 17. Connexion sans pistage : active la première recherche apprise (gisements).
-clear(); ev("PLAYER_ENTERING_WORLD", true, false)
+clear(); ev("PLAYER_ENTERING_WORLD", true, false); ev("MINIMAP_UPDATE_TRACKING")
+check("connexion : attend que le jeu soit prêt", active() == nil)
+advance(5)
 check("connexion : active les gisements", active() == 2580)
+advance(1) -- vérification du refus, pistage bien actif : rien à dire
 
 -- 18. Mort : rien pendant la mort, réactivée au retour à la vie.
 clear(); dead = true; ev("PLAYER_ALIVE")
 check("fantôme : rien d'activé", active() == nil)
 dead = false; ev("PLAYER_UNGHOST")
 check("retour à la vie : gisements réactivés", active() == 2580)
+advance(1)
 
 -- 19. Coupée à la main : reste coupée, même après un changement de zone.
 clear(); ev("MINIMAP_UPDATE_TRACKING"); ev("PLAYER_ENTERING_WORLD", false, false)
 check("coupée à la main : reste coupée", active() == nil)
 
 -- 20. Déjà active à la connexion puis coupée à la main : reste coupée.
-tracking[3].active = true; ev("PLAYER_ENTERING_WORLD", true, false)
+tracking[3].active = true; ev("PLAYER_ENTERING_WORLD", true, false); advance(5)
 clear(); ev("MINIMAP_UPDATE_TRACKING")
 check("active au login puis coupée : reste coupée", active() == nil)
 
