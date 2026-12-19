@@ -344,6 +344,36 @@ Other data worth knowing:
 5. Commit only when the user says so, as `feat: add the <zone> guide` (a new guide is a
    minor release, see `CONTRIBUTING.md`). Never push.
 
+## Retail guides
+
+Retail guides live in `retail/FreresDEpee_Retail/`, a separate addon for the 12.x client. It is
+not published yet.
+
+- **Why outside `FreresDEpee_*`.** That prefix is globbed by `.pkgmeta`, `scripts/package.sh`,
+  `scripts/link.sh` and the release `sed`, which would ship or link a Retail addon on Forever.
+  `.pkgmeta` ignores `retail/`. CI only checks the syntax of `retail/*/guides/*.lua`.
+- **Linking.** `ln -s "$PWD/retail/FreresDEpee_Retail" "<_retail_>/Interface/AddOns/"`.
+  `link.sh` targets Forever only.
+- **Headers.** `#retail`, `<< Horde`, `#group Guide FDP (Retail)`. Taken from RestedXP's own
+  Retail guides (`Guides/Retail/Endgame/War Within`).
+- **Maps.** `.goto <uiMapID>,x,y[,R]`. 85 Orgrimmar, 1 Durotar, 2022 Waking Shores, 2023
+  Ohn'ahran Plains, 2024 Azure Span, 2025 Thaldraszus (from RestedXP's Skyriding Glyphs guide).
+- **Quest names in the text.** Write `.accept id >>Accepte <nom>` as in the Forever guides.
+  Without text, RestedXP Retail shows `*quest*` and only fills the name on the active step: it
+  never requests quest data from the server (`functions.lua`, `RequestLoadQuestByID` commented
+  out). To collect names, a throwaway addon calls `C_QuestLog.RequestLoadQuestByID` for each id
+  and stores `C_QuestLog.GetTitleForQuestID` in SavedVariables on `QUEST_DATA_LOAD_RESULT`.
+- **Quest data.** There is no QuestieDB for Retail. Ids, objective order and coordinates come
+  from the WoW-Pro guide files (`Ludovicus-Maior/WoW-Pro-Guides`, `WoWPro_Leveling/`), read as
+  data only: the step text and the selection of quests are ours. Their `QO|n` is RXP's
+  `.complete id,n`, `PRE` lists prerequisites (`&` all, `^` any), `RANK|2` and `RANK|3` mark
+  optional quests.
+- **Checks.** `lint_guide.py` needs QuestieDB Forever. With `questiedb.get` stubbed to `None`
+  it still checks structure (completable steps, labels); quest checks then all fail.
+- **Faster than the web:** a throwaway Retail addon can read quest lines from the game
+  (`C_QuestLine.GetQuestLineQuests`, `C_QuestLine.GetQuestLineInfo`) into SavedVariables.
+  Not tried yet: check that it returns start coordinates for quests not yet available.
+
 ## Open points
 
 - `Horde-ThousandNeedles.lua`: where the stolen Freewind supplies (98069) are found is

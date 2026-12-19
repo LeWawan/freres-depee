@@ -1,0 +1,8 @@
+## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
+## Title: Frères d'Épée - Retail
+## Notes: Guides RestedXP Frères d'Épée pour World of Warcraft Retail.
+## Author: LeWawan
+## X-License: MIT
+## OptionalDeps: RXPGuides
+
+guides/Horde-WakingShores.lua

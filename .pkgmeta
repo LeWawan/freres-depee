@@ -30,6 +30,7 @@ ignore:
   - tests
   - tools
   - docs
+  - retail
   - README.md
   - CONTRIBUTING.md
   - .releaserc.json
