@@ -22,6 +22,7 @@ function ns.DB()
 end
 
 -- spec = { defaults = {...}, rows = {...}, commands = { mot = fn(reste) }, fallback = fn(msg) }
+-- ou build = fn(page) à la place de rows : le module dessine sa page lui-même, sur size lignes.
 -- rows : { clé, libellé [, indent, tbl] }, { button, run }, { edit = clé, label }, { note }
 -- button peut être une fonction qui rend le libellé : relu à l'affichage et après chaque clic.
 function ns.Register(addon, spec)
@@ -63,7 +64,7 @@ local C = {
     accent = { 1, 0.82, 0.2 }, kicker = { 0.85, 0.65, 0.25 }, muted = { 0.54, 0.54, 0.59 },
     text = { 0.9, 0.9, 0.9 }, off = { 0.35, 0.35, 0.38 },
 }
-local SIDE, MAIN, HEAD, ROW, PAD = 140, 320, 52, 26, 12
+local SIDE, MAIN, HEAD, ROW, PAD = 140, 420, 52, 26, 12
 
 local function tex(parent, layer, color, a)
     local t = parent:CreateTexture(nil, layer)
@@ -86,6 +87,7 @@ local function box(parent)
     local mark = tex(b, "ARTWORK", C.accent); mark:SetPoint("TOPLEFT", 3, -3); mark:SetPoint("BOTTOMRIGHT", -3, 3)
     return b, mark
 end
+ns.Box = box -- même case dans les pages dessinées par les modules
 
 -- Ligne cliquable : case plate + libellé.
 local function checkRow(page, y, opt)
@@ -155,6 +157,7 @@ local function buildPage(page, addon)
             or "Module désactivé. Active-le à gauche, puis recharge l'interface.")
         return
     end
+    if spec.build then return spec.build(page) end
     for j, opt in ipairs(spec.rows or {}) do
         local y = -(j - 1) * ROW
         if opt.button then actionRow(page, y, opt)
@@ -169,12 +172,17 @@ local function buildWindow()
     for _, m in ipairs(MODULES) do
         if exists(m[1]) then
             mods[#mods + 1] = m
-            if registered[m[1]] then rows = math.max(rows, #(registered[m[1]].rows or {})) end
+            if registered[m[1]] then rows = math.max(rows, registered[m[1]].size or #(registered[m[1]].rows or {})) end
         end
     end
 
     win = CreateFrame("Frame", "FreresDEpeeFrame", UIParent, "BackdropTemplate")
-    win:SetSize(SIDE + MAIN, HEAD + PAD + rows * ROW + 40)
+    -- Taille de départ = taille minimale ; la poignée en bas à droite l'agrandit, retenue entre les sessions.
+    local minW, minH = SIDE + MAIN, HEAD + PAD + rows * ROW + 40
+    local size = ns.DB().winSize
+    win:SetSize(math.max(size and size[1] or 0, minW), math.max(size and size[2] or 0, minH))
+    win:SetResizable(true)
+    if win.SetResizeBounds then win:SetResizeBounds(minW, minH, 1400, 1000) else win:SetMinResize(minW, minH) end
     win:SetPoint("CENTER")
     win:SetFrameStrata("HIGH")
     win:SetClampedToScreen(true)
@@ -202,7 +210,18 @@ local function buildWindow()
     local sep = tex(win, "ARTWORK", C.border, 0.25)
     sep:SetPoint("TOPLEFT", SIDE, -HEAD); sep:SetPoint("BOTTOMLEFT", SIDE, 1); sep:SetWidth(1)
     local reload = button(win, "Recharger pour appliquer", 170, ReloadUI)
-    reload:SetPoint("BOTTOMRIGHT", -PAD, 8)
+    reload:SetPoint("BOTTOMRIGHT", -PAD - 14, 8)
+
+    local grip = CreateFrame("Button", nil, win)
+    grip:SetSize(16, 16); grip:SetPoint("BOTTOMRIGHT", -2, 2)
+    grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+    grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+    grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+    grip:SetScript("OnMouseDown", function() win:StartSizing("BOTTOMRIGHT") end)
+    grip:SetScript("OnMouseUp", function()
+        win:StopMovingOrSizing()
+        ns.DB().winSize = { math.floor(win:GetWidth() + 0.5), math.floor(win:GetHeight() + 0.5) }
+    end)
 
     local items, pages, current = {}, {}, nil
     local function refresh()
@@ -259,6 +278,15 @@ local function buildWindow()
     hint:SetText("Case : module activé")
     win:SetScript("OnShow", refresh)
     show(1)
+    function win.module(addon)
+        for i, m in ipairs(mods) do if m[1] == addon then show(i) end end
+    end
+end
+
+-- Ouvre /fdp sur la page d'un module.
+function ns.ShowModule(addon)
+    if not win then buildWindow() end
+    win:Show(); win.module(addon)
 end
 
 SLASH_FRERESDEPEE1 = "/fdp"
