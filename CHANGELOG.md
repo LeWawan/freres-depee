@@ -1,5 +1,26 @@
 # Changelog
 
+# [1.12.0](https://github.com/LeWawan/freres-depee/compare/v1.11.0...v1.12.0) (2026-12-19)
+
+
+### Bug Fixes
+
+* **auto:** find a caller whose realm follows a space ([414a6cd](https://github.com/LeWawan/freres-depee/commit/414a6cd595f26e73f27e60d2f4285caa91e9e74a))
+* **auto:** follow through a secure button, with separate Suivez-moi and Suivre macros ([1f94ecf](https://github.com/LeWawan/freres-depee/commit/1f94ecf94909e973f5eedf3127f33a622eaf65e2))
+* **auto:** wait for the game before enabling tracking at login ([48b74f5](https://github.com/LeWawan/freres-depee/commit/48b74f589fec6866fe10e04d32f94cd5923e1c1b))
+
+
+### Features
+
+* **core:** allow named secure buttons ([0f5f08e](https://github.com/LeWawan/freres-depee/commit/0f5f08eee674c02a451971436127972c8baedbfa))
+* **core:** resizable options window and module-drawn pages ([a3bb36d](https://github.com/LeWawan/freres-depee/commit/a3bb36dab5ff32cb5ee581d39b16719416acd19d))
+* load on the Retail 12.x client ([d8bd96e](https://github.com/LeWawan/freres-depee/commit/d8bd96ee713588617cadd4b0920ffdd85d9e7a37))
+* **macros:** pick ready-made macros as icons, with a General tab ([c0f421b](https://github.com/LeWawan/freres-depee/commit/c0f421bd50e0380a247d976807522941effb357e))
+* **macros:** rewrite the warrior pack in its own file ([16d25ef](https://github.com/LeWawan/freres-depee/commit/16d25efd07a20244af462e7a63c2a192bb09becd))
+* **profiles:** save and load action bar profiles ([6ac95bb](https://github.com/LeWawan/freres-depee/commit/6ac95bb398b295c3c248e5a33afdb2611aefaf19))
+* **profiles:** ship arms_old and fureur_old warrior profiles ([aabe8fc](https://github.com/LeWawan/freres-depee/commit/aabe8fc8e0dbc1fd7ccb6883f0e485f6fe3b4da0))
+* **retail:** add a Retail guides addon with the waking shores guide ([a9fe212](https://github.com/LeWawan/freres-depee/commit/a9fe212ba9c17fba750304b2519a2afa60a20c4b))
+
 # [1.11.0](https://github.com/LeWawan/freres-depee/compare/v1.10.0...v1.11.0) (2026-12-08)
 
 

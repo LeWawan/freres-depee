@@ -3,7 +3,7 @@
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
 ## Notes: Enregistre tes barres d'action en profils, recharge-les et passe de l'un à l'autre.
 ## Author: LeWawan
-## Version: 1.10.0
+## Version: 1.12.0
 ## X-License: MIT
 ## Dependencies: FreresDEpee
 
