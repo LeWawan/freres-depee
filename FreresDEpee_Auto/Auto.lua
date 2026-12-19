@@ -135,8 +135,9 @@ local SIZES = { -- ordre du cycle dans les options
 local caller, calledAt, button
 C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
 
--- Nom sans royaume : l'expéditeur arrive parfois en « Nom-Royaume », UnitName donne « Nom ».
-local function short(name) return name and name:match("^[^-]+") end
+-- Nom sans royaume : l'expéditeur arrive parfois en « Nom-Royaume » ou « Nom Royaume », UnitName
+-- donne « Nom ». Un nom de personnage n'a que des lettres (accents compris) : on coupe au reste.
+local function short(name) return name and name:match("^[%a\128-\255]+") end
 
 local function groupUnit(name)
     local raid = IsInRaid()

@@ -151,6 +151,10 @@ reset(); macro()
 check("macro sans appel : envoie « call » au groupe", #sent == 1 and sent[1][2] == "call" and sent[1][3] == "PARTY")
 check("macro sans appel : ne suit personne", #followed == 0)
 
+-- 1b. Royaume séparé par une espace (« Pote ito ») : suit quand même party1.
+reset(); call("Pote ito"); macro("follow")
+check("royaume après une espace : suit party1", followed[1] == "party1")
+
 -- 2. Appel d'un autre royaume (« Pote-Royaume ») : le bouton affiche le nom court, le clic suit party1.
 reset(); call("Pote-Royaume")
 local b = theButton()
