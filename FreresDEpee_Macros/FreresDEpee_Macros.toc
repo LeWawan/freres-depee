@@ -8,4 +8,5 @@
 ## Dependencies: FreresDEpee
 
 Packs.lua
+Warrior.lua
 Macros.lua

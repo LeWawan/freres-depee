@@ -151,23 +151,34 @@ CreateMacro = function(name, _, body) created[#created + 1] = body; return 1 end
 InCombatLockdown = function() return false end
 C_Spell = { GetSpellName = function(id) return "Sort" .. id end }
 C_Item = setmetatable({ GetItemSubClassInfo = function() return "Boucliers" end }, { __index = nilspace })
-ns.ImportMacros(ns.MacroPacks.WARRIOR[2][2], { dps = "DPS Fast", tank = "Tank" })
-expect("import d'un pack de macros", "4 créée(s)")
+-- Texte d'essai indépendant des packs : variable avec défaut, jeton {shields}, {spell:ID}.
+local SAMPLE = [[
+@var tank = tank | set avec le bouclier
+### Bouclier
+#showtooltip {spell:72}
+/cast [equipped:{shields}] {spell:72}
+/equipset [noequipped:{shields}] {tank}
+### Posture Def
+/cast {spell:71}
+/equipset {tank}
+]]
+ns.ImportMacros(SAMPLE, { tank = "Tank" })
+expect("import d'un pack de macros", "2 créée(s)")
 for _, body in ipairs(created) do
     if body:find("{", 1, true) then io.stderr:write("ÉCHEC jeton non remplacé : ", body, "\n"); os.exit(1) end
 end
-if not created[1]:find("/equipset [equipped:Boucliers] DPS Fast", 1, true) then
-    io.stderr:write("ÉCHEC variable {dps} : ", created[1], "\n"); os.exit(1)
+if not created[1]:find("/equipset [noequipped:Boucliers] Tank", 1, true) then
+    io.stderr:write("ÉCHEC variable {tank} : ", created[1], "\n"); os.exit(1)
 end
 ns.ImportMacros("### Test\n/equipset {pvp}", {})
 expect("variable sans valeur refusée", "non importée : Test ({pvp} sans valeur)")
-ns.AskImportMacros(ns.MacroPacks.WARRIOR[1][2]) -- défauts connus, rien d'écrasé : import direct
-expect("import direct sans formulaire", "3 créée(s)")
+ns.AskImportMacros(SAMPLE) -- défauts connus, rien d'écrasé : import direct
+expect("import direct sans formulaire", "2 créée(s)")
 if not created[#created]:find("/equipset tank", 1, true) then
     io.stderr:write("ÉCHEC défaut de {tank} : ", created[#created], "\n"); os.exit(1)
 end
 GetMacroIndexByName = function() return 1 end
-ns.AskImportMacros(ns.MacroPacks.WARRIOR[1][2]) -- remplace des macros : ouvre le formulaire
+ns.AskImportMacros(SAMPLE) -- remplace des macros : ouvre le formulaire
 io.stdout:write("ok   formulaire des variables\n")
 
 -- Revente : qui recherche un objet lié quand équipé.
