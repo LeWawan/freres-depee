@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
 ## Title: Frères d'Épée
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
 ## Notes: Noyau : fenêtre d'options /fdp et activation des modules (Auto, Quest Chain, Macros, Guides, Revente).

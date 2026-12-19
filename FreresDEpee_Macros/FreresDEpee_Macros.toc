@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
 ## Title: Frères d'Épée - Macros
 ## IconTexture: Interface\AddOns\FreresDEpee\media\icon
 ## Notes: Import et export de macros en texte, packs par classe.
