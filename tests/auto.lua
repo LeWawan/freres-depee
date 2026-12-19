@@ -22,6 +22,9 @@ local function Frame()
     function f:GetPoint() return "CENTER", UIParent, "CENTER", 12, 34 end
     function f:CreateFontString() return Frame() end
     function f:RegisterEvent(e) self.events[e] = true end
+    f.attrs = {}
+    function f:SetAttribute(k, v) self.attrs[k] = v end
+    function f:GetAttribute(k) return self.attrs[k] end
     -- méthodes du jeu (Majuscule) : factices ; champs posés par l'addon (minuscule) : nil, comme en jeu
     return setmetatable(f, { __index = function(_, k)
         if k:match("^%u") then return function() return Frame() end end
@@ -47,7 +50,7 @@ C_ChatInfo = {
     RegisterAddonMessagePrefix = function() end,
     SendAddonMessage = function(prefix, msg, channel) sent[#sent + 1] = { prefix, msg, channel } end,
 }
-FollowUnit = function(unit) followed[#followed + 1] = unit end
+FollowUnit = function() error("FollowUnit est bloqué par le jeu pour les addons") end
 
 local group = { party = { "Pote" }, raid = false, me = "Moi" }
 IsInGroup = function() return #group.party > 0 end
@@ -82,9 +85,14 @@ end }
 local dead, combat = false, false
 UnitIsDeadOrGhost = function() return dead end
 
-local macros = {}
-GetMacroIndexByName = function(n) return macros[n] and 1 or 0 end
-CreateMacro = function(n, _, body) macros[n] = body; return 1 end
+local macros, macroNames = {}, {}
+GetMacroIndexByName = function(n)
+    for i, m in ipairs(macroNames) do if m == n then return i end end
+    return 0
+end
+GetMacroInfo = function(i) return macroNames[i], nil, macros[macroNames[i]] end
+CreateMacro = function(n, _, body) macros[n] = body; macroNames[#macroNames + 1] = n; return #macroNames end
+EditMacro = function(i, _, _, body) macros[macroNames[i]] = body end
 InCombatLockdown = function() return combat end
 
 SOUNDKIT, ChatTypeInfo, RaidWarningFrame = { RAID_WARNING = 1 }, { RAID_WARNING = {} }, Frame()
@@ -136,7 +144,13 @@ local function macro(word) SlashCmdList.FRERESDEPEE(word or "suivre") end
 local function theButton()
     for _, f in ipairs(frames) do if f.scripts.OnDragStart then return f end end
 end
-local function click(b) b.scripts.OnClick(b, "LeftButton") end
+-- Clic sur le bouton sécurisé (souris ou /click) : le jeu lance sa macro, puis la PostClick.
+local function click(b)
+    local unit = (b:GetAttribute("macrotext") or ""):match("^/follow (%S+)$")
+    if unit then followed[#followed + 1] = unit end
+    b.scripts.PostClick(b, "LeftButton")
+end
+local function followMacro() click(theButton()) end
 local function row(pattern)
     for _, r in ipairs(spec.rows) do
         local label = type(r.button) == "function" and r.button() or r.button
@@ -146,13 +160,20 @@ end
 
 ---------------------------------------------------------------- scénarios
 
--- 1. La macro sans appel reçu envoie l'appel au groupe, et rien d'autre.
-reset(); macro()
-check("macro sans appel : envoie « call » au groupe", #sent == 1 and sent[1][2] == "call" and sent[1][3] == "PARTY")
-check("macro sans appel : ne suit personne", #followed == 0)
+-- 1. « Suivez-moi » envoie l'appel au groupe ; « Suivre » sans appel ne fait que le dire.
+reset(); macro("suivezmoi")
+check("suivez-moi : envoie « call » au groupe", #sent == 1 and sent[1][2] == "call" and sent[1][3] == "PARTY")
+check("suivez-moi : ne suit personne", #followed == 0)
+reset(); macro("appel")
+check("suivez-moi (alias appel) : envoie l'appel", #sent == 1)
+reset(); followMacro()
+check("suivre sans appel : ni appel ni suivi", #sent == 0 and #followed == 0)
+check("suivre sans appel : le dit", (log[#log] or ""):find("Personne n'a appelé", 1, true) ~= nil)
+reset(); call("Pote"); macro("suivre")
+check("/fdp suivre : ne suit pas (bloqué par le jeu), renvoie au bouton", #followed == 0 and (log[#log] or ""):find("FDP Suivre", 1, true) ~= nil)
 
 -- 1b. Royaume séparé par une espace (« Pote ito ») : suit quand même party1.
-reset(); call("Pote ito"); macro("follow")
+reset(); call("Pote ito"); followMacro()
 check("royaume après une espace : suit party1", followed[1] == "party1")
 
 -- 2. Appel d'un autre royaume (« Pote-Royaume ») : le bouton affiche le nom court, le clic suit party1.
@@ -169,14 +190,14 @@ check("clic : cache le bouton", not b:IsShown())
 reset(); call("Pote"); click(b)
 check("appel du même royaume : suit party1", followed[1] == "party1" and #sent == 0)
 
--- 4. La macro dans les 30 s suit l'appelant au lieu de rappeler.
-reset(); call("Pote-Royaume"); macro("follow")
-check("macro (alias follow) après appel : suit", followed[1] == "party1" and #sent == 0)
+-- 4. « Suivre » dans les 30 s suit l'appelant, une seule fois.
+reset(); call("Pote-Royaume"); followMacro()
+check("macro après appel : suit", followed[1] == "party1" and #sent == 0)
 check("macro après appel : cache le bouton", not b:IsShown())
-macro("train")
-check("macro rejouée ensuite : renvoie un appel (alias train)", #sent == 1)
+advance(1); followMacro()
+check("macro rejouée ensuite : ni rappel ni second suivi", #sent == 0 and #followed == 1)
 
--- 5. Expiration : le bouton disparaît à 30 s ; la macro rappelle, le clic ne rappelle jamais.
+-- 5. Expiration : le bouton disparaît à 30 s ; le clic ne rappelle jamais.
 reset(); call("Pote-Royaume")
 advance(29)
 check("29 s : bouton encore là", b:IsShown())
@@ -185,7 +206,7 @@ check("31 s : bouton caché", not b:IsShown())
 b:Show(); click(b)
 check("clic après expiration : ne suit pas", #followed == 0)
 check("clic après expiration : n'envoie pas d'appel", #sent == 0)
-check("clic après expiration : le dit dans le chat", (log[#log] or ""):find("Plus personne", 1, true) ~= nil)
+check("clic après expiration : le dit dans le chat", (log[#log] or ""):find("expiré", 1, true) ~= nil)
 
 -- 6. Un second appel n'est pas caché par le minuteur du premier.
 reset(); call("Pote"); advance(20); call("Pote"); advance(15)
@@ -196,8 +217,8 @@ check("second appel : caché 30 s après lui", not b:IsShown())
 -- 7. Son propre appel (renvoyé par le jeu à l'expéditeur) est ignoré.
 reset(); b:Hide(); call("Moi-Royaume")
 check("son propre appel : pas de bouton", not b:IsShown())
-macro()
-check("son propre appel : la macro rappelle au lieu de se suivre", #followed == 0 and #sent == 1)
+followMacro()
+check("son propre appel : la macro ne se suit pas", #followed == 0 and #sent == 0)
 
 -- 8. Appelant qui a quitté le groupe : pas de suivi, pas d'appel au clic.
 reset(); call("Autre-Royaume"); click(b)
@@ -206,12 +227,12 @@ check("appelant hors groupe : ne suit pas, n'appelle pas", #followed == 0 and #s
 -- 9. Raid : l'unité est raidN et l'appel part sur RAID.
 reset(); group.raid = true; call("Pote-Royaume"); click(b)
 check("raid : suit raid1", followed[1] == "raid1")
-reset(); macro()
+reset(); macro("suivezmoi")
 check("raid : appel sur RAID", sent[1] and sent[1][3] == "RAID")
 group.raid = false
 
--- 10. Hors groupe : la macro ne fait rien d'autre que le dire.
-reset(); local party = group.party; group.party = {}; macro()
+-- 10. Hors groupe : « Suivez-moi » ne fait rien d'autre que le dire.
+reset(); local party = group.party; group.party = {}; macro("suivezmoi")
 check("hors groupe : pas d'appel", #sent == 0)
 check("hors groupe : le dit dans le chat", (log[#log] or ""):find("Pas de groupe", 1, true) ~= nil)
 group.party = party
@@ -219,19 +240,20 @@ group.party = party
 -- 11. Bouton désactivé : pas de bouton, mais la macro suit.
 reset(); b:Hide(); db.followButton = false; call("Pote-Royaume")
 check("bouton désactivé : pas de bouton", not b:IsShown())
-macro()
+followMacro()
 check("bouton désactivé : la macro suit", followed[1] == "party1")
 db.followButton = true
 
 -- 12. Réception désactivée : rien du tout.
-reset(); db.followCalls = false; call("Pote-Royaume"); macro()
-check("réception coupée : pas de bouton, la macro appelle", not b:IsShown() and #followed == 0 and #sent == 1)
+reset(); db.followCalls = false; call("Pote-Royaume"); followMacro()
+check("réception coupée : pas de bouton, la macro ne suit pas", not b:IsShown() and #followed == 0 and #sent == 0)
 db.followCalls = true
 
--- 13. Glisser : pas de suivi à la fin du glisser, position enregistrée, le clic suivant marche.
+-- 13. Glisser : la fin du glisser ne cache pas le bouton, position enregistrée, le clic suivant marche.
+-- (Le /follow sécurisé part à l'appui : glisser pendant un appel suit aussi, c'est voulu.)
 reset(); call("Pote-Royaume")
-b.scripts.OnDragStart(b); b.scripts.OnDragStop(b); click(b)
-check("glisser : ne suit pas", #followed == 0 and b:IsShown())
+b.scripts.OnDragStart(b); b.scripts.OnDragStop(b); b.scripts.PostClick(b, "LeftButton")
+check("glisser : bouton toujours là", #followed == 0 and b:IsShown())
 check("glisser : position enregistrée", db.followPos and db.followPos[1] == "CENTER" and db.followPos[3] == 12 and db.followPos[4] == 34)
 advance(0); click(b)
 check("après le glisser : le clic suit", followed[1] == "party1")
@@ -252,10 +274,15 @@ check("aperçu : affiché", b:IsShown() and b.label:GetText():find("aperçu", 1,
 click(b)
 check("aperçu : le clic cache sans suivre ni appeler", not b:IsShown() and #followed == 0 and #sent == 0)
 
--- 16. Macro créée une seule fois.
-row("Créer la macro").run(); row("Créer la macro").run()
-check("macro créée avec /fdp suivre", macros["FDP Suivre"] == "/fdp suivre")
+-- 16. Les deux macros créées une seule fois.
+row("Créer les macros").run(); row("Créer les macros").run()
+check("macro Suivez-moi créée", macros["FDP Suivez-moi"] == "/fdp suivezmoi")
+check("macro Suivre créée", macros["FDP Suivre"] == "/click FreresDEpeeFollow")
 check("macro existante : le dit", (log[#log] or ""):find("existe déjà", 1, true) ~= nil)
+
+-- 16b. Ancienne macro « FDP Suivre » (/fdp suivre) : réécrite en /click.
+macros["FDP Suivre"] = "/fdp suivre"; row("Créer les macros").run()
+check("ancienne macro Suivre réécrite", macros["FDP Suivre"] == "/click FreresDEpeeFollow")
 
 ---------------------------------------------------------------- recherche de métier
 

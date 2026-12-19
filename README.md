@@ -14,7 +14,7 @@ A small leveling companion: it handles the chores for you and shows, for every q
 - **Accepts and turns in quests** automatically (off by default). A quest with a reward choice is never turned in for you.
 - **Chat summary**: gold earned, repair cost.
 - **Profession tracking kept on** (Find Minerals, Find Herbs...): turned back on at login, after a death and after combat. Pick which one in `/fdp`, or let it take the first one you know. It only acts when no tracking is on, so a tracking you picked yourself (hunter tracking included) is never replaced, and one you turned off stays off until your next death or login.
-- **Follow me**: one macro for the whole group (`/fdp suivre`, button "Créer la macro Suivre" in `/fdp`). Pressed first, it calls "follow me" to the members who have the addon. They get a raid warning and a "Suivre <name>" button on screen for 30 s: a click on it, or the same macro, follows the caller. In `/fdp` you can turn the button off, pick its size (small, medium, large) and show it to drag it where you want. The game only allows follow on a key press or click, so it cannot start on its own.
+- **Follow me**: two macros (button "Créer les macros Suivez-moi et Suivre" in `/fdp`). "Suivez-moi" (`/fdp suivezmoi`) calls "follow me" to the members who have the addon. They get a raid warning and a "Suivre <name>" button on screen for 30 s: a click on it, or the "Suivre" macro (`/click FreresDEpeeFollow`), follows the caller. In `/fdp` you can turn the button off, pick its size (small, medium, large) and show it to drag it where you want. The game only allows follow on a key press or click, so it cannot start on its own.
 
 Hold **Shift** while talking to an NPC to pause the automations for that interaction.
 
@@ -97,7 +97,8 @@ The weights come from **Forever Leveling BiS** at the item's required level, thr
 | `/fdp` | Open or close the options window |
 | `/fdp macros` | Open `/fdp` on the macros page |
 | `/fdp profil` / `/fdp profil creer\|charger\|maj\|suppr <name>` / `/fdp profil annuler` | Open `/fdp` on the profiles page, or save, load, update or delete a bar profile, or undo the last load |
-| `/fdp suivre` (or `follow`, `train`) | Call the group to follow you, or follow whoever called within 30 s |
+| `/fdp suivezmoi` (or `appel`) | Call the group to follow you |
+| `/click FreresDEpeeFollow` | Follow whoever called within 30 s (the game blocks follow from an addon command, so it goes through a secure button) |
 | `/fdp <id>` | Show the chain of quest `<id>` |
 | `/fdp duo` / `/fdp solo` | Efficiency calculation mode |
 | `/fdp debug` | Explain in chat why the panel shows or not |
@@ -168,7 +169,7 @@ Un petit compagnon de route pour le leveling : il fait les corvées à ta place 
 - **Quêtes** acceptées et rendues automatiquement (désactivé par défaut). Une quête avec un choix de récompense n'est jamais rendue à ta place.
 - **Bilan dans le chat** : or gagné, coût de réparation.
 - **Recherche de métier toujours active** (Découverte de gisements, Découverte d'herbes...) : réactivée à la connexion, après une mort et après un combat. Choisis laquelle dans `/fdp`, ou laisse la première que tu connais. Elle n'agit que si aucune recherche n'est active : un pistage choisi à la main (chasseur compris) n'est jamais remplacé, et une recherche coupée à la main le reste jusqu'à ta prochaine mort ou connexion.
-- **Suivez-moi** : une seule macro pour tout le groupe (`/fdp suivre`, bouton « Créer la macro Suivre » dans `/fdp`). Le premier qui appuie envoie l'appel aux membres qui ont l'addon. Ils reçoivent une alerte et un bouton « Suivre <nom> » à l'écran pendant 30 s : un clic dessus, ou la même macro, suit celui qui a appelé. Dans `/fdp`, tu peux couper le bouton, choisir sa taille (petit, moyen, gros) et l'afficher pour le glisser où tu veux. Le jeu n'autorise le suivi que sur une touche ou un clic : il ne peut pas partir tout seul.
+- **Suivez-moi** : deux macros (bouton « Créer les macros Suivez-moi et Suivre » dans `/fdp`). « Suivez-moi » (`/fdp suivezmoi`) envoie l'appel aux membres qui ont l'addon. Ils reçoivent une alerte et un bouton « Suivre <nom> » à l'écran pendant 30 s : un clic dessus, ou la macro « Suivre » (`/click FreresDEpeeFollow`), suit celui qui a appelé. Dans `/fdp`, tu peux couper le bouton, choisir sa taille (petit, moyen, gros) et l'afficher pour le glisser où tu veux. Le jeu n'autorise le suivi que sur une touche ou un clic : il ne peut pas partir tout seul.
 
 Maintiens **Maj (Shift)** en parlant à un PNJ pour suspendre les automatisations le temps d'une interaction.
 
@@ -238,7 +239,8 @@ Garde-fous, propres à chaque jeu de talents puisque chaque spé a ses barres :
 | `/fdp` | Ouvre ou ferme la fenêtre d'options |
 | `/fdp macros` | Ouvre `/fdp` sur la page des macros |
 | `/fdp profil` / `/fdp profil creer\|charger\|maj\|suppr <nom>` / `/fdp profil annuler` | Ouvre `/fdp` sur la page des profils, ou crée, charge, met à jour ou supprime un profil de barres, ou annule le dernier chargement |
-| `/fdp suivre` (ou `follow`, `train`) | Appelle le groupe à te suivre, ou suit celui qui a appelé dans les 30 s |
+| `/fdp suivezmoi` (ou `appel`) | Appelle le groupe à te suivre |
+| `/click FreresDEpeeFollow` | Suit celui qui a appelé dans les 30 s (le jeu bloque le suivi lancé par une commande d'addon : il passe par un bouton sécurisé) |
 | `/fdp <id>` | Affiche la suite de la quête `<id>` |
 | `/fdp duo` / `/fdp solo` | Mode de calcul de la rentabilité |
 | `/fdp debug` | Explique dans le chat pourquoi le panneau s'affiche ou non |

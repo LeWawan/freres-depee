@@ -71,8 +71,10 @@ ns.MacroGeneral = {
       desc = "Recharge l'interface." },
     { name = "FDP Postuler", label = "Postuler", icon = "INV_Letter_15", body = "/fdp postuler",
       desc = "Écrit classe, niveau, ilvl moyen et « cherche un donjon » dans le chat ouvert." },
-    { name = "FDP Suivre", label = "Suivre", icon = "Ability_Rogue_Sprint", body = "/fdp suivre",
+    { name = "FDP Suivez-moi", label = "Suivez-moi", icon = "Ability_Warrior_BattleShout", body = "/fdp suivezmoi",
       desc = "Appelle le groupe à te suivre (module Auto)." },
+    { name = "FDP Suivre", label = "Suivre", icon = "Ability_Rogue_Sprint", body = "/click FreresDEpeeFollow",
+      desc = "Suit celui qui a appelé « Suivez-moi » (module Auto)." },
 }
 
 -- Réécrit les consommables déjà créés quand le meilleur objet change. Hors combat seulement.

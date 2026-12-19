@@ -4,7 +4,7 @@
 
 local ns = FreresDEpee
 
-local follow, makeFollowMacro, showFollowButton, sizeLabel, nextSize -- plus bas, section Suivre
+local follow, callGroup, makeFollowMacros, showFollowButton, sizeLabel, nextSize -- plus bas, section Suivre
 local trackLabel, nextTrack -- plus bas, section Recherche
 
 local db = ns.Register("FreresDEpee_Auto", {
@@ -13,8 +13,9 @@ local db = ns.Register("FreresDEpee_Auto", {
         questAccept = false, questTurnIn = false, acceptRes = true, followCalls = true,
         followButton = true, followSize = "medium", trackKeep = true, trackSpell = 0,
     },
-    commands = { -- mêmes effets, au choix
+    commands = { -- alias au choix
         suivre = function() follow() end, follow = function() follow() end, train = function() follow() end,
+        suivezmoi = function() callGroup() end, appel = function() callGroup() end,
     },
     rows = {
         { "sellJunk", "Vendre les objets gris" },
@@ -31,7 +32,7 @@ local db = ns.Register("FreresDEpee_Auto", {
         { "followButton", "Bouton « Suivre » à l'écran", indent = true },
         { button = function() return sizeLabel() end, run = function() nextSize() end },
         { button = "Afficher le bouton pour le placer", run = function() showFollowButton() end },
-        { button = "Créer la macro Suivre", run = function() makeFollowMacro() end },
+        { button = "Créer les macros Suivez-moi et Suivre", run = function() makeFollowMacros() end },
     },
 })
 
@@ -121,10 +122,11 @@ local function onQuestEvent(event, arg1)
 end
 
 -- Suivre ------------------------------------------------------------------
--- Une seule macro pour tout le groupe (/fdp suivre). Sans appel reçu, elle envoie « Suivez-moi »
--- aux membres qui ont l'addon. Chez eux, un bouton « Suivre <nom> » s'affiche 30 s : un clic
--- dessus, ou la même macro, suit celui qui a appelé. Le bouton se déplace en le glissant.
--- Le jeu n'autorise FollowUnit que sur un clic ou une touche : le suivi ne peut pas partir seul.
+-- Deux macros : « Suivez-moi » (/fdp suivezmoi) envoie l'appel aux membres qui ont l'addon.
+-- Chez eux, un bouton « Suivre <nom> » s'affiche 30 s : un clic dessus, ou la macro « Suivre »
+-- (/click sur ce bouton), suit celui qui a appelé. Le bouton se déplace en le glissant.
+-- Le jeu bloque FollowUnit appelé par un addon : le bouton est sécurisé et lance « /follow partyN »,
+-- une commande du jeu. Ses attributs ne changent que hors combat.
 
 local PREFIX, CALL_TTL = "FDPSuivre", 30
 local SIZES = { -- ordre du cycle dans les options
@@ -167,29 +169,53 @@ function nextSize()
     applySize()
 end
 
--- Suit l'appelant ; false si l'appel est périmé ou qu'il n'est plus dans le groupe.
-local function followCaller()
-    local unit = caller and GetTime() - calledAt < CALL_TTL and groupUnit(caller)
-    if button then button:Hide() end
-    if not unit then return false end
-    FollowUnit(unit)
-    caller = nil
-    return true
+local function fresh() return caller and GetTime() - calledAt < CALL_TTL end
+
+-- Ce que le bouton sécurisé lance au prochain clic : /follow sur l'appelant, ou rien.
+local function arm()
+    if InCombatLockdown() then return end
+    local unit = fresh() and groupUnit(caller)
+    button:SetAttribute("macrotext", unit and ("/follow " .. unit) or "")
 end
 
+local function hideButton()
+    if InCombatLockdown() then return end -- un cadre sécurisé ne se cache pas en combat
+    button:Hide(); button.shownAt = nil
+    arm()
+end
+
+-- Dit pourquoi l'appelant n'est pas suivi.
+local function whyNoFollow()
+    if not fresh() then return "Appel de " .. caller .. " expiré (" .. CALL_TTL .. " s)." end
+    return caller .. " n'est plus dans le groupe."
+end
+
+-- Le jeu bloque le suivi lancé par une commande d'addon : seuls le bouton et la macro /click marchent.
 function follow()
-    if followCaller() then return end
+    say("Le suivi passe par le bouton « Suivre » ou la macro « FDP Suivre » (recrée-la depuis /fdp).")
+end
+
+function callGroup()
     if not IsInGroup() then return say("Pas de groupe à appeler.") end
     C_ChatInfo.SendAddonMessage(PREFIX, "call", IsInRaid() and "RAID" or "PARTY")
     say("Appel « Suivez-moi » envoyé au groupe.")
 end
 
+-- Créé dès le chargement : la macro /click doit le trouver même caché.
 local function getButton()
     if button then return button end
-    button = ns.Button(UIParent, "", 180, function(self)
-        if self.moving then return end -- fin d'un glisser, pas un clic
-        if not caller then return button:Hide() end -- bouton de test
-        if not followCaller() then say("Plus personne à suivre : l'appel a expiré ou il a quitté le groupe.") end
+    button = ns.Button(UIParent, "", 180, nil, "FreresDEpeeFollow", true)
+    button:Hide()
+    button:SetAttribute("type", "macro")
+    -- Touche relâchée ou enfoncée selon l'option du jeu : les deux. Un clic souris en donne deux.
+    button:RegisterForClicks("AnyUp", "AnyDown")
+    button:SetScript("PostClick", function(self) -- le /follow sécurisé est déjà parti
+        if self.moving or GetTime() - (self.clickedAt or -1) < 0.5 then return end
+        self.clickedAt = GetTime()
+        if not caller then
+            if self:IsShown() then hideButton() else say("Personne n'a appelé « Suivez-moi ».") end
+        elseif self:GetAttribute("macrotext") == "" then say(whyNoFollow())
+        else caller = nil; hideButton() end
     end)
     button:SetFrameStrata("HIGH")
     button:SetMovable(true); button:SetClampedToScreen(true); button:RegisterForDrag("LeftButton")
@@ -208,29 +234,47 @@ end
 
 -- Affiche le bouton 30 s. Sans nom : aperçu depuis les options, pour le placer.
 function showFollowButton(name)
+    if InCombatLockdown() then return end
     local b = getButton()
     b.label:SetText(name and ("Suivre " .. name) or "Suivre (aperçu, glisse-moi)")
     b:Show()
     local shownAt = GetTime()
     b.shownAt = shownAt
-    C_Timer.After(CALL_TTL, function() if b.shownAt == shownAt then b:Hide() end end)
+    C_Timer.After(CALL_TTL, function() if b.shownAt == shownAt then hideButton() end end)
 end
 
-function makeFollowMacro()
+local FOLLOW_MACROS = {
+    { "FDP Suivez-moi", "Ability_Warrior_BattleShout", "/fdp suivezmoi" },
+    { "FDP Suivre", "Ability_Rogue_Sprint", "/click FreresDEpeeFollow" },
+}
+
+function makeFollowMacros()
     if InCombatLockdown() then return say("Impossible en combat.") end
-    local name, body = "FDP Suivre", "/fdp suivre"
-    if GetMacroIndexByName(name) > 0 then return say("La macro « " .. name .. " » existe déjà.") end
-    if not CreateMacro(name, "Ability_Rogue_Sprint", body) then return say("Plus de place pour une macro générale.") end
-    say("Macro « " .. name .. " » créée (onglet Général) : glisse-la dans ta barre.")
+    for _, m in ipairs(FOLLOW_MACROS) do
+        local name, i = m[1], GetMacroIndexByName(m[1])
+        if i > 0 and select(3, GetMacroInfo(i)) ~= m[3] then
+            EditMacro(i, nil, nil, m[3]); say("Macro « " .. name .. " » mise à jour.")
+        elseif i > 0 then say("La macro « " .. name .. " » existe déjà.")
+        elseif not CreateMacro(name, m[2], m[3]) then return say("Plus de place pour une macro générale.")
+        else say("Macro « " .. name .. " » créée (onglet Général) : glisse-la dans ta barre.") end
+    end
 end
 
+getButton()
 local followFrame = CreateFrame("Frame")
 followFrame:RegisterEvent("CHAT_MSG_ADDON")
-followFrame:SetScript("OnEvent", function(_, _, prefix, msg, _, sender)
+followFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+followFrame:SetScript("OnEvent", function(_, event, prefix, msg, _, sender)
+    if event == "PLAYER_REGEN_ENABLED" then -- rattrape ce que le combat a bloqué
+        if button.shownAt and GetTime() - button.shownAt >= CALL_TTL then hideButton() else arm() end
+        if fresh() and db.followButton and not button:IsShown() then showFollowButton(caller) end
+        return
+    end
     if prefix ~= PREFIX or msg ~= "call" or not db.followCalls then return end
     local name = short(sender)
     if name == short(UnitName("player")) then return end
     caller, calledAt = name, GetTime()
+    arm()
     if db.followButton then showFollowButton(name) end
     PlaySound(SOUNDKIT.RAID_WARNING)
     RaidNotice_AddMessage(RaidWarningFrame, name .. " : suivez-moi !", ChatTypeInfo.RAID_WARNING)
