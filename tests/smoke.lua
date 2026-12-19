@@ -180,6 +180,67 @@ end
 GetMacroIndexByName = function() return 1 end
 ns.AskImportMacros(SAMPLE) -- remplace des macros : ouvre le formulaire
 io.stdout:write("ok   formulaire des variables\n")
+-- Chaque pack s'importe en entier : noms de 16 octets au plus, corps de 255 au plus, aucun jeton restant.
+GetMacroIndexByName = function() return 0 end
+local vars = { dps = "dps", tank = "tank", arme1m = "Épée", bouclier = "Bouclier", armemg = "Dague", arme2m = "Hache" }
+for class, packs in pairs(ns.MacroPacks) do
+    for _, p in ipairs(packs) do
+        log = {}
+        ns.ImportMacros(p[2], vars)
+        local text = table.concat(log, "\n")
+        if text:find("non importée", 1, true) then
+            io.stderr:write(("ÉCHEC pack %s « %s » : %s\n"):format(class, p[1], text)); os.exit(1)
+        end
+    end
+end
+io.stdout:write("ok   tous les packs de macros s'importent\n")
+-- Importer les macros : chaque nom existe dans les packs, 13 au plus pour laisser 5 places sur 18.
+for class, names in pairs(ns.MacroSets) do
+    created, log = {}, {}
+    ns.ImportMacros(ns.PickMacros(class, names), vars)
+    if #created ~= #names or #names > 13 or table.concat(log, "\n"):find("non importée", 1, true) then
+        io.stderr:write(("ÉCHEC %s : %d/%d créées\n"):format(class, #created, #names)); os.exit(1)
+    end
+end
+io.stdout:write("ok   bouton Importer les macros\n")
+local function check(step, cond)
+    if not cond then io.stderr:write("ÉCHEC ", step, " : ", table.concat(log, " / "), "\n"); os.exit(1) end
+    io.stdout:write("ok   ", step, "\n")
+end
+-- Suppression : seules les macros du personnage (121, 122), celles du compte (1, 2) restent.
+local deleted = {}
+GetNumMacros, MAX_ACCOUNT_MACROS = function() return 2, 2 end, 120
+DeleteMacro = function(i) deleted[#deleted + 1] = i end
+ns.DeleteAllMacros()
+if table.concat(deleted, ",") ~= "122,121" then
+    io.stderr:write("ÉCHEC suppression des macros : ", table.concat(deleted, ","), "\n"); os.exit(1)
+end
+expect("suppression des macros du personnage", "2 macro(s) du personnage supprimée(s).")
+-- Macros générales : la meilleure potion des sacs, créées dans l'onglet Général avec leur icône,
+-- réécrites quand une meilleure arrive. Catalogue de la classe : état de chaque macro.
+local sacs, made, edited = { [858] = 2, [118] = 5, [13446] = 1 }, {}, {}
+C_Item.GetItemCount = function(id) return sacs[id] or 0 end
+C_Item.GetItemInfo = function(id) return "x", "x", 1, 1, id == 13446 and 45 or 1 end -- 13446 : niveau 45
+local macros = {}
+GetMacroIndexByName = function(n) for i, m in ipairs(macros) do if m[1] == n then return i end end return 0 end
+GetMacroInfo = function(i) return macros[i][1], nil, macros[i][2] end
+CreateMacro = function(n, icon, body, perChar) macros[#macros + 1] = { n, body }; made[n] = { icon, perChar }; return #macros end
+EditMacro = function(i, _, _, body) macros[i][2] = body; edited[#edited + 1] = macros[i][1] end
+ns.ImportSelected("GENERAL", { "FDP Potion", "FDP Bijou 1" })
+check("macros générales créées dans l'onglet Général",
+    macros[1][2] == "#showtooltip item:858\n/use item:858\n/use item:118" and made["FDP Potion"][1] == "INV_Potion_54" and made["FDP Potion"][2] == nil)
+sacs[929] = 1
+ns.RefreshGeneralMacros()
+check("potion réécrite quand une meilleure arrive",
+    macros[1][2] == "#showtooltip item:929\n/use item:929\n/use item:858\n/use item:118" and #edited == 1)
+local statuses = {}
+for _, e in ipairs(ns.MacroCatalog("GENERAL")) do statuses[e.name] = e.status end
+check("catalogue général", statuses["FDP Potion"] == "ok" and statuses["FDP Manger"] == "new")
+macros[#macros + 1] = { "Intimidation", "ancien" }
+statuses = {}
+for _, e in ipairs(ns.MacroCatalog("WARRIOR")) do if e.name then statuses[e.name] = e.status end end
+check("catalogue guerrier", statuses.Intimidation == "diff" and statuses["F Volée"] == "new" and statuses["F Charge"] == nil and statuses.Interception == "new" and statuses.Burst == nil)
+SlashCmdList.FRERESDEPEE("macros")
 
 -- Revente : qui recherche un objet lié quand équipé.
 local ITEMS = { -- lien -> { infos de GetItemInfo à partir de la qualité }, stats
@@ -217,6 +278,18 @@ io.stdout:write("ok   revente : rien sur un objet lié quand ramassé\n")
 SlashCmdList.FRERESDEPEE("")
 SlashCmdList.FRERESDEPEE("macros")
 io.stdout:write("ok   fenêtres /fdp et /fdp macros\n")
+
+-- /fdp postuler : ilvl moyen des pièces portées, chemise (4) exclue, écrit dans la saisie ouverte.
+local sent
+ChatEdit_GetActiveWindow = function() return { Insert = function(_, t) sent = t end } end
+local WORN = { [1] = 40, [4] = 1, [5] = 45, [16] = 50 }
+GetInventoryItemLink = function(_, slot) return WORN[slot] and slot end
+C_Item.GetItemInfo = function(slot) return "x", "x", 2, WORN[slot] end
+SlashCmdList.FRERESDEPEE("postuler")
+if sent ~= "Hi! Warrior DPS lvl 30, ilvl 45 avg, LF dungeon group, ready to go. Inv?" then
+    io.stderr:write("ÉCHEC postuler : ", tostring(sent), "\n"); os.exit(1)
+end
+io.stdout:write("ok   /fdp postuler\n")
 
 for _, l in ipairs(log) do
     if l:find("erreur", 1, true) then io.stderr:write("ÉCHEC erreur Lua : ", l, "\n"); os.exit(1) end

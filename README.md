@@ -33,7 +33,15 @@ Drag the panel by its header. Right-click the header to put it back in place.
 
 ## Macros
 
-Import and export macros as text in the window opened by `/fdp macros` or from `/fdp` > Macros, one block per macro.
+Everything is in `/fdp` > Macros (`/fdp macros` opens it there): ready-made macros shown as icons, in two tabs.
+
+- **Général**: macros for every class, created in the game's General tab. Food, drink, healthstone, healing and mana potions always point to the best item in your bags for your level, from the item lists of EllesmereUI's Macro Factory, and rewrite themselves when your bags or level change (out of combat). Potions and healthstones fall back on the next one you own. Also trinket 1 and 2, Focus (mouseover, else target), Pierre de foyer (hearthstone), Crâne (skull on your target), Recharger (reload), Postuler and Suivre. Their names start with `FDP` so the addon never rewrites one of your own macros.
+- **Your class** (warrior for now): the class packs, grouped by theme, created in the character tab. The warrior macros only do what the spell alone cannot: auto attack, focus, weapon swaps. Only Charge, Intercept and focus Disarm change stance: Charge goes to Battle Stance first, Intercept to Berserker Stance, Disarm to Defensive Stance, when you are in another one. Charge and Intercept hit your focus when it can be attacked, your target otherwise.
+- Click an icon to tick it, then **Importer (N)**. **Tout**, **Aucune** and **Conseillées** (the recommended set of your class) tick in bulk. Your ticks are remembered.
+- Hover an icon to read the macro and its state: new, already there and identical (green check), or already there and about to be replaced (yellow mark). Drag an imported macro straight onto a bar.
+- The top right counts the macros of the tab; a warning shows when the new ones do not fit.
+
+**Import / export texte...** opens a text window to import and export macros, one block per macro.
 
 ```
 ### Burst
@@ -44,11 +52,11 @@ Import and export macros as text in the window opened by `/fdp macros` or from `
 
 - `### Name` starts a macro (16 characters at most); lines starting with `--` are comments.
 - `{spell:ID}` becomes the spell's name in your client's language, so one text works in every locale.
-- `{name}` is a variable with any name you like. On import, a form asks for each value, offers your equipment sets as buttons, and remembers it for next time. `@var name = default | help` gives a variable its suggested value and an explanation. The form only opens when a value is missing or the import replaces existing macros. Packs assume equipment sets named in lowercase, `dps` and `tank`. Saved values are in `/fdp` > Macros > Saved variables.
+- `{name}` is a variable with any name you like. On import, a form asks for each value, offers your equipment sets as buttons, and remembers it for next time. `@var name = default | help` gives a variable its suggested value and an explanation. The form only opens when a value is missing or the import replaces existing macros. The warrior packs share four weapon variables: `arme1m` (main-hand one-hander), `armemg` (off-hand, for Fury), `bouclier` (shield) and `arme2m` (two-hander).
 - `{shields}` becomes the shield category for `[equipped:...]`.
-- A macro with the same name is rewritten in place, once the import form has listed it. Otherwise it is created in the character or account tab, as set in the options.
+- A macro with the same name is rewritten in place, once the import form has listed it. Otherwise it is created in the character tab.
 - **Export** writes your current macros in the same format, ready to share.
-- **Class packs** ship with the addon (warrior for now): a pack opens in the window, you check it, then import.
+
 
 ## Resale
 
@@ -72,7 +80,7 @@ The weights come from **Forever Leveling BiS** at the item's required level, thr
 | Command | Effect |
 |---|---|
 | `/fdp` | Open or close the options window |
-| `/fdp macros` | Open the macro import/export window |
+| `/fdp macros` | Open `/fdp` on the macros page |
 | `/fdp suivre` (or `follow`, `train`) | Call the group to follow you, or follow whoever called within 30 s |
 | `/fdp <id>` | Show the chain of quest `<id>` |
 | `/fdp duo` / `/fdp solo` | Efficiency calculation mode |
@@ -106,7 +114,7 @@ export WOW_ADDONS="/path/to/World of Warcraft/_forever_/Interface/AddOns"
 | `FreresDEpee.toc`, `Core.lua` | The core: the `/fdp` window, the module list and `ns.Register`, shared through the `FreresDEpee` global. |
 | `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations, profession tracking, follow me call. |
 | `FreresDEpee_QuestChain/` | `QuestChain.lua`: the panel. `Profit.lua`: efficiency estimates and recorded runs. |
-| `FreresDEpee_Macros/` | `Macros.lua`: import, export and tokens. `Packs.lua`: class packs. |
+| `FreresDEpee_Macros/` | `Macros.lua`: import, export and tokens. `Packs.lua`: pack format. `General.lua`: the General tab and its consumable macros kept up to date. One file per class (`Warrior.lua`): its packs and the recommended set. |
 | `FreresDEpee_Guides/` | RestedXP guides in `guides/`, registered only when RXPGuides is loaded. |
 | `docs/` | RestedXP guide syntax and the handover notes for writing new guides (`guides-handover.md`). |
 | `tools/` | `questiedb.py` reads QuestieDB Forever, `lint_guide.py` checks guides against it. Both need `WOW_ADDONS`. |
@@ -162,7 +170,15 @@ Le panneau se déplace par son en-tête. Un clic droit sur l'en-tête le remet �
 
 ## Macros
 
-Importe et exporte des macros en texte dans la fenêtre ouverte par `/fdp macros` ou depuis `/fdp` > Macros, un bloc par macro.
+Tout est dans `/fdp` > Macros (`/fdp macros` y ouvre directement) : des macros prêtes à l'emploi, en icônes, sur deux onglets.
+
+- **Général** : des macros pour toutes les classes, créées dans l'onglet Général du jeu. Nourriture, boisson, pierre de soins, potions de soins et de mana visent toujours le meilleur objet de tes sacs pour ton niveau, d'après les listes d'objets du Macro Factory d'EllesmereUI, et se réécrivent toutes seules quand tes sacs ou ton niveau changent (hors combat). Potions et pierres de soins passent à la suivante que tu as. Aussi bijou 1 et 2, Focus (sous la souris, sinon ta cible), Pierre de foyer, Crâne (sur ta cible), Recharger (l'interface), Postuler et Suivre. Leur nom commence par `FDP` : l'addon ne réécrit jamais une de tes propres macros.
+- **Ta classe** (guerrier pour l'instant) : les packs de la classe, groupés par thème, créés dans l'onglet du personnage. Les macros guerrier ne font que ce que le sort seul ne fait pas : auto-attaque, focalisation, changement d'armes. Seules Charge, Interception et Désarmement (focus) changent de posture : Charge passe d'abord en posture de combat, Interception en posture berserker, Désarmement en posture défensive, si tu es dans une autre. Charge et Interception visent ta focalisation si elle est attaquable, sinon ta cible.
+- Clique une icône pour la cocher, puis **Importer (N)**. **Tout**, **Aucune** et **Conseillées** (la sélection conseillée de ta classe) cochent en bloc. Tes choix sont retenus.
+- Le survol d'une icône montre la macro et son état : nouvelle, déjà là et identique (coche verte), ou déjà là et sur le point d'être remplacée (marque jaune). Une macro importée se glisse directement sur une barre.
+- En haut à droite, le compte des macros de l'onglet ; un avertissement s'affiche quand les nouvelles ne tiennent pas.
+
+**Import / export texte...** ouvre une fenêtre pour importer et exporter des macros en texte, un bloc par macro.
 
 ```
 ### Burst
@@ -173,11 +189,11 @@ Importe et exporte des macros en texte dans la fenêtre ouverte par `/fdp macros
 
 - `### Nom` commence une macro (16 caractères au plus) ; les lignes qui commencent par `--` sont des commentaires.
 - `{spell:ID}` devient le nom du sort dans la langue de ton client : un même texte marche partout.
-- `{nom}` est une variable, avec le nom que tu veux. À l'import, un formulaire demande chaque valeur, propose tes sets d'équipement en boutons, et la retient pour la fois suivante. `@var nom = défaut | aide` donne à une variable sa valeur proposée et une explication. Le formulaire ne s'ouvre que s'il manque une valeur ou si l'import remplace des macros existantes. Les packs partent de sets d'équipement nommés en minuscules, `dps` et `tank`. Les valeurs retenues sont dans `/fdp` > Macros > Variables enregistrées.
+- `{nom}` est une variable, avec le nom que tu veux. À l'import, un formulaire demande chaque valeur, propose tes sets d'équipement en boutons, et la retient pour la fois suivante. `@var nom = défaut | aide` donne à une variable sa valeur proposée et une explication. Le formulaire ne s'ouvre que s'il manque une valeur ou si l'import remplace des macros existantes. Les packs guerrier partagent quatre variables d'armes : `arme1m` (arme à une main, main droite), `armemg` (main gauche, en Fureur), `bouclier` et `arme2m` (arme à deux mains).
 - `{shields}` devient la catégorie bouclier pour `[equipped:...]`.
-- Une macro du même nom est réécrite sur place, une fois listée dans le formulaire d'import. Sinon elle est créée dans l'onglet personnage ou compte, selon le réglage.
+- Une macro du même nom est réécrite sur place, une fois listée dans le formulaire d'import. Sinon elle est créée dans l'onglet du personnage.
 - **Exporter** écrit tes macros actuelles dans le même format, prêtes à partager.
-- **Des packs par classe** sont livrés avec l'addon (guerrier pour l'instant) : le pack s'ouvre dans la fenêtre, tu relis, puis tu importes.
+
 
 ## Modules
 
@@ -188,7 +204,7 @@ Importe et exporte des macros en texte dans la fenêtre ouverte par `/fdp macros
 | Commande | Effet |
 |---|---|
 | `/fdp` | Ouvre ou ferme la fenêtre d'options |
-| `/fdp macros` | Ouvre la fenêtre d'import et d'export des macros |
+| `/fdp macros` | Ouvre `/fdp` sur la page des macros |
 | `/fdp suivre` (ou `follow`, `train`) | Appelle le groupe à te suivre, ou suit celui qui a appelé dans les 30 s |
 | `/fdp <id>` | Affiche la suite de la quête `<id>` |
 | `/fdp duo` / `/fdp solo` | Mode de calcul de la rentabilité |
