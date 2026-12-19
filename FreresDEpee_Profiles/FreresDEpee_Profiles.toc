@@ -1,0 +1,10 @@
+## Interface: 16001, 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
+## Title: Frères d'Épée - Profils
+## IconTexture: Interface\AddOns\FreresDEpee\media\icon
+## Notes: Enregistre tes barres d'action en profils, recharge-les et passe de l'un à l'autre.
+## Author: LeWawan
+## Version: 1.10.0
+## X-License: MIT
+## Dependencies: FreresDEpee
+
+Profiles.lua

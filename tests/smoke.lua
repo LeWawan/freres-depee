@@ -110,7 +110,7 @@ local function loadToc(dir, name)
     fire("ADDON_LOADED", name)
 end
 loadToc("/", "FreresDEpee")
-for _, m in ipairs({ "FreresDEpee_Auto", "FreresDEpee_QuestChain", "FreresDEpee_Macros", "FreresDEpee_Guides", "FreresDEpee_Resale" }) do
+for _, m in ipairs({ "FreresDEpee_Auto", "FreresDEpee_QuestChain", "FreresDEpee_Macros", "FreresDEpee_Profiles", "FreresDEpee_Guides", "FreresDEpee_Resale" }) do
     loadToc("/" .. m .. "/", m)
 end
 fire("PLAYER_LOGIN")
@@ -203,10 +203,42 @@ for class, names in pairs(ns.MacroSets) do
     end
 end
 io.stdout:write("ok   bouton Importer les macros\n")
+-- Profils : fausses barres.
+local bar, cursor = { [56] = { "item", 9241 }, [77] = { "spell", 402927 } }, nil
+local function toCursor(kind, id) cursor = { kind, id } end
+GetCursorInfo = function() return cursor end
+ClearCursor = function() cursor = nil end
+PlaceAction = function(slot) bar[slot] = cursor end
+PickupAction = function(slot) cursor, bar[slot] = bar[slot], nil end
+GetActionInfo = function(slot) if bar[slot] then return bar[slot][1], bar[slot][2] end end
+GetActionText = function(slot) return bar[slot] and bar[slot][1] == "macro" and bar[slot][2] or nil end
+local names = {}
+GetMacroIndexByName = function(name) names[#names + 1] = name; return #names end
+PickupMacro = function(i) toCursor("macro", names[i]) end
+C_Spell.PickupSpell = function(s) if type(s) == "number" then toCursor("spell", s) end end
+C_Item.PickupItem = function(id) toCursor("item", id) end
+IsPlayerSpell, UnitName = function() return true end, function() return "Hokiwan" end
+log = {}
+local P = ns.BarProfiles
+-- Profils : créer, garde-fous de mise à jour et de chargement, charger, annuler, supprimer.
 local function check(step, cond)
     if not cond then io.stderr:write("ÉCHEC ", step, " : ", table.concat(log, " / "), "\n"); os.exit(1) end
     io.stdout:write("ok   ", step, "\n")
 end
+check("profil A créé", P.create("A") and ns.DB().barProfiles["Hokiwan-"].profiles.A[56].item == 9241)
+bar[56] = nil
+check("profil B créé", P.create("B"))
+local _, why = P.update("A")
+check("maj d'un profil non chargé refusée", why == "other")
+bar[1] = { "spell", 72 }
+_, why = P.load("A")
+check("chargement avec barres modifiées refusé", why == "dirty" and bar[56] == nil)
+check("maj du profil chargé", P.update("B"))
+check("chargement de A", P.load("a") and bar[56][2] == 9241 and bar[1] == nil)
+check("annuler le chargement", P.undo() and bar[56] == nil and bar[1][2] == 72)
+check("suppression du profil chargé", P.delete("B") and not P.update("B"))
+SlashCmdList.FRERESDEPEE("profil")
+io.stdout:write("ok   fenêtre des profils\n")
 -- Suppression : seules les macros du personnage (121, 122), celles du compte (1, 2) restent.
 local deleted = {}
 GetNumMacros, MAX_ACCOUNT_MACROS = function() return 2, 2 end, 120

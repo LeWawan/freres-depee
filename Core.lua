@@ -9,6 +9,7 @@ local MODULES = { -- dossier de l'addon et libellé, dans l'ordre de la fenêtre
     { "FreresDEpee_Auto", "Auto" },
     { "FreresDEpee_QuestChain", "Quest Chain" },
     { "FreresDEpee_Macros", "Macros" },
+    { "FreresDEpee_Profiles", "Profils" },
     { "FreresDEpee_Guides", "Guides" },
     { "FreresDEpee_Resale", "Revente" },
 }
