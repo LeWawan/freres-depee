@@ -7,4 +7,5 @@
 ## X-License: MIT
 ## Dependencies: FreresDEpee
 
+Warrior.lua
 Profiles.lua

@@ -203,7 +203,7 @@ for class, names in pairs(ns.MacroSets) do
     end
 end
 io.stdout:write("ok   bouton Importer les macros\n")
--- Profils : fausses barres.
+-- Profils : un profil fourni remplit chaque emplacement, vide ceux à false, et Annuler remet les précédents.
 local bar, cursor = { [56] = { "item", 9241 }, [77] = { "spell", 402927 } }, nil
 local function toCursor(kind, id) cursor = { kind, id } end
 GetCursorInfo = function() return cursor end
@@ -220,11 +220,24 @@ C_Item.PickupItem = function(id) toCursor("item", id) end
 IsPlayerSpell, UnitName = function() return true end, function() return "Hokiwan" end
 log = {}
 local P = ns.BarProfiles
+P.load("arms_old", true)
+if bar[77][2] ~= 1310198 or bar[49][2] ~= "EUI_HealingPotion" or bar[50][2] ~= 3531 or bar[56] ~= nil
+    or bar[25] == nil or bar[73][2] ~= 11585 then
+    io.stderr:write("ÉCHEC profil arms_old : ", table.concat(log, " / "), "\n"); os.exit(1)
+end
+io.stdout:write("ok   profil fourni arms_old chargé\n")
+P.undo()
+if bar[56][2] ~= 9241 or bar[77][2] ~= 402927 or bar[49] ~= nil then
+    io.stderr:write("ÉCHEC annuler le chargement\n"); os.exit(1)
+end
+expect("barres d'avant remises", "barres d'avant le chargement remises")
+P.delete("arms_old")
 -- Profils : créer, garde-fous de mise à jour et de chargement, charger, annuler, supprimer.
 local function check(step, cond)
     if not cond then io.stderr:write("ÉCHEC ", step, " : ", table.concat(log, " / "), "\n"); os.exit(1) end
     io.stdout:write("ok   ", step, "\n")
 end
+check("profil fourni supprimé, pas recréé", not ns.DB().barProfiles["Hokiwan-"].profiles.arms_old)
 check("profil A créé", P.create("A") and ns.DB().barProfiles["Hokiwan-"].profiles.A[56].item == 9241)
 bar[56] = nil
 check("profil B créé", P.create("B"))

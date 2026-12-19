@@ -63,6 +63,7 @@ Save your action bars as named profiles and switch between them, all in `/fdp` >
 
 - Type a name and click **Créer depuis mes barres** (or press Enter) to save the current bars.
 - Each profile has its own line with **Charger**, **Màj** (update from the current bars) and **Suppr**. The loaded one is shown in gold, and the window says when your bars have changed since.
+- A warrior starts with two profiles, **arms_old** and **fureur_old**: stance pages of the main bar, bottom-left (Shift) and bottom-right (Ctrl) bars, stance keys on the right bar. They are created once; delete them and they stay deleted. The macros they use come from **Conseillées** in the warrior tab of `/fdp` > Macros.
 - `/fdp profil charger <name>` loads a profile from a macro or a key bind. `creer`, `maj`, `suppr` and `annuler` work the same way.
 
 Safeguards, kept per talent group since each spec has its own bars:
@@ -216,6 +217,7 @@ Enregistre tes barres d'action en profils nommés et passe de l'un à l'autre, l
 
 - Tape un nom et clique sur **Créer depuis mes barres** (ou Entrée) pour enregistrer tes barres actuelles.
 - Chaque profil a sa ligne avec **Charger**, **Màj** (mise à jour depuis tes barres actuelles) et **Suppr**. Le profil chargé est en doré, et la fenêtre signale quand tes barres ont changé depuis.
+- Un guerrier démarre avec deux profils, **arms_old** et **fureur_old** : pages de posture de la barre principale, barres en bas à gauche (Shift) et en bas à droite (Ctrl), touches de posture de la barre de droite. Ils sont créés une seule fois : supprimés, ils ne reviennent pas. Leurs macros viennent de **Conseillées** dans l'onglet guerrier de `/fdp` > Macros.
 - `/fdp profil charger <nom>` charge un profil depuis une macro ou un raccourci. `creer`, `maj`, `suppr` et `annuler` marchent pareil.
 
 Garde-fous, propres à chaque jeu de talents puisque chaque spé a ses barres :
