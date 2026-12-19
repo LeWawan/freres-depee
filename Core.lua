@@ -107,15 +107,16 @@ local function checkRow(page, y, opt)
     refresh()
 end
 
-local function button(parent, text, w, run)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+-- name et secure : bouton nommé et sécurisé (cliquable par /click, sans OnClick : la PostClick du module).
+local function button(parent, text, w, run, name, secure)
+    local b = CreateFrame("Button", name, parent, secure and "SecureActionButtonTemplate,BackdropTemplate" or "BackdropTemplate")
     b:SetSize(w, ROW - 6)
     flatFrame(b, { 1, 0.82, 0.2, 0.08 }, C.border)
     local t = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); t:SetPoint("CENTER"); t:SetText(text)
     b.label = t
     b:SetScript("OnEnter", function() b:SetBackdropColor(1, 0.82, 0.2, 0.18) end)
     b:SetScript("OnLeave", function() b:SetBackdropColor(1, 0.82, 0.2, 0.08) end)
-    b:SetScript("OnClick", run)
+    if run then b:SetScript("OnClick", run) end
     return b
 end
 ns.Button = button
