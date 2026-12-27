@@ -13,8 +13,7 @@ A small leveling companion: it handles the chores for you and shows, for every q
 - **Accepts resurrections** automatically out of combat.
 - **Accepts and turns in quests** automatically (off by default). A quest with a reward choice is never turned in for you.
 - **Chat summary**: gold earned, repair cost.
-- **Profession tracking kept on** (Find Minerals, Find Herbs...): turned back on at login, after a death and after combat. Pick which one in `/fdp`, or let it take the first one you know. It only acts when no tracking is on, so a tracking you picked yourself (hunter tracking included) is never replaced, and one you turned off stays off until your next death or login.
-- **Follow me**: two macros (button "Créer les macros Suivez-moi et Suivre" in `/fdp`). "Suivez-moi" (`/fdp suivezmoi`) calls "follow me" to the members who have the addon. They get a raid warning and a "Suivre <name>" button on screen for 30 s: a click on it, or the "Suivre" macro (`/click FreresDEpeeFollow`), follows the caller. In `/fdp` you can turn the button off, pick its size (small, medium, large) and show it to drag it where you want. The game only allows follow on a key press or click, so it cannot start on its own.
+- **Follow me**: two macros (button "Créer les macros Suivez-moi et Suivre" in `/fdp`). "Suivez-moi" (`/fdp suivezmoi`) calls "follow me" to the members who have the addon. They get a raid warning and a "Suivre <name>" button on screen for 30 s: a click on it, or the "Suivre" macro (`/click FreresDEpeeFollow`), follows the caller. The caller hears a sound as soon as one member's addon has received the call. In `/fdp` you can turn the button off, pick its size (small, medium, large) and show it to drag it where you want. The game only allows follow on a key press or click, so it cannot start on its own.
 
 Hold **Shift** while talking to an NPC to pause the automations for that interaction.
 
@@ -36,7 +35,7 @@ Drag the panel by its header. Right-click the header to put it back in place.
 Everything is in `/fdp` > Macros (`/fdp macros` opens it there): ready-made macros shown as icons, in two tabs.
 
 - **Général**: macros for every class, created in the game's General tab. Food, drink, healthstone, healing and mana potions always point to the best item in your bags for your level, from the item lists of EllesmereUI's Macro Factory, and rewrite themselves when your bags or level change (out of combat). Potions and healthstones fall back on the next one you own. Also trinket 1 and 2, Focus (mouseover, else target), Pierre de foyer (hearthstone), Crâne (skull on your target), Recharger (reload), Postuler and Suivre. Their names start with `FDP` so the addon never rewrites one of your own macros.
-- **Your class** (warrior for now): the class packs, grouped by theme, created in the character tab. The warrior macros only do what the spell alone cannot: auto attack, focus, weapon swaps. Only Charge, Intercept and focus Disarm change stance: Charge goes to Battle Stance first, Intercept to Berserker Stance, Disarm to Defensive Stance, when you are in another one. Charge and Intercept hit your focus when it can be attacked, your target otherwise.
+- **Your class** (warrior and priest for now): the class packs, grouped by theme, created in the character tab. The warrior macros only do what the spell alone cannot: auto attack, focus, weapon swaps. Only Charge, Intercept, Pummel and focus Disarm change stance: Charge goes to Battle Stance first, Intercept and Pummel to Berserker Stance, Disarm to Defensive Stance, when you are in another one. Charge, Intercept and Pummel hit your focus when it can be attacked, your target otherwise. The priest macros (Holy and Shadow) heal the ally under the mouse without changing target, else your friendly target, else you; they also cast on your focus (Silence, shield, Shackle, Dispel) and stop the current cast for Psychic Scream and Fade.
 - Click an icon to tick it, then **Importer (N)**. **Tout**, **Aucune** and **Conseillées** (the recommended set of your class) tick in bulk. Your ticks are remembered.
 - Hover an icon to read the macro and its state: new, already there and identical (green check), or already there and about to be replaced (yellow mark). Drag an imported macro straight onto a bar.
 - The top right counts the macros of the tab; a warning shows when the new ones do not fit.
@@ -59,7 +58,7 @@ Everything is in `/fdp` > Macros (`/fdp macros` opens it there): ready-made macr
 
 ## Profiles
 
-Save your action bars as named profiles and switch between them, all in `/fdp` > Profils (`/fdp profil` opens it there). Profiles are kept per character. A profile holds slots 1 to 120, empty ones included.
+Save your action bars as named profiles and switch between them, all in `/fdp` > Profils (`/fdp profil` opens it there). Profiles are kept per character. A profile holds slots 1 to 120, empty ones included. On Retail with EllesmereUI, it also holds the order of the cooldown manager icons (cooldowns, utility, hidden) for the specialization it was saved in.
 
 - Type a name and click **Créer depuis mes barres** (or press Enter) to save the current bars.
 - Each profile has its own line with **Charger**, **Màj** (update from the current bars) and **Suppr**. The loaded one is shown in gold, and the window says when your bars have changed since.
@@ -129,13 +128,16 @@ export WOW_ADDONS="/path/to/World of Warcraft/_forever_/Interface/AddOns"
 | Path | Content |
 |---|---|
 | `FreresDEpee.toc`, `Core.lua` | The core: the `/fdp` window, the module list and `ns.Register`, shared through the `FreresDEpee` global. |
-| `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations, profession tracking, follow me call. |
+| `FreresDEpee_Auto/` | Junk selling, repairs, quest and resurrection automations, follow me call. |
 | `FreresDEpee_QuestChain/` | `QuestChain.lua`: the panel. `Profit.lua`: efficiency estimates and recorded runs. |
-| `FreresDEpee_Macros/` | `Macros.lua`: import, export and tokens. `Packs.lua`: pack format. `General.lua`: the General tab and its consumable macros kept up to date. One file per class (`Warrior.lua`): its packs and the recommended set. |
+| `FreresDEpee_Macros/` | `Macros.lua`: import, export and tokens. `Packs.lua`: pack format. `General.lua`: the General tab and its consumable macros kept up to date. One file per class (`Warrior.lua`, `Priest.lua`): its packs and the recommended set. |
 | `FreresDEpee_Profiles/` | `Profiles.lua`: saved bar profiles, their safeguards and their `/fdp` page (`build` instead of `rows`). One file per class (`Warrior.lua`): the profiles it starts with. |
 | `FreresDEpee_Guides/` | RestedXP guides in `guides/`, registered only when RXPGuides is loaded. |
 | `docs/` | RestedXP guide syntax and the handover notes for writing new guides (`guides-handover.md`). |
 | `tools/` | `questiedb.py` reads QuestieDB Forever, `lint_guide.py` checks guides against it. Both need `WOW_ADDONS`. |
+| `tools/sim_upgrades.py` | Ranks warrior gear upgrades with the wowsims Forever simulator: given items, or the last CheapUpgrades auction scan. Run `setup` once; needs `WOW_ADDONS`. |
+| `tools/sim_build.py` | Builds that simulator for a character level from 52 to 59, through `sim_upgrades.py setup --level N`. Needs `go` and `protoc`; its header says what is approximated. |
+| `tests/sim_upgrades.py` | Checks how that tool reads saved gear and picks scan items, without the simulator. |
 | `tests/smoke.lua` | Loads the core and every module against a fake WoW API, runs the panel through its states, imports a macro pack and builds the windows. |
 | `scripts/package.sh` | Builds `dist/FreresDEpee-<version>.zip` for a manual upload. |
 | `scripts/link.sh` | Links the core and each module into the game's AddOns folder. |
@@ -144,6 +146,7 @@ export WOW_ADDONS="/path/to/World of Warcraft/_forever_/Interface/AddOns"
 
 ```bash
 lua5.1 tests/smoke.lua .   # smoke test
+python3 -I tests/sim_upgrades.py
 ./scripts/package.sh       # release zip
 ```
 
@@ -168,8 +171,7 @@ Un petit compagnon de route pour le leveling : il fait les corvées à ta place 
 - **Résurrections** acceptées automatiquement hors combat.
 - **Quêtes** acceptées et rendues automatiquement (désactivé par défaut). Une quête avec un choix de récompense n'est jamais rendue à ta place.
 - **Bilan dans le chat** : or gagné, coût de réparation.
-- **Recherche de métier toujours active** (Découverte de gisements, Découverte d'herbes...) : réactivée à la connexion, après une mort et après un combat. Choisis laquelle dans `/fdp`, ou laisse la première que tu connais. Elle n'agit que si aucune recherche n'est active : un pistage choisi à la main (chasseur compris) n'est jamais remplacé, et une recherche coupée à la main le reste jusqu'à ta prochaine mort ou connexion.
-- **Suivez-moi** : deux macros (bouton « Créer les macros Suivez-moi et Suivre » dans `/fdp`). « Suivez-moi » (`/fdp suivezmoi`) envoie l'appel aux membres qui ont l'addon. Ils reçoivent une alerte et un bouton « Suivre <nom> » à l'écran pendant 30 s : un clic dessus, ou la macro « Suivre » (`/click FreresDEpeeFollow`), suit celui qui a appelé. Dans `/fdp`, tu peux couper le bouton, choisir sa taille (petit, moyen, gros) et l'afficher pour le glisser où tu veux. Le jeu n'autorise le suivi que sur une touche ou un clic : il ne peut pas partir tout seul.
+- **Suivez-moi** : deux macros (bouton « Créer les macros Suivez-moi et Suivre » dans `/fdp`). « Suivez-moi » (`/fdp suivezmoi`) envoie l'appel aux membres qui ont l'addon. Ils reçoivent une alerte et un bouton « Suivre <nom> » à l'écran pendant 30 s : un clic dessus, ou la macro « Suivre » (`/click FreresDEpeeFollow`), suit celui qui a appelé. L'appelant entend un son dès que l'addon d'un membre a reçu l'appel. Dans `/fdp`, tu peux couper le bouton, choisir sa taille (petit, moyen, gros) et l'afficher pour le glisser où tu veux. Le jeu n'autorise le suivi que sur une touche ou un clic : il ne peut pas partir tout seul.
 
 Maintiens **Maj (Shift)** en parlant à un PNJ pour suspendre les automatisations le temps d'une interaction.
 
@@ -191,7 +193,7 @@ Le panneau se déplace par son en-tête. Un clic droit sur l'en-tête le remet �
 Tout est dans `/fdp` > Macros (`/fdp macros` y ouvre directement) : des macros prêtes à l'emploi, en icônes, sur deux onglets.
 
 - **Général** : des macros pour toutes les classes, créées dans l'onglet Général du jeu. Nourriture, boisson, pierre de soins, potions de soins et de mana visent toujours le meilleur objet de tes sacs pour ton niveau, d'après les listes d'objets du Macro Factory d'EllesmereUI, et se réécrivent toutes seules quand tes sacs ou ton niveau changent (hors combat). Potions et pierres de soins passent à la suivante que tu as. Aussi bijou 1 et 2, Focus (sous la souris, sinon ta cible), Pierre de foyer, Crâne (sur ta cible), Recharger (l'interface), Postuler et Suivre. Leur nom commence par `FDP` : l'addon ne réécrit jamais une de tes propres macros.
-- **Ta classe** (guerrier pour l'instant) : les packs de la classe, groupés par thème, créés dans l'onglet du personnage. Les macros guerrier ne font que ce que le sort seul ne fait pas : auto-attaque, focalisation, changement d'armes. Seules Charge, Interception et Désarmement (focus) changent de posture : Charge passe d'abord en posture de combat, Interception en posture berserker, Désarmement en posture défensive, si tu es dans une autre. Charge et Interception visent ta focalisation si elle est attaquable, sinon ta cible.
+- **Ta classe** (guerrier et prêtre pour l'instant) : les packs de la classe, groupés par thème, créés dans l'onglet du personnage. Les macros guerrier ne font que ce que le sort seul ne fait pas : auto-attaque, focalisation, changement d'armes. Seules Charge, Interception, Volée de coups et Désarmement (focus) changent de posture : Charge passe d'abord en posture de combat, Interception et Volée de coups en posture berserker, Désarmement en posture défensive, si tu es dans une autre. Charge, Interception et Volée de coups visent ta focalisation si elle est attaquable, sinon ta cible. Les macros prêtre (Sacré et Ombre) soignent l'allié sous la souris sans changer de cible, sinon ta cible alliée, sinon toi ; elles visent aussi ta focalisation (Silence, bouclier, Entraves, Dissipation) et coupent le sort en cours pour Cri psychique et Oubli.
 - Clique une icône pour la cocher, puis **Importer (N)**. **Tout**, **Aucune** et **Conseillées** (la sélection conseillée de ta classe) cochent en bloc. Tes choix sont retenus.
 - Le survol d'une icône montre la macro et son état : nouvelle, déjà là et identique (coche verte), ou déjà là et sur le point d'être remplacée (marque jaune). Une macro importée se glisse directement sur une barre.
 - En haut à droite, le compte des macros de l'onglet ; un avertissement s'affiche quand les nouvelles ne tiennent pas.
@@ -214,7 +216,7 @@ Tout est dans `/fdp` > Macros (`/fdp macros` y ouvre directement) : des macros p
 
 ## Profils
 
-Enregistre tes barres d'action en profils nommés et passe de l'un à l'autre, le tout dans `/fdp` > Profils (`/fdp profil` y ouvre directement). Les profils sont propres à chaque personnage. Un profil contient les emplacements 1 à 120, vides compris.
+Enregistre tes barres d'action en profils nommés et passe de l'un à l'autre, le tout dans `/fdp` > Profils (`/fdp profil` y ouvre directement). Les profils sont propres à chaque personnage. Un profil contient les emplacements 1 à 120, vides compris. Sur Retail avec EllesmereUI, il garde aussi l'ordre des icônes du gestionnaire de recharge (temps de recharge, utilitaire, masqués), pour la spécialisation où il a été enregistré.
 
 - Tape un nom et clique sur **Créer depuis mes barres** (ou Entrée) pour enregistrer tes barres actuelles.
 - Chaque profil a sa ligne avec **Charger**, **Màj** (mise à jour depuis tes barres actuelles) et **Suppr**. Le profil chargé est en doré, et la fenêtre signale quand tes barres ont changé depuis.
