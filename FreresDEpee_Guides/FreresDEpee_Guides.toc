@@ -46,6 +46,7 @@ guides/Horde-Speedrun-Druide1.lua
 guides/Horde-Speedrun-Druide2.lua
 guides/Horde-Speedrun-Druide3.lua
 guides/Horde-Speedrun-Druide4.lua
+guides/Horde-Metier-Forge.lua
 guides/Horde-Classe-Druid-Ours.lua
 guides/Horde-Classe-Druid-Poison.lua
 guides/Horde-Classe-Druid-Aquatique.lua
