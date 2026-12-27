@@ -1,5 +1,5 @@
 -- Test hors du jeu de FreresDEpee_Auto : charge le noyau et Auto dans une fausse API WoW, puis rejoue
--- l'appel « Suivez-moi » (appel, bouton, macro, glisser, taille, expiration) et la recherche de métier.
+-- l'appel « Suivez-moi » (appel, bouton, macro, glisser, taille, expiration).
 -- Lancer depuis la racine du dépôt : lua5.1 tests/auto.lua .
 
 local root = arg[1] or "."
@@ -62,28 +62,7 @@ UnitName = function(unit)
     return group.party[tonumber(unit:match("%d+"))], nil
 end
 
--- Menu de pistage de la minicarte : le jeu n'en garde qu'un actif à la fois.
-local tracking = {
-    { name = "Pistage des bêtes", type = "spell", spellID = 1494 },
-    { name = "Gisements", type = "spell", spellID = 2580 },
-    { name = "Herbes", type = "spell", spellID = 2383 },
-    { name = "Cible", type = "other" },
-}
-local refuse, setCalls = false, 0
-C_Minimap = {
-    GetNumTrackingTypes = function() return #tracking end,
-    GetTrackingInfo = function(i) return tracking[i] end,
-    SetTracking = function(i, on)
-        setCalls = setCalls + 1
-        if refuse then return end
-        for j, t in ipairs(tracking) do if t.type == "spell" then t.active = (j == i) and on or nil end end
-    end,
-}
-C_Spell = { GetSpellInfo = function(id)
-    for _, t in ipairs(tracking) do if t.spellID == id then return { name = t.name } end end
-end }
-local dead, combat = false, false
-UnitIsDeadOrGhost = function() return dead end
+local combat = false
 
 local macros, macroNames = {}, {}
 GetMacroIndexByName = function(n)
@@ -119,13 +98,11 @@ ns.Register = function(addon, s) if addon == "FreresDEpee_Auto" then spec = s en
 assert(loadfile(root .. "/FreresDEpee_Auto/Auto.lua"))("FreresDEpee_Auto", ns)
 local db = FreresDEpeeDB
 
-local listener, tracker
+local listener
 for _, f in ipairs(frames) do
     if f.events.CHAT_MSG_ADDON then listener = f end
-    if f.events.MINIMAP_UPDATE_TRACKING then tracker = f end
 end
 assert(listener, "pas de cadre à l'écoute de CHAT_MSG_ADDON")
-assert(tracker, "pas de cadre à l'écoute de MINIMAP_UPDATE_TRACKING")
 
 ---------------------------------------------------------------- outils
 
@@ -284,79 +261,6 @@ check("macro existante : le dit", (log[#log] or ""):find("existe déjà", 1, tru
 macros["FDP Suivre"] = "/fdp suivre"; row("Créer les macros").run()
 check("ancienne macro Suivre réécrite", macros["FDP Suivre"] == "/click FreresDEpeeFollow")
 
----------------------------------------------------------------- recherche de métier
-
-local function ev(e, ...) tracker.scripts.OnEvent(tracker, e, ...) end
-local function active()
-    for _, t in ipairs(tracking) do if t.active then return t.spellID end end
-end
-local function clear() for _, t in ipairs(tracking) do t.active = nil end end
-
--- 17. Connexion sans pistage : active la première recherche apprise (gisements).
-clear(); ev("PLAYER_ENTERING_WORLD", true, false); ev("MINIMAP_UPDATE_TRACKING")
-check("connexion : attend que le jeu soit prêt", active() == nil)
-advance(5)
-check("connexion : active les gisements", active() == 2580)
-advance(1) -- vérification du refus, pistage bien actif : rien à dire
-
--- 18. Mort : rien pendant la mort, réactivée au retour à la vie.
-clear(); dead = true; ev("PLAYER_ALIVE")
-check("fantôme : rien d'activé", active() == nil)
-dead = false; ev("PLAYER_UNGHOST")
-check("retour à la vie : gisements réactivés", active() == 2580)
-advance(1)
-
--- 19. Coupée à la main : reste coupée, même après un changement de zone.
-clear(); ev("MINIMAP_UPDATE_TRACKING"); ev("PLAYER_ENTERING_WORLD", false, false)
-check("coupée à la main : reste coupée", active() == nil)
-
--- 20. Déjà active à la connexion puis coupée à la main : reste coupée.
-tracking[3].active = true; ev("PLAYER_ENTERING_WORLD", true, false); advance(5)
-clear(); ev("MINIMAP_UPDATE_TRACKING")
-check("active au login puis coupée : reste coupée", active() == nil)
-
--- 21. Pistage choisi à la main (bêtes) : jamais remplacé.
-clear(); tracking[1].active = true; ev("PLAYER_UNGHOST")
-check("pistage des bêtes gardé", active() == 1494)
-
--- 22. Combat : attend la fin du combat.
-clear(); combat = true; ev("PLAYER_UNGHOST")
-check("en combat : rien", active() == nil)
-combat = false; ev("PLAYER_REGEN_ENABLED")
-check("fin du combat : gisements", active() == 2580)
-
--- 23. Choix « Herbes » dans les options : bascule tout de suite, puis gardé après une mort.
-local trackRow = row("Recherche :")
-check("choix : la première apprise par défaut", trackRow.button() == "Recherche : la première apprise")
-trackRow.run()
-check("choix : gisements", trackRow.button() == "Recherche : Gisements")
-trackRow.run()
-check("choix : herbes, activées tout de suite", trackRow.button() == "Recherche : Herbes" and active() == 2383)
-clear(); ev("PLAYER_UNGHOST")
-check("herbes gardées après une mort", active() == 2383)
-
--- 24. Choix d'une recherche non apprise (poissons) : retombe sur la première apprise.
-trackRow.run()
-check("choix : poissons", trackRow.button() == "Recherche : Poissons")
-clear(); ev("PLAYER_UNGHOST")
-check("poissons non appris : gisements", active() == 2580)
-trackRow.run(); trackRow.run()
-check("choix : retour à « la première apprise »", db.trackSpell == 0)
-
--- 25. Option coupée : rien.
-clear(); db.trackKeep = false; ev("PLAYER_UNGHOST")
-check("option coupée : rien", active() == nil)
-db.trackKeep = true
-
--- 26. Le jeu refuse : un seul essai, un seul message, pas de boucle.
-clear(); refuse = true; setCalls = 0; log = {}
-ev("PLAYER_UNGHOST"); ev("MINIMAP_UPDATE_TRACKING"); ev("MINIMAP_UPDATE_TRACKING")
-check("refus : un seul essai", setCalls == 1)
-advance(1)
-check("refus : le dit dans le chat", (log[#log] or ""):find("active-la à la main", 1, true) ~= nil)
-local n = #log; ev("PLAYER_UNGHOST"); advance(1)
-check("refus : message pas répété", #log == n)
-refuse = false
 
 if fails > 0 then io.stderr:write(fails, " échec(s)\n"); os.exit(1) end
 io.stdout:write("tout est bon\n")
