@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import questiedb as Q
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-GROUPS = {'Guide FDP (Horde)': {'Régions', 'Classe'}, 'Guide FDP Donjons (Horde)': {'Donjons'}}
+GROUPS = {'Guide FDP (Horde)': {'Régions', 'Classe', 'Speedrun', 'Métiers'}, 'Guide FDP Donjons (Horde)': {'Donjons'}}
 HORDE = 0xB2 | (1 << 33)  # orc, undead, tauren, troll, Forever Horde bit
 SKYBORNE = 1 << 32  # Skyborne, before they pick a faction; also set in Alliance masks
 
@@ -170,7 +170,7 @@ for path in files:
                 if area:
                     pts = [p for n in set(targets) & set(givers) for p in spawns('Npc', n, area)]
                     if pts:
-                        d = min(math.hypot(zone[1] - a, zone[2] - b) for a, b in pts)
+                        d = min(math.hypot(zone[1] - a, zone[2] - b) for a, b, *_ in pts)
                         if d > 2.5: err(f'{sw}: .goto à {d:.1f} du PNJ de {qid} ({pts[0]})')
             if peak > 15: warn(f'{sw}: {peak} quêtes ouvertes (15 au plus)'); peak = 0
         # ---- completeness of a region guide

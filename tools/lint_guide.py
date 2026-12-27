@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import questiedb as Q
 
 COMPLETES = {'.accept', '.turnin', '.complete', '.xp', '.home', '.hs', '.fp', '.fly',
-             '.train', '.trainer', '.collect', '.daily', '.dailyturnin', '.skill', '.reputation',
+             '.train', '.trainer', '.collect', '.daily', '.dailyturnin', '.skill', '.maxskill', '.reputation',
              '.deathskip', '.vehicle', '.stable', '.buy', '.destroy', '.use', '.cast'}
 GUARDS = {'.isOnQuest', '.isQuestComplete'}
 

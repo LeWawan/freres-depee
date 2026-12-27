@@ -36,7 +36,7 @@ Notes for anyone (human or agent) adding a RestedXP guide to `FreresDEpee_Guides
 | `#name` | `<min>-<max> <Zone>`, starts with the minimum level: the linter reads it |
 | `#displayname` | `[FDP] <Zone> (<min>-<max>)` |
 | `#group` | `Guide FDP (Horde)` |
-| `#subgroup` | `Régions` for zone guides, `Classe` for class quests |
+| `#subgroup` | `Régions` for zone guides, `Classe` for class quests, `Métiers` for professions |
 | `#next` | next guide by `#name`, see the chaining section |
 
 - **One guide per region.** It must work whatever the player did before: quests that come
