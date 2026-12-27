@@ -1,5 +1,32 @@
 # Changelog
 
+# [1.13.0](https://github.com/LeWawan/freres-depee/compare/v1.12.0...v1.13.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* **guides:** skip the azshara timbermaw quests below neutral reputation ([015c192](https://github.com/LeWawan/freres-depee/commit/015c192b18ad5540746cf9527214977c4b619925))
+
+
+### Features
+
+* **auto:** drop the profession tracking automation ([fdff8be](https://github.com/LeWawan/freres-depee/commit/fdff8be340948ea4d167e26d55423a2eb0dd4e1d))
+* **auto:** play a sound when a member receives the follow me call ([fbbfddb](https://github.com/LeWawan/freres-depee/commit/fbbfddb484ab4854526af3c0123b140ee2410ab0))
+* **guides:** add the 208-300 blacksmithing guide ([eeb1926](https://github.com/LeWawan/freres-depee/commit/eeb1926865ed5a9ad6dcd2316fc36e47d6bb0042))
+* **guides:** add the arms warrior 49-60 gear guide ([79d1765](https://github.com/LeWawan/freres-depee/commit/79d17657dcabf72c5c8663dc2b2a01c3a6f4bbcc))
+* **guides:** add the priest 51-60 dungeon and gear guide ([6d41b1a](https://github.com/LeWawan/freres-depee/commit/6d41b1aa69ef5dec4c2f0f8cde3bc241de183013))
+* **guides:** add the solo druid 44-60 speedrun ([fa7aeac](https://github.com/LeWawan/freres-depee/commit/fa7aeacaf36c85d2bc01eac738599b1d4824fd9f))
+* **guides:** add the solo warrior 51-55 speedrun ([28d316f](https://github.com/LeWawan/freres-depee/commit/28d316fdf7f3ad3810da3e010e821968f826f0bb))
+* **guides:** add the warrior 53-59 quest and dungeon speedrun ([517e279](https://github.com/LeWawan/freres-depee/commit/517e27900cfc1fd66bd1bdefc959c81bdf148ed3))
+* **guides:** add the warrior 53-60 dungeon and gear guide ([6aeb142](https://github.com/LeWawan/freres-depee/commit/6aeb14254136e2378044ec2d1736382ae20ba5ce))
+* **guides:** chain mount hyjal into the druid speedrun ([b91fd31](https://github.com/LeWawan/freres-depee/commit/b91fd31e8631db84cfb2d2508835654591384c81))
+* **macros:** add holy and shadow priest macros ([3f26324](https://github.com/LeWawan/freres-depee/commit/3f2632438f656d6f4e5b08a854eabebdeae93eeb))
+* **macros:** switch to berserker stance in the focus pummel macro ([00d0823](https://github.com/LeWawan/freres-depee/commit/00d08238befb11b2ee77a0f68e8f5d0727c265b1))
+* **profiles:** rework the retail arms warrior bars ([936e139](https://github.com/LeWawan/freres-depee/commit/936e1398968472ee10c260460a6053879942e92d))
+* **profiles:** save the EllesmereUI cooldown manager order on retail ([fa0c1e5](https://github.com/LeWawan/freres-depee/commit/fa0c1e58590670b45c21ecd78f84b45a12898e8b))
+* **tools:** accept profession and speedrun guides in the guide checks ([bf9ccb7](https://github.com/LeWawan/freres-depee/commit/bf9ccb797f69aceef8fe3d760de018fef975a147))
+* **tools:** rank warrior gear upgrades with the wowsims simulator ([6fbdeb6](https://github.com/LeWawan/freres-depee/commit/6fbdeb66fb2738f4b80dff1735885507d0824c6c))
+
 # [1.12.0](https://github.com/LeWawan/freres-depee/compare/v1.11.0...v1.12.0) (2026-12-19)
 
 
