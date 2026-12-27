@@ -122,6 +122,7 @@ end
 -- Deux macros : « Suivez-moi » (/fdp suivezmoi) envoie l'appel aux membres qui ont l'addon.
 -- Chez eux, un bouton « Suivre <nom> » s'affiche 30 s : un clic dessus, ou la macro « Suivre »
 -- (/click sur ce bouton), suit celui qui a appelé. Le bouton se déplace en le glissant.
+-- Leur addon répond « ok » : le premier reçu joue un son chez l'appelant, l'appel est bien arrivé.
 -- Le jeu bloque FollowUnit appelé par un addon : le bouton est sécurisé et lance « /follow partyN »,
 -- une commande du jeu. Ses attributs ne changent que hors combat.
 
@@ -132,6 +133,7 @@ local SIZES = { -- ordre du cycle dans les options
     { key = "large", label = "gros", w = 240, h = 38, font = "GameFontNormalLarge" },
 }
 local caller, calledAt, button
+local askedAt -- heure de mon appel tant que personne n'a répondu
 C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
 
 -- Nom sans royaume : l'expéditeur arrive parfois en « Nom-Royaume » ou « Nom Royaume », UnitName
@@ -192,9 +194,12 @@ function follow()
     say("Le suivi passe par le bouton « Suivre » ou la macro « FDP Suivre » (recrée-la depuis /fdp).")
 end
 
+local function sendGroup(msg) C_ChatInfo.SendAddonMessage(PREFIX, msg, IsInRaid() and "RAID" or "PARTY") end
+
 function callGroup()
     if not IsInGroup() then return say("Pas de groupe à appeler.") end
-    C_ChatInfo.SendAddonMessage(PREFIX, "call", IsInRaid() and "RAID" or "PARTY")
+    askedAt = GetTime()
+    sendGroup("call")
     say("Appel « Suivez-moi » envoyé au groupe.")
 end
 
@@ -267,9 +272,19 @@ followFrame:SetScript("OnEvent", function(_, event, prefix, msg, _, sender)
         if fresh() and db.followButton and not button:IsShown() then showFollowButton(caller) end
         return
     end
-    if prefix ~= PREFIX or msg ~= "call" or not db.followCalls then return end
+    if prefix ~= PREFIX then return end
     local name = short(sender)
     if name == short(UnitName("player")) then return end
+    if msg == "ok" then
+        if askedAt and GetTime() - askedAt < CALL_TTL then
+            PlaySound(SOUNDKIT.IG_QUEST_LIST_COMPLETE)
+            say("Appel bien reçu par " .. name .. ".")
+        end
+        askedAt = nil -- un seul son par appel, même si tout le groupe répond
+        return
+    end
+    if msg ~= "call" or not db.followCalls then return end
+    sendGroup("ok")
     caller, calledAt = name, GetTime()
     arm()
     if db.followButton then showFollowButton(name) end

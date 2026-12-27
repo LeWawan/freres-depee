@@ -45,10 +45,14 @@ local function advance(s)
     end
 end
 
-local sent, followed = {}, {}
+local sent, followed = {}, {} -- sent : les appels ; acks et sounds : accusés et sons
+local acks, sounds = {}, {}
 C_ChatInfo = {
     RegisterAddonMessagePrefix = function() end,
-    SendAddonMessage = function(prefix, msg, channel) sent[#sent + 1] = { prefix, msg, channel } end,
+    SendAddonMessage = function(prefix, msg, channel)
+        local t = msg == "ok" and acks or sent
+        t[#t + 1] = { prefix, msg, channel }
+    end,
 }
 FollowUnit = function() error("FollowUnit est bloqué par le jeu pour les addons") end
 
@@ -74,8 +78,8 @@ CreateMacro = function(n, _, body) macros[n] = body; macroNames[#macroNames + 1]
 EditMacro = function(i, _, _, body) macros[macroNames[i]] = body end
 InCombatLockdown = function() return combat end
 
-SOUNDKIT, ChatTypeInfo, RaidWarningFrame = { RAID_WARNING = 1 }, { RAID_WARNING = {} }, Frame()
-PlaySound, RaidNotice_AddMessage = function() end, function() end
+SOUNDKIT, ChatTypeInfo, RaidWarningFrame = { RAID_WARNING = 1, IG_QUEST_LIST_COMPLETE = 2 }, { RAID_WARNING = {} }, Frame()
+PlaySound, RaidNotice_AddMessage = function(id) sounds[#sounds + 1] = id end, function() end
 BackdropTemplateMixin, UISpecialFrames, SlashCmdList, Enum = {}, {}, {}, { ItemQuality = { Poor = 0 } }
 Mixin = function(t) return t end
 strtrim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
@@ -112,9 +116,8 @@ local function check(name, ok)
     if not ok then fails = fails + 1 end
 end
 local function reset()
-    sent, followed, log = {}, {}, {}
     advance(60) -- vide les minuteurs et périme tout appel en cours
-    sent, followed, log = {}, {}, {}
+    sent, followed, log, acks, sounds = {}, {}, {}, {}, {}
 end
 local function call(sender) listener.scripts.OnEvent(listener, "CHAT_MSG_ADDON", "FDPSuivre", "call", "PARTY", sender) end
 local function macro(word) SlashCmdList.FRERESDEPEE(word or "suivre") end
@@ -148,6 +151,22 @@ check("suivre sans appel : ni appel ni suivi", #sent == 0 and #followed == 0)
 check("suivre sans appel : le dit", (log[#log] or ""):find("Personne n'a appelé", 1, true) ~= nil)
 reset(); call("Pote"); macro("suivre")
 check("/fdp suivre : ne suit pas (bloqué par le jeu), renvoie au bouton", #followed == 0 and (log[#log] or ""):find("FDP Suivre", 1, true) ~= nil)
+
+-- 1a. Accusé de réception : le destinataire répond, l'appelant entend un son, un seul par appel.
+local function ack(sender) listener.scripts.OnEvent(listener, "CHAT_MSG_ADDON", "FDPSuivre", "ok", "PARTY", sender) end
+reset(); call("Pote")
+check("appel reçu : répond « ok » au groupe", #acks == 1 and acks[1][3] == "PARTY")
+reset(); call("Moi")
+check("son propre appel : pas d'accusé", #acks == 0)
+reset(); macro("suivezmoi")
+check("suivez-moi : pas de son avant une réponse", #sounds == 0)
+ack("Moi"); check("son propre accusé : pas de son", #sounds == 0)
+ack("Pote-Royaume")
+check("accusé reçu : un son et le nom", #sounds == 1 and sounds[1] == 2 and (log[#log] or ""):find("reçu par Pote.", 1, true) ~= nil)
+ack("Autre"); check("second accusé : pas de second son", #sounds == 1)
+reset(); ack("Pote"); check("accusé sans appel : pas de son", #sounds == 0)
+reset(); macro("suivezmoi"); advance(31); ack("Pote")
+check("accusé trop tardif : pas de son", #sounds == 0)
 
 -- 1b. Royaume séparé par une espace (« Pote ito ») : suit quand même party1.
 reset(); call("Pote ito"); followMacro()
@@ -224,6 +243,7 @@ db.followButton = true
 -- 12. Réception désactivée : rien du tout.
 reset(); db.followCalls = false; call("Pote-Royaume"); followMacro()
 check("réception coupée : pas de bouton, la macro ne suit pas", not b:IsShown() and #followed == 0 and #sent == 0)
+check("réception coupée : pas d'accusé", #acks == 0)
 db.followCalls = true
 
 -- 13. Glisser : la fin du glisser ne cache pas le bouton, position enregistrée, le clic suivant marche.
