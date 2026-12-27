@@ -76,6 +76,7 @@ guides/Horde-Classe-Warrior-Arme.lua
 guides/Horde-Classe-Warrior-Ruga.lua
 guides/Horde-Classe-Warrior-Berserker.lua
 guides/Horde-Classe-Warrior-Tourbillon.lua
+guides/Horde-Classe-Warrior-Prepa60.lua
 guides/Horde-Donjon-Ragefeu.lua
 guides/Horde-Donjon-Lamentations.lua
 guides/Horde-Donjon-RuinesLordaeron.lua
