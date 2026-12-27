@@ -10,4 +10,5 @@
 Packs.lua
 General.lua
 Warrior.lua
+Priest.lua
 Macros.lua
