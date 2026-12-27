@@ -28,39 +28,41 @@ ns.BarPresets.WARRIOR = {
 }
 
 -- Retail (Midnight, patch 12.1) : pas de page par posture, chaque spécialisation a ses propres barres.
--- Placement calqué sur le profil « PVE » de Forever (Armes, page Combat) ; sorts d'après les
--- guides rotation Wowhead Fureur et Armes, saison 2 de Midnight (2026-12-17).
+-- Placement calqué sur les profils Armes de Forever, « PVP » d'abord (page Combat). Rotation Armes
+-- d'après Method (12.1.7) et Maxroll (décembre 2026).
 -- Barre principale : 1-4 rotation, Q Brise-genou, E Charge, R sort entretenu, F Intimidation,
 -- Z multicible, X gros sort multicible, C Bond héroïque, V focus.
 -- Shift : 1 Cri de guerre, 2 Avatar (ex-Rage sanguinaire), 3 burst (ex-Berserker), 4 et Q propres
--- à la spé, E Ivresse, R Volée sur le focus, F défensif (ex-Représailles), Z Rugissement vibrant
+-- à la spé, E Ivresse, R Volée sur le focus, F défensif (ex-Représailles), Z Hurlement perçant
 -- (ex-Cri démoralisant), X Renvoi de sort, C Cri de ralliement (ex-Mur protecteur), V Lancer héroïque.
 -- Ctrl : consommables (macros EllesmereUI). Shift+molette : postures, F1 : Rage de berserker.
 -- Sort non appris (talent) : signalé, emplacement laissé.
+-- version par spé : la monter remplace le profil du joueur, même s'il l'a modifié.
 local function bars(spec)
     return {
-        retail = true, version = 3,
+        retail = true, version = spec.version,
         main = { spec[1], spec[2], spec[3], spec[4], 1715 --[[Brise-genou]], 100 --[[Charge]], spec.r,
             5246 --[[Cri d'intimidation]], spec.z, spec.x, 6544 --[[Bond héroïque]], "EUI_Focus" },
         bottomleft = { 6673 --[[Cri de guerre]], 107574 --[[Avatar]], spec.burst, spec.s4, spec.sq,
-            34428 --[[Ivresse de la victoire]], "EUI_Pummel", spec.def, 384318 --[[Rugissement vibrant]],
+            34428 --[[Ivresse de la victoire]], "EUI_Pummel", spec.def, 12323 --[[Hurlement perçant]],
             23920 --[[Renvoi de sort]], 97462 --[[Cri de ralliement]], 57755 --[[Lancer héroïque]] },
         bottomright = { "EUI_Health", "EUI_Potion", "EUI_Food", { item = 6948 } --[[Pierre de foyer]],
-            "EUI_Trinket1", "EUI_Trinket2", [12] = 20594 --[[Forme de pierre]] },
+            "EUI_Trinket1", "EUI_Trinket2", [12] = 1231411 --[[Récupération]] },
         right = { spec.stance, 386208 --[[Posture défensive]], 18499 --[[Rage de berserker]] },
     }
 end
 
 -- Fureur : Saccager entretient l'Enrager ; Sanguinaire, Coup déchaîné, Exécution génèrent la rage ;
 -- Tourbillon garde le buff de cleave en multicible ; Thane : Coup de tonnerre à la place.
-ns.BarPresets.WARRIOR.fureur = bars({ 23881 --[[Sanguinaire]], 85288 --[[Coup déchaîné]], 5308 --[[Exécution]],
+ns.BarPresets.WARRIOR.fureur = bars({ version = 3, 23881 --[[Sanguinaire]], 85288 --[[Coup déchaîné]], 5308 --[[Exécution]],
     184367 --[[Saccager]], r = 190411 --[[Tourbillon]], z = 6343 --[[Coup de tonnerre]], x = 385059 --[[Fureur d'Odyn]],
     burst = 1719 --[[Témérité]], s4 = 227847 --[[Tempête de lames]], sq = 376079 --[[Lance du champion]],
     def = 184364 --[[Régénération enragée]], stance = 386196 --[[Posture berserker]] })
 
--- Armes : Frappe du colosse + Avatar ensemble, Frappe héroïque haut dans la priorité, Heurtoir en
--- remplissage. Multicible : Attaques circulaires et Enchaînement (pose Pourfendre).
-ns.BarPresets.WARRIOR.armes = bars({ 7384 --[[Fulgurance]], 12294 --[[Frappe mortelle]], 163201 --[[Exécution]],
-    1269383 --[[Frappe héroïque]], r = 772 --[[Pourfendre]], z = 845 --[[Enchaînement]], x = 260708 --[[Attaques circulaires]],
-    burst = 227847 --[[Tempête de lames]], s4 = 1464 --[[Heurtoir]], sq = 167105 --[[Frappe du colosse]],
+-- Armes : le burst se lit de gauche à droite sur Shift+2-3-4 (Avatar, Frappe du colosse, Tempête de
+-- lames). Heurtoir devient Frappe héroïque sur proc : une seule touche, 4. Multicible : Attaques
+-- circulaires (X) puis Enchaînement (Z), qui pose aussi Pourfendre avec le talent.
+ns.BarPresets.WARRIOR.armes = bars({ version = 4, 7384 --[[Fulgurance]], 12294 --[[Frappe mortelle]], 163201 --[[Exécution]],
+    1464 --[[Heurtoir]], r = 772 --[[Pourfendre]], z = 845 --[[Enchaînement]], x = 260708 --[[Attaques circulaires]],
+    burst = 167105 --[[Frappe du colosse]], s4 = 227847 --[[Tempête de lames]], sq = 107570 --[[Éclair de tempête]],
     def = 118038 --[[Par le fil de l'épée]], stance = 386164 --[[Posture de combat]] })
