@@ -250,6 +250,40 @@ check("maj du profil chargé", P.update("B"))
 check("chargement de A", P.load("a") and bar[56][2] == 9241 and bar[1] == nil)
 check("annuler le chargement", P.undo() and bar[56] == nil and bar[1][2] == 72)
 check("suppression du profil chargé", P.delete("B") and not P.update("B"))
+-- Gestionnaire de recharge d'EllesmereUI : enregistré et rechargé avec le profil, sur Retail.
+do
+    local build, retail, spec, applied = GetBuildInfo, true, "71", 0
+    GetBuildInfo = function() return "12.1.7", "0", "", retail and 120107 or 16001 end
+    local names = { [163201] = "Exécution", [281000] = "Exécution" }
+    local nameOf = C_Spell.GetSpellName
+    C_Spell.GetSpellName = function(id) return names[id] or nameOf(id) end
+    local bars = { cooldowns = { assignedSpells = { 12294, 281000, -13, 118038 } }, utility = { assignedSpells = { 100 } },
+        perso = { assignedSpells = { 7384 } }, __ghost_cd = { assignedSpells = { 20589, 772 } } }
+    EllesmereUIDB = { activeProfile = "X", spellAssignments = { profiles = { X = { specProfiles = { ["71"] = { barSpells = bars } } } } } }
+    _ECME_AceDB = { profile = { cdmBars = { bars = { { key = "perso", barType = "cooldowns" } } } } }
+    _ECME_GetCurrentSpecKey, _ECME_Apply = function() return spec end, function() applied = applied + 1 end
+    local function list(bar) return table.concat(bars[bar].assignedSpells, " ") end
+    P.load("armes", true)
+    check("recharge : ordre du profil armes, autres sorts gardés", applied == 1
+        and list("cooldowns") == "12294 281000 772 1680 260708 107574 167105 227847 -13"
+        and list("utility") == ""
+        and list("__ghost_cd"):match("^228920 .* 100 .* 118038 .* 20589$") and list("perso") == "7384")
+    check("recharge : annulée avec les barres", P.undo() and list("cooldowns") == "12294 281000 -13 118038"
+        and list("utility") == "100"
+        and list("__ghost_cd") == "20589 772")
+    check("recharge : enregistrée", P.create("CDM") and ns.DB().barProfiles["Hokiwan-"].profiles.CDM.cdm.cooldowns[2] == 281000)
+    local before = list("cooldowns")
+    spec, applied = "72", 0
+    EllesmereUIDB.spellAssignments.profiles.X.specProfiles["72"] = { barSpells = bars }
+    P.load("armes", true)
+    check("recharge : laissée dans une autre spé", applied == 0 and list("cooldowns") == before)
+    P.undo()
+    retail, spec = false, "71"
+    check("recharge : ignorée sur Forever", P.update("CDM", true) and not ns.DB().barProfiles["Hokiwan-"].profiles.CDM.cdm)
+    P.delete("CDM")
+    GetBuildInfo, C_Spell.GetSpellName = build, nameOf
+    EllesmereUIDB, _ECME_AceDB, _ECME_GetCurrentSpecKey, _ECME_Apply = nil, nil, nil, nil
+end
 SlashCmdList.FRERESDEPEE("profil")
 io.stdout:write("ok   fenêtre des profils\n")
 -- Suppression : seules les macros du personnage (121, 122), celles du compte (1, 2) restent.

@@ -40,7 +40,7 @@ ns.BarPresets.WARRIOR = {
 -- version par spé : la monter remplace le profil du joueur, même s'il l'a modifié.
 local function bars(spec)
     return {
-        retail = true, version = spec.version,
+        retail = true, version = spec.version, cdm = spec.cdm,
         main = { spec[1], spec[2], spec[3], spec[4], 1715 --[[Brise-genou]], 100 --[[Charge]], spec.r,
             5246 --[[Cri d'intimidation]], spec.z, spec.x, 6544 --[[Bond héroïque]], "EUI_Focus" },
         bottomleft = { 6673 --[[Cri de guerre]], 107574 --[[Avatar]], spec.burst, spec.s4, spec.sq,
@@ -65,4 +65,17 @@ ns.BarPresets.WARRIOR.fureur = bars({ version = 3, 23881 --[[Sanguinaire]], 8528
 ns.BarPresets.WARRIOR.armes = bars({ version = 4, 7384 --[[Fulgurance]], 12294 --[[Frappe mortelle]], 163201 --[[Exécution]],
     1464 --[[Heurtoir]], r = 772 --[[Pourfendre]], z = 845 --[[Enchaînement]], x = 260708 --[[Attaques circulaires]],
     burst = 167105 --[[Frappe du colosse]], s4 = 227847 --[[Tempête de lames]], sq = 107570 --[[Éclair de tempête]],
-    def = 118038 --[[Par le fil de l'épée]], stance = 386164 --[[Posture de combat]] })
+    def = 118038 --[[Par le fil de l'épée]], stance = 386164 --[[Posture de combat]],
+    -- Gestionnaire de recharge : seulement la rotation Slayer, mono et multicible, dans l'ordre des
+    -- touches. Tout le reste est masqué.
+    cdm = { spec = "71", version = 3,
+        cooldowns = { 7384 --[[Fulgurance]], 12294 --[[Frappe mortelle]], 163201 --[[Exécution]], 772 --[[Pourfendre]],
+            1680 --[[Tourbillon, ou Enchaînement]], 260708 --[[Attaques circulaires]], 107574 --[[Avatar]],
+            167105 --[[Frappe du colosse]], 227847 --[[Tempête de lames]] },
+        __ghost_cd = { 228920 --[[Ravageur]], 436358 --[[Démolition]], 376079 --[[Lance du champion]],
+            6343 --[[Coup de tonnerre]], 100 --[[Charge]], 6552 --[[Volée de coups]], 5246 --[[Cri d'intimidation]],
+            6544 --[[Bond héroïque]], 107570 --[[Éclair de tempête]], 46968 --[[Onde de choc]],
+            34428 --[[Ivresse de la victoire]], 118038 --[[Par le fil de l'épée]], 12323 --[[Hurlement perçant]],
+            23920 --[[Renvoi de sort]], 97462 --[[Cri de ralliement]], 18499 --[[Rage de berserker]],
+            3411 --[[Intervention]], 1244088 --[[Interposition]], 236077 --[[Désarmement]], 236273 --[[Duel]],
+            64382 --[[Lancer fracassant]], 384110 --[[Lancer démolisseur]], 1277297 } } })

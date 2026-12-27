@@ -1,5 +1,6 @@
 -- Frères d'Épée - Profils : enregistre les barres d'action en profils nommés, par personnage
--- (/fdp > Profils, /fdp profil). Un profil = les emplacements 1 à 120, vides compris.
+-- (/fdp > Profils, /fdp profil). Un profil = les emplacements 1 à 120, vides compris, et sur
+-- Retail l'ordre des icônes du gestionnaire de recharge d'EllesmereUI (champ cdm).
 -- Chaque classe peut fournir des profils de départ (Warrior.lua), créés une fois par personnage.
 -- Gardes-fous, par personnage et par jeu de talents :
 --  - « chargé » = dernier profil créé, mis à jour ou chargé. La mise à jour d'un autre profil
@@ -87,6 +88,73 @@ local function place(map)
     return placed, missing
 end
 
+-- Gestionnaire de recharge (Retail, EllesmereUI) ------------------------------
+-- Un profil garde l'ordre des sorts de ses barres, pour la spé où il a été enregistré :
+-- cdm = { spec = "71", cooldowns = { ids }, utility = { ids }, __ghost_cd = { ids masqués } }.
+
+local CDM_BARS = { "cooldowns", "utility", "__ghost_cd" }
+
+local function isRetail() return GetBuildInfo and (select(4, GetBuildInfo()) or 0) >= 120000 or false end
+
+-- Barres de la spé active dans la base d'EllesmereUI, et sa clé. nil sans EllesmereUI.
+local function cdmBars()
+    if not (isRetail() and EllesmereUIDB and _ECME_Apply and _ECME_GetCurrentSpecKey) then return end
+    local spec, sa = _ECME_GetCurrentSpecKey(), EllesmereUIDB.spellAssignments
+    local layout = sa and sa.profiles and sa.profiles[EllesmereUIDB.activeProfile or "Default"]
+    local prof = spec and layout and layout.specProfiles and layout.specProfiles[spec]
+    if prof and prof.barSpells and not prof._importGhostMode then return prof.barSpells, spec end
+end
+
+local function cdmCapture()
+    local bars, spec = cdmBars()
+    if not bars then return end
+    local out = { spec = spec }
+    for _, bar in ipairs(CDM_BARS) do
+        out[bar] = {}
+        for i, id in ipairs(bars[bar] and bars[bar].assignedSpells or {}) do out[bar][i] = id end
+    end
+    return out
+end
+
+-- Un sort peut avoir plusieurs ID (Exécution) : comparé par nom. Négatif = bijou, objet, amélioration.
+local function cdmKey(id) return id > 0 and spellName(id) or id end
+
+-- Range les sorts de cdm dans l'ordre. Ordre fourni (version) : ceux qu'il ne cite pas restent sur
+-- leur barre, à la fin. Ordre enregistré : remis à l'identique. Une barre personnalisée garde les siens.
+local function cdmApply(cdm)
+    if not cdm then return end
+    local bars, spec = cdmBars()
+    if not bars then return end
+    if cdm.spec ~= spec then return say("gestionnaire de recharge laissé tel quel : profil d'une autre spécialisation.") end
+    local have, done, new = {}, {}, {}
+    local db = _ECME_AceDB and _ECME_AceDB.profile and _ECME_AceDB.profile.cdmBars
+    for _, b in ipairs(db and db.bars or {}) do
+        if (b.barType == "cooldowns" or b.barType == "utility") and not b.isGhostBar
+            and b.key ~= "cooldowns" and b.key ~= "utility" then
+            for _, id in ipairs(bars[b.key] and bars[b.key].assignedSpells or {}) do done[cdmKey(id)] = true end
+        end
+    end
+    for _, bar in ipairs(CDM_BARS) do
+        for _, id in ipairs(bars[bar] and bars[bar].assignedSpells or {}) do have[cdmKey(id)] = id end
+    end
+    local function add(bar, id)
+        local k = cdmKey(id)
+        if not done[k] then done[k] = true; table.insert(new[bar], have[k] or id) end
+    end
+    for _, bar in ipairs(CDM_BARS) do
+        new[bar] = {}
+        for _, id in ipairs(cdm[bar] or {}) do add(bar, id) end
+    end
+    for _, bar in ipairs(CDM_BARS) do
+        for _, id in ipairs(cdm.version and bars[bar] and bars[bar].assignedSpells or {}) do add(bar, id) end
+    end
+    for _, bar in ipairs(CDM_BARS) do
+        bars[bar] = bars[bar] or {}
+        bars[bar].assignedSpells = new[bar]
+    end
+    pcall(_ECME_Apply)
+end
+
 local FIRST = { main = 1, right = 25, right2 = 37, bottomright = 49, bottomleft = 61,
     stance1 = 73, stance2 = 85, stance3 = 97, stance4 = 109 }
 
@@ -112,12 +180,17 @@ local function store()
     -- qui remplace aussi l'ancienne. retail = true : Retail seulement ; sinon Forever seulement.
     s.versions = s.versions or {}
     local _, class = UnitClass("player")
-    local retail = GetBuildInfo and (select(4, GetBuildInfo()) or 0) >= 120000 or false
+    local retail = isRetail()
     for name, preset in pairs(ns.BarPresets and ns.BarPresets[class] or {}) do
         local v = preset.version or 1
         if (preset.retail or false) == retail and (s.versions[name] or (s.seeded and 1 or 0)) < v then
             s.profiles[name] = (v > 1 or not s.profiles[name]) and slots(preset) or s.profiles[name]
             s.versions[name] = v
+        end
+        -- L'ordre des icônes a sa propre version : il change sans toucher aux barres enregistrées.
+        local p, cdm = (preset.retail or false) == retail and s.profiles[name], preset.cdm
+        if p and cdm and s.versions[name .. " cdm"] ~= cdm.version then
+            p.cdm, s.versions[name .. " cdm"] = cdm, cdm.version
         end
     end
     s.seeded = true
@@ -136,6 +209,7 @@ end
 local function snapshot()
     local map = {}
     for slot = 1, SLOTS do map[slot] = capture(slot) end
+    map.cdm = cdmCapture()
     return map
 end
 
@@ -213,6 +287,7 @@ function P.load(name, force)
     st.undo = { slots = now, active = st.active }
     local map = diff(store().profiles[key], now)
     local placed, missing = place(map)
+    cdmApply(store().profiles[key].cdm)
     mark(key)
     say(("profil « %s » chargé : %d emplacement(s) changé(s)."):format(key, placed))
     if #missing > 0 then say("introuvable(s), laissé(s) tel(s) quel(s) : " .. table.concat(missing, ", ")) end
@@ -235,6 +310,7 @@ function P.undo()
     if not st.undo then return say("rien à annuler.") end
     if InCombatLockdown() then return say("barres impossibles en combat.") end
     local placed = place((diff(st.undo.slots, snapshot())))
+    cdmApply(st.undo.slots.cdm)
     local prev = st.undo.active
     st.undo = nil
     st.active, st.baseline = prev, snapshot()
