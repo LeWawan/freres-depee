@@ -1,6 +1,6 @@
 -- Macros du guerrier. Format en tête de Packs.lua.
 -- Simples, d'après skill-capped.com (Forever, Armes PvP) : pas de changement de posture sauf pour
--- la Charge, l'Interception et le Désarmement, et pas de macro qui ne ferait qu'un /cast (le sort seul fait pareil). Seulement ce
+-- la Charge, l'Interception, la Volée de coups et le Désarmement, et pas de macro qui ne ferait qu'un /cast (le sort seul fait pareil). Seulement ce
 -- que le sort ne fait pas : auto-attaque, focalisation, armes.
 
 local ns = FreresDEpee
@@ -43,9 +43,12 @@ ns.MacroPacks.WARRIOR = {
 /cast {spell:871}
 ]] },
     { "Guerrier : focus", [[
--- Sur la focalisation sans changer de cible, dans la posture où tu es (sauf Désarmement). Focalise avec /focus.
+-- Sur la focalisation sans changer de cible, dans la posture où tu es (sauf Volée et Désarmement). Focalise avec /focus.
+-- Volée : passe en posture berserker si besoin (1er appui), puis interrompt ta focalisation si elle est
+-- attaquable, sinon ta cible.
 ### F Volée
 #showtooltip {spell:6554}
+/cast [nostance:3] {spell:2458}
 /cast [@focus,harm,nodead][] {spell:6554}
 
 -- Passe en posture défensive si besoin (1er appui), puis désarme.
