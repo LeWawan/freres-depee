@@ -53,7 +53,8 @@ RXPGuides.RegisterGuide([[
 #version 1
 #group Guide FDP (Horde)
 #subgroup Régions
-#next 57-60 Eastern Plaguelands
+#next 57-60 Eastern Plaguelands << !Druid
+#next 56-60 Speedrun Druide << Druid
 
 -- ===== Arrivée : sanctuaire d'Émeraude et Ketharas =====
 step
