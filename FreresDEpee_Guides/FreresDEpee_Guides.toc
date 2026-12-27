@@ -42,6 +42,10 @@ guides/Horde-Speedrun-Guerrier-Donjons1.lua
 guides/Horde-Speedrun-Guerrier-Donjons2.lua
 guides/Horde-Speedrun-Guerrier-DonjonsStuff.lua
 guides/Horde-Speedrun-Pretre-DonjonsStuff.lua
+guides/Horde-Speedrun-Druide1.lua
+guides/Horde-Speedrun-Druide2.lua
+guides/Horde-Speedrun-Druide3.lua
+guides/Horde-Speedrun-Druide4.lua
 guides/Horde-Classe-Druid-Ours.lua
 guides/Horde-Classe-Druid-Poison.lua
 guides/Horde-Classe-Druid-Aquatique.lua
