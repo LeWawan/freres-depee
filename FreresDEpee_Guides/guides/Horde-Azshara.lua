@@ -31,6 +31,8 @@ if not RXPGuides then return end -- RestedXP absent : guides ignorés
 --   Magma), 8575, 8729 (raid, niveau 60). Pour les guides de donjon : 96246, 97327, 92065,
 --   92066, 92070 (Antre des Noiregueules, 55-60).
 
+-- Quêtes noiregueules : toutes sauf 86746 exigent la réputation Grumegueule Neutre (faction
+--   576), vérifié en jeu. Étapes sautées en dessous.
 RXPGuides.RegisterGuide([[
 #classic
 #forever
@@ -232,20 +234,28 @@ step
     .goto Azshara,42.00,38.88
     >>Parle à |cRXP_FRIENDLY_Ekkal|r
     .accept 86746 >>Accepte La menace legashi
+    .target 235903
+step
+    .reputation 576,neutral,<0,1
+    .goto Azshara,42.00,38.88
+    >>Parle encore à |cRXP_FRIENDLY_Ekkal|r
     .accept 86752 >>Accepte Rapport à Hurlerage
     .target 235903
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,42.28,20.13
     >>Parle au |cRXP_FRIENDLY_Portier Hurlerage|r à Ursolan
     .turnin 86752 >>Rends Rapport à Hurlerage
     .accept 86791 >>Accepte Des éclaireurs noiregueules manquent à l'appel
     .target 236573
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,45.29,22.34
     >>Parle à |cRXP_FRIENDLY_Fourze|r
     .accept 86799 >>Accepte Corruption envahissante
     .target 235909
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,41.67,19.54
     >>Parle à l'|cRXP_FRIENDLY_Ancienne Claqueronces|r
     .turnin 86799 >>Rends Corruption envahissante
@@ -254,6 +264,7 @@ step
     .target 235906
 step
     #completewith FinCampThalassien
+    .reputation 576,neutral,<0,1
     >>Affaiblis des |cRXP_ENEMY_Coursiers Sabots-de-mousse|r ou des |cRXP_ENEMY_Tempêtueux Tête-tonnerre|r puis utilise la |cRXP_LOOT_Teinture|r sur eux
     .complete 86812,1
     .use 235509
@@ -267,12 +278,14 @@ step
     .accept 3601 >>Accepte Kim'jael évidemment !
     .target 8420
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,57.70,21.02
     >>Examine le |cRXP_PICK_Chaudron legashi|r
     .turnin 86804 >>Rends Une source improbable
     .accept 86925 >>Accepte Peine et trouble
     .accept 86926 >>Accepte Gangrefeu, brûle et chaudron, bouillonne
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,63.01,21.43
     >>Parle à |cRXP_FRIENDLY_Korsa|r
     .turnin 86791 >>Rends Des éclaireurs noiregueules manquent à l'appel
@@ -281,12 +294,14 @@ step
     .target 236770
 step
     #completewith Graal
+    .reputation 576,neutral,<0,1
     .goto Azshara,59.40,22.80,0
     >>Ramasse la |cRXP_PICK_Satyrienne|r sur les ronces et le |cRXP_PICK_Gangregranule|r (61.5,25.1)
     .complete 86926,1 --Satyrienne (5)
     .complete 86926,2 --Gangregranule
 step
     #completewith Graal
+    .reputation 576,neutral,<0,1
     >>Les satyres donnent la |cRXP_LOOT_Recette d'eau-de-feu|r
     .complete 86925,1 --Recette d'eau-de-feu des Legashi
 step
@@ -299,11 +314,13 @@ step
     .mob 6201
     .mob 6202
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,61.70,24.80
     >>Tue le |cRXP_ENEMY_Maître Trouilleffroi|r et prends son |cRXP_LOOT_Amulette|r
     .complete 86777,1 --Amulette de Trouilleffroi
     .mob 236496
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,65.50,18.50
     >>Tue les |cRXP_ENEMY_Agitateurs|r, |cRXP_ENEMY_Voleurs d'âmes|r et |cRXP_ENEMY_Canailles legashi|r dans la forteresse
     .complete 86792,1 --Agitateur legashi (6)
@@ -313,16 +330,19 @@ step
     .mob 236867
     .mob 236876
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,66.58,14.56
     >>Parle à |cRXP_FRIENDLY_Graal|r au fond de la forteresse
     .accept 86796 >>Accepte Je me tire, Satyre
     .target 237007
 step
     #label Graal
+    .reputation 576,neutral,<0,1
     .goto Azshara,63.01,21.43
     >>Aide |cRXP_FRIENDLY_Graal|r à sortir de la forteresse. Tue ce qui l'attaque. |cRXP_WARN_Point d'arrivée non vérifié : suis-le jusqu'à Korsa|r
     .complete 86796,1
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,59.40,22.80
     >>Finis la |cRXP_PICK_Satyrienne|r, le |cRXP_PICK_Gangregranule|r (61.5,25.1) et la |cRXP_LOOT_Recette|r sur les satyres
     .complete 86926,1 --Satyrienne (5)
@@ -332,6 +352,7 @@ step
     .mob 6201
     .mob 6202
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,63.01,21.43
     >>Retourne voir |cRXP_FRIENDLY_Korsa|r
     .turnin 86777 >>Rends Le maître Trouilleffroi
@@ -340,6 +361,7 @@ step
     .accept 86797 >>Accepte Retour auprès de Hurlerage
     .target 236770
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,57.70,21.02
     >>Retourne au |cRXP_PICK_Chaudron legashi|r
     .turnin 86925 >>Rends Peine et trouble
@@ -426,6 +448,7 @@ step
     .turnin 3601 >>Rends Kim'jael évidemment !
     .target 8420
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,57.10,19.30
     >>Finis la |cRXP_LOOT_Teinture|r sur des |cRXP_ENEMY_Coursiers Sabots-de-mousse|r ou des |cRXP_ENEMY_Tempêtueux Tête-tonnerre|r affaiblis
     .complete 86812,1
@@ -435,11 +458,13 @@ step
 
 -- ===== Retour par Ursolan et Ekkal =====
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,42.28,20.13
     >>Retourne voir le |cRXP_FRIENDLY_Portier Hurlerage|r
     .turnin 86797 >>Rends Retour auprès de Hurlerage
     .target 236573
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,41.67,19.54
     >>Parle à l'|cRXP_FRIENDLY_Ancienne Claqueronces|r
     .turnin 86927 >>Rends Course à l'eau-de-feu
@@ -447,12 +472,14 @@ step
     .accept 86813 >>Accepte Potentielle panacée
     .target 235906
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,45.29,22.34
     >>Donne la |cRXP_LOOT_Panacée|r à |cRXP_FRIENDLY_Fourze|r
     .complete 86813,1
     .use 235510
     .target 235909
 step
+    .reputation 576,neutral,<0,1
     .goto Azshara,41.67,19.54
     >>Retourne voir l'|cRXP_FRIENDLY_Ancienne Claqueronces|r
     .turnin 86813 >>Rends Potentielle panacée
