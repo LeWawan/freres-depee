@@ -38,6 +38,8 @@ guides/Horde-MountHyjal.lua
 guides/Horde-EasternPlaguelands.lua
 guides/Horde-Silithus.lua
 guides/Horde-Speedrun-Guerrier.lua
+guides/Horde-Speedrun-Guerrier-Donjons1.lua
+guides/Horde-Speedrun-Guerrier-Donjons2.lua
 guides/Horde-Classe-Druid-Ours.lua
 guides/Horde-Classe-Druid-Poison.lua
 guides/Horde-Classe-Druid-Aquatique.lua
